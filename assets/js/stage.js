@@ -20,6 +20,9 @@ function renderer() {
   gl.shadowMap.type = T.PCFShadowMap;
   gl.setClearColor(0x000000, 0);
   env = studio(gl);
+  // phones can take the graphics memory back; rebuild the light when they return it
+  gl.domElement.addEventListener('webglcontextlost', e => e.preventDefault());
+  gl.domElement.addEventListener('webglcontextrestored', () => { env = studio(gl); views.forEach(v => { v.scene.environment = env; v.dirty = true; }); wake(); });
   return gl;
 }
 
@@ -160,7 +163,7 @@ export class View {
     this.floor = new T.Mesh(new T.PlaneGeometry(1, 1), new T.ShadowMaterial({ opacity: this.opts.shadow }));
     this.floor.rotation.x = -Math.PI / 2; this.floor.receiveShadow = true;
     this.scene.add(this.sun, this.sun.target, this.floor);
-    this.objs = {}; this.target = {}; this.yaw = 0; this.pitch = 0; this.tyaw = 0; this.tpitch = 0; this.enter = 1;
+    this.objs = {}; this.lit = null; this.target = {}; this.yaw = 0; this.pitch = 0; this.tyaw = 0; this.tpitch = 0; this.enter = 1;
     this.visible = false; this.dirty = true; this.ready = false;
     this.io = new IntersectionObserver(e => { this.visible = e[0].isIntersecting; if (this.visible) { this.start(); wake(); } }, { rootMargin: '25% 0px' });
     this.io.observe(canvas);
@@ -180,6 +183,8 @@ export class View {
     if (this.id !== id) return;
     const o = this.objs[id];
     if (this.obj === o) return;
+    // a swap can start before the last one has finished: clear everything but the object on its way out
+    for (const x of Object.values(this.objs)) if (x !== this.obj) { x.holder.position.y = 0; x.holder.scale.setScalar(1); this.scene.remove(x.holder); }
     this.last = first ? null : this.obj; this.obj = o;
     this.scene.add(o.holder);
     this.enter = first || calm ? 1 : 0;
@@ -192,6 +197,7 @@ export class View {
     wake();
   }
   set(k, v) { this.target[k] = v; wake(); }
+  reset() { if (this.objs[this.id]) Object.assign(this.objs[this.id].state, OBJECTS[this.id].state); }
   jump(k, v) { this.target[k] = v; if (this.obj) this.obj.state[k] = v; this.dirty = true; wake(); }
   way(id) { this.wayId = id; if (this.obj) { this.obj.way(id); this.dirty = true; wake(); } else this.canvas.addEventListener('ready', () => this.way(id), { once: true }); }
   turn(dy, dp) { this.tyaw += dy; this.tpitch = Math.max(-0.5, Math.min(0.75, this.tpitch + dp)); wake(); }
@@ -208,7 +214,7 @@ export class View {
     return moving;
   }
   draw() {
-    const c = this.canvas, w = c.clientWidth, h = c.clientHeight; if (!w || !h || !this.obj) return;
+    const c = this.canvas, w = c.clientWidth, h = c.clientHeight; if (!w || !h || !this.obj || gl.getContext().isContextLost()) return;
     const dpr = Math.min(devicePixelRatio || 1, w * h > 900000 ? 1.75 : 2);
     const W = Math.round(w * dpr), H = Math.round(h * dpr);
     if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }

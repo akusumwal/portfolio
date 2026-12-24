@@ -94,7 +94,7 @@ export const OBJECTS = {
       o.shift('drawer_left', -d - 0.6 * (1 - dr), 0, 0); o.shift('drawer_right', d + 0.6 * (1 - dr), 0, 0);
       o.node('drawer_left').visible = o.node('drawer_right').visible = dr > 0.002;
       ['arms_a', 'arms_b', 'strut_rod', 'strut_barrel'].forEach(k => bring(o, k, up, 0, 0.45, 0));
-      const top = o.node('top'); top.visible = tp > 0.002; top.position.y += (1 - tp) * 0.5;
+      const top = o.node('top'); top.visible = tp > 0.002; top.position.y += (1 - tp) * 0.36;
     },
     ways: [
       { id: 'made', label: 'Birch and sapele', made: true, swatch: ['#e3c79b', '#6d3520', '#c8201c', '#1f3fae'], mats: {} },
@@ -128,7 +128,7 @@ export const OBJECTS = {
       o.frameHeight = 0.0497 + 0.0824 * ease(clamp(s.stack));
     },
     ways: [
-      { id: 'white', label: 'White glaze', made: true, swatch: ['#f4f3ee'], mats: {} },
+      { id: 'white', label: 'White glaze', note: 'the design', swatch: ['#f4f3ee'], mats: {} },
       { id: 'primary', label: 'Red, yellow, blue', swatch: ['#f4f3ee', '#d2301c', '#1f4fc8', '#f2b200'],
         mats: { sphere: paint('#d2301c', 0.18), cone: paint('#1f4fc8', 0.18), foot: paint('#f2b200', 0.18) } },
       { id: 'black', label: 'Black and yellow', swatch: ['#1b1c1f', '#f2b200'],
@@ -150,7 +150,7 @@ export const OBJECTS = {
       const m = s.make, open = step(m, 5);
       const back = step(m, 1), front = step(m, 2);
       o.node('half_back').visible = back > 0.002; o.shift('half_back', 0, 0, -0.1 * (1 - back) - 0.036 * open);
-      o.node('half_front').visible = front > 0.002; o.shift('half_front', 0, 0, 0.1 * (1 - front) + 0.075 * open); o.node('half_front').position.x = -0.03 * open;
+      o.node('half_front').visible = front > 0.002; o.shift('half_front', 0, 0, 0.1 * (1 - front) + 0.07 * open); o.node('half_front').position.x = -0.012 * open;
       bring(o, 'base', step(m, 3), 0, -0.07, 0);
       const cast = m > 4.5, cup = o.node('cup');
       cup.visible = m < 3.95 || cast;
@@ -164,7 +164,7 @@ export const OBJECTS = {
   iterations: {
     file: 'cup-iterations.glb',
     name: 'Five handle ideas for the espresso cup',
-    yaw: 0.35, pitch: 0.2, zoom: 1,
+    yaw: 0.12, pitch: 0.2, zoom: 1,
     state: { spread: 1 },
     sliders: [],
     pose(o, s) {

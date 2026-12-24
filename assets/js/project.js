@@ -4,7 +4,8 @@ import { View, wake, calm } from './stage.js';
 import { OBJECTS } from './objects.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const small = matchMedia('(max-width: 47.99rem)');
+const small = matchMedia('(max-width: 47.99rem), (max-aspect-ratio: 1/1)'); // phones, and tablets held upright
+const flat = calm || innerHeight < 560; // no pinned sections on a phone held sideways
 
 function drag(v) {
   let on = null;
@@ -65,10 +66,10 @@ $$('.view[data-obj]').forEach(el => {
 // "watch it go together": scrolling adds one part after another
 $$('.scene').forEach(el => {
   const id = el.dataset.obj, items = $$('li', el), n = items.length;
-  const place = () => (small.matches ? { x: 0, y: -0.12, size: +(el.dataset.small || 1) } : { x: calm ? 0.27 : 0.17, y: -0.01, size: +(el.dataset.size || 0.86) * (calm ? 0.66 : 1) });
+  const place = () => (small.matches ? { x: 0, y: -0.12, size: +(el.dataset.small || 1) } : { x: flat ? 0.27 : 0.17, y: -0.01, size: +(el.dataset.size || 0.86) * (flat ? 0.66 : 1) });
   const v = new View($('.stage', el), id, place());
   small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
-  if (calm) return;
+  if (flat) return;
   el.classList.add('runs'); v.target.make = 1;
   const move = () => {
     const r = el.getBoundingClientRect(), h = innerHeight; if (r.bottom < -h || r.top > h * 1.5) return;

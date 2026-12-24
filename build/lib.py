@@ -1,6 +1,6 @@
 import os,html
 from PIL import Image
-from settings import NAME, EMAIL, LINKEDIN
+from settings import NAME, EMAIL, LINKEDIN, SITE
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>'
 FAV="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3a712'/%3E%3Ccircle cx='21' cy='12' r='6' fill='%2317191b'/%3E%3Cpath d='M21 17l6 10H15z' fill='%2317191b'/%3E%3Crect x='6' y='6' width='7' height='21' fill='%2317191b'/%3E%3C/svg%3E"
@@ -18,6 +18,9 @@ def fig(p,alt,cap='',cls='',frame=False,tint=False):
     if tint: i=f'<div class="tint">{i}</div>'
     return f'      <figure{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}>{i}'+(f'<figcaption>{cap}</figcaption>' if cap else '')+'</figure>\n'
 def figs(*f): return '    <div class="figs">\n'+''.join(f)+'    </div>\n'
+def row(*f,cols=None,ratio='1',line=False,one=False):
+    # a tight row of equal pictures: row(fig(...), fig(...)); line=True keeps drawings whole, one=True stacks on phones
+    return f'    <div class="row{" line" if line else ""}{" one" if one else ""}" style="--c:{cols or len(f)};--r:{ratio}">\n'+''.join(f)+'    </div>\n'
 def beat(h,txt='',rest='',field=''):
     ps=''.join(f'<p>{t}</p>' if not t.startswith('<') else t for t in (txt if isinstance(txt,list) else [txt]) if t)
     return f'''  <section class="beat">
@@ -29,7 +32,7 @@ def beat(h,txt='',rest='',field=''):
 
 '''
 def pull(q,p): return f'  <section class="pull">\n    <blockquote>“{q}”</blockquote>\n    <p>{p}</p>\n  </section>\n\n'
-def view(obj,cap,size='.9',small='.95',way=''): return f'    <div class="view" data-obj="{obj}" data-size="{size}" data-small="{small}"{f" data-way={chr(34)}{way}{chr(34)}" if way else ""}><canvas class="stage" tabindex="0" role="img" aria-label="3D model. Drag, or use the arrow keys, to turn it."></canvas><p>{cap}</p></div>\n'
+def view(obj,cap,size='.9',small='.95',way='',still='',field=''): return f'    <div class="view"{f" data-field={field}" if field else ""} data-obj="{obj}" data-size="{size}" data-small="{small}"{f" data-way={chr(34)}{way}{chr(34)}" if way else ""}><canvas class="stage" tabindex="0" role="img" aria-label="3D model. Drag, or use the arrow keys, to turn it."></canvas><img class="still" src="../assets/img/{still}.webp" alt="" loading="lazy"><p>{cap}<span class="hint"> Drag to turn them.</span></p></div>\n'
 def scene(id,h,steps,still,attrs=''):
     w,hh=Image.open(f'{R}assets/img/{still}.webp').size
     li=''.join(f'        <li><b>{a}<span>{n}</span></b><p><span>{t}</span></p></li>\n' for a,n,t in steps)
@@ -44,7 +47,7 @@ def scene(id,h,steps,still,attrs=''):
   </section>
 
 '''
-def head(title,desc,root,og):
+def head(title,desc,root,path=''):
     return f'''<!doctype html>
 <html lang="en-GB">
 <head>
@@ -55,11 +58,16 @@ def head(title,desc,root,og):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{root}assets/img/{og}.webp">
+<meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{SITE}assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{SITE}{path}">
 <link rel="icon" href="{FAV}">
 <link rel="preload" href="{root}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/css/site.css">
-<noscript><style>.still {{ display: block; }} .play, .dials {{ display: none; }}</style></noscript>
+<noscript><style>.still {{ display: block; }} .play, .dials, .hint {{ display: none; }}</style></noscript>
 '''
 def bar(root,home=False):
     h='' if home else 'index.html'
@@ -85,8 +93,7 @@ def page(id,title,h1,lead,desc,facts,body,still,still_alt,attrs='',og=None,hero=
     </header>
     <div class="dials"></div>
   </section>'''
-    t=head(f'{title} by {NAME}',desc,'../',og or still)+f'''<script type="module" src="../assets/js/project.js"></script>
-</head>
+    t=head(f'{title} by {NAME}',desc,'../',f'work/{FILE[id]}.html')+('<script type="module" src="../assets/js/project.js"></script>\n' if 'data-obj' in hero+body or 'class="swap"' in body else '')+f'''</head>
 <body data-field="{id}">
 {bar('../')}
 <main id="main">
