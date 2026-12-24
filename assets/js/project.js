@@ -22,13 +22,13 @@ function drag(v) {
 const open = $('.open[data-obj]');
 if (open) {
   const id = open.dataset.obj, d = OBJECTS[id];
-  const place = () => (small.matches ? { x: 0, y: +(open.dataset.sy || 0.02), size: +(open.dataset.small || 0.42) } : { x: +(open.dataset.x || 0.2), y: +(open.dataset.y || -0.02), size: +(open.dataset.size || 0.72) });
+  const place = () => (small.matches ? { x: 0, y: +(open.dataset.sy || 0.02), size: +(open.dataset.small || 0.94) } : { x: +(open.dataset.x || 0.2), y: +(open.dataset.y || -0.02), size: +(open.dataset.size || 0.72) });
   const v = new View($('.stage', open), id, place());
   small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
   drag(v);
 
   const box = $('.dials', open);
-  const say = w => `<b>${w.label}</b>, ${w.made ? 'as made' : 'colour idea'}`;
+  const say = w => `<b>${w.label}</b>, ${w.note || (w.made ? 'as made' : 'colour idea')}`;
   box.innerHTML =
     `<fieldset><legend aria-live="polite">${say(d.ways[0])}</legend><div class="sw">` +
     d.ways.map((w, i) => `<label><input type="radio" name="way" value="${w.id}" ${i ? '' : 'checked'}><i>${w.swatch.map(c => `<b style="background:${c}"></b>`).join('')}</i><span class="hide">${w.label}</span></label>`).join('') +
@@ -62,5 +62,24 @@ $$('.view[data-obj]').forEach(el => {
   }
 });
 
+// "watch it go together": scrolling adds one part after another
+$$('.scene').forEach(el => {
+  const id = el.dataset.obj, items = $$('li', el), n = items.length;
+  const place = () => (small.matches ? { x: 0, y: -0.12, size: +(el.dataset.small || 1) } : { x: calm ? 0.27 : 0.17, y: -0.01, size: +(el.dataset.size || 0.86) * (calm ? 0.66 : 1) });
+  const v = new View($('.stage', el), id, place());
+  small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
+  if (calm) return;
+  el.classList.add('runs'); v.target.make = 1;
+  const move = () => {
+    const r = el.getBoundingClientRect(), h = innerHeight; if (r.bottom < -h || r.top > h * 1.5) return;
+    const m = Math.min(n, Math.max(0, -r.top / (r.height - h) * (n - 0.6) + 0.6));
+    v.set('make', Math.max(0.99, m)); v.tyaw = -0.35 + m / n * 0.7;
+    if (id === 'table') { v.set('lift', m > 3.9 && m < 5.8 ? 1 : 0); v.tpitch = 0.22; }
+    if (id === 'lamp') v.set('on', m > 3.9 ? 1 : 0);
+    items.forEach((li, i) => li.classList.toggle('on', i === Math.min(n - 1, Math.floor(m))));
+  };
+  addEventListener('scroll', move, { passive: true }); addEventListener('resize', move); move();
+});
+
 $$('.swap input').forEach(i => { const f = () => i.parentElement.style.setProperty('--cut', i.value + '%'); i.addEventListener('input', f); f(); });
-document.addEventListener('no3d', e => e.target.parentElement.classList.add('no3d'));
+document.addEventListener('no3d', e => { e.target.parentElement.classList.add('no3d'); e.target.closest('.scene')?.classList.remove('runs'); });

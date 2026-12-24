@@ -12,6 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3a712'/%3E%3Ccircle cx='21' cy='12' r='6' fill='%2317191b'/%3E%3Cpath d='M21 17l6 10H15z' fill='%2317191b'/%3E%3Crect x='6' y='6' width='7' height='21' fill='%2317191b'/%3E%3C/svg%3E">
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
+<noscript><style>.still { display: block; } .play, .dials { display: none; }</style></noscript>
 <script type="module" src="../assets/js/project.js"></script>
 </head>
 <body data-field="cup">
@@ -22,7 +23,7 @@
 </header>
 
 <main id="main">
-  <section class="open" data-field="cup" data-obj="cup" data-size=".62" data-small=".44">
+  <section class="open" data-field="cup" data-obj="cup" data-size=".74" data-small=".94">
     <canvas class="stage" tabindex="0" role="img" aria-label="3D model of the Espresso cup. Drag, or use the arrow keys, to turn it."></canvas>
     <img class="still" src="../assets/img/cup/cut-greenware.webp" width="832" height="880" alt="The espresso cup with its ball and cone handle." loading="lazy">
     <header>
@@ -53,10 +54,26 @@
     </div>
   </section>
 
+  <section class="scene" data-obj="mould" style="--n:6" data-size="1" data-small="1.02">
+    <div class="hold">
+      <canvas class="stage" aria-hidden="true"></canvas>
+      <img class="still" src="../assets/img/cup/cut-greenware.webp" width="832" height="880" alt="" loading="lazy">
+      <h2>A cup is really the shape of a hole.</h2>
+      <ol>
+        <li><b>Master<span></span></b><p><span>3D printed, sanded, then sprayed so the plaster lets go of it.</span></p></li>
+        <li><b>First half<span></span></b><p><span>The master lies half in clay. Plaster covers the half that shows.</span></p></li>
+        <li><b>Second half<span></span></b><p><span>Turn it over, take out the clay, pour again.</span></p></li>
+        <li><b>Base<span></span></b><p><span>The cup has a recess underneath, so the mould needs a third part.</span></p></li>
+        <li><b>Slip<span></span></b><p><span>Liquid clay sits in the mould for about five minutes, then gets poured out. Three times, to build up the wall.</span></p></li>
+        <li><b>Cup<span></span></b><p><span>Open the mould and it comes out in one piece, handle and all.</span></p></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="beat">
     <div class="say">
-      <h2>Then it goes into plaster, one half at a time.</h2>
-      <div class="txt"><p>Half the master is bedded in clay and plaster is poured over the other half. Turn it over, take out the clay, pour again. The foot is hollow underneath, so it needs a third piece.</p></div>
+      <h2>Plaster only gives you a few minutes.</h2>
+      <div class="txt"><p>I add it to the water a little at a time, until small islands sit on the surface. Then stir out the bubbles, pour, and tap the box so the last ones rise.</p></div>
     </div>
     <div class="figs">
       <figure class="w6"><img src="../assets/img/cup/plaster-setup.webp" srcset="../assets/img/cup/plaster-setup-800.webp 800w, ../assets/img/cup/plaster-setup.webp 1372w" sizes="(max-width: 48rem) 100vw, 50vw" width="1372" height="1504" alt="The cup master half buried in clay with a plaster board standing next to it." loading="lazy" decoding="async"><figcaption>Bedded in clay</figcaption></figure>
@@ -69,7 +86,7 @@
   <section class="beat">
     <div class="say">
       <h2>The first mould taught me what the second one needed.</h2>
-      <div class="txt"><p>The halves of the first mould slipped, so the seams showed. The second has proper keys that lock the three parts together, and it casts about four cups a day.</p></div>
+      <div class="txt"><p>Cups from the first mould came out with a weak handle. The second has proper keys, so its three parts lock and cannot move while the clay sets. With both moulds running I could cast about four cups a day.</p></div>
     </div>
     <div class="figs">
       <figure class="w6"><img src="../assets/img/cup/mould-first.webp" srcset="../assets/img/cup/mould-first-800.webp 800w, ../assets/img/cup/mould-first.webp 1158w" sizes="(max-width: 48rem) 100vw, 50vw" width="1158" height="695" alt="A rough three-part plaster mould with chipped edges." loading="lazy" decoding="async"><figcaption>First mould</figcaption></figure>
@@ -81,7 +98,7 @@
   <section class="beat">
     <div class="say">
       <h2>The handles kept falling off.</h2>
-      <div class="txt"><p>A solid ball of clay is heavy and shrinks more slowly than a thin wall. I made the ball and the cone hollow, with a pin hole to let the air out, and they stayed on.</p></div>
+      <div class="txt"><p>The ball and cone were too heavy for the thin wall. I made them hollow, closed them by hand with a little slip, and added pin holes so air and moisture could get out in the kiln.</p></div>
     </div>
     <div class="figs">
       <figure class="w5"><img src="../assets/img/cup/casts.webp" srcset="../assets/img/cup/casts-800.webp 800w, ../assets/img/cup/casts.webp 1347w" sizes="(max-width: 48rem) 100vw, 42vw" width="1347" height="1235" alt="Two rough cast cups, one with its handle broken off." loading="lazy" decoding="async"><figcaption>Broken</figcaption></figure>
@@ -105,7 +122,7 @@
   <section class="beat">
     <div class="say">
       <h2>What I would change.</h2>
-      <div class="txt"><p>Give the clay longer to dry. Most of what broke, broke because I rushed. Then colour: red, yellow, blue and black glazes. You can try some of those at the top of this page.</p></div>
+      <div class="txt"><p>Plan for drying. The mould, the cast and the glaze each took longer than I expected. I would also spend more time cleaning up the mould, so there is less to fix on every cup. Then colour: red, yellow, blue and black glazes. You can try some of those at the top of this page.</p></div>
     </div>
   </section>
 

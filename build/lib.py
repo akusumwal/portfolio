@@ -30,6 +30,20 @@ def beat(h,txt='',rest='',field=''):
 '''
 def pull(q,p): return f'  <section class="pull">\n    <blockquote>“{q}”</blockquote>\n    <p>{p}</p>\n  </section>\n\n'
 def view(obj,cap,size='.9',small='.95',way=''): return f'    <div class="view" data-obj="{obj}" data-size="{size}" data-small="{small}"{f" data-way={chr(34)}{way}{chr(34)}" if way else ""}><canvas class="stage" tabindex="0" role="img" aria-label="3D model. Drag, or use the arrow keys, to turn it."></canvas><p>{cap}</p></div>\n'
+def scene(id,h,steps,still,attrs=''):
+    w,hh=Image.open(f'{R}assets/img/{still}.webp').size
+    li=''.join(f'        <li><b>{a}<span>{n}</span></b><p><span>{t}</span></p></li>\n' for a,n,t in steps)
+    return f'''  <section class="scene" data-obj="{id}" style="--n:{len(steps)}"{attrs}>
+    <div class="hold">
+      <canvas class="stage" aria-hidden="true"></canvas>
+      <img class="still" src="../assets/img/{still}.webp" width="{w}" height="{hh}" alt="" loading="lazy">
+      <h2>{h}</h2>
+      <ol>
+{li}      </ol>
+    </div>
+  </section>
+
+'''
 def head(title,desc,root,og):
     return f'''<!doctype html>
 <html lang="en-GB">
@@ -45,11 +59,12 @@ def head(title,desc,root,og):
 <link rel="icon" href="{FAV}">
 <link rel="preload" href="{root}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/css/site.css">
+<noscript><style>.still {{ display: block; }} .play, .dials {{ display: none; }}</style></noscript>
 '''
 def bar(root,home=False):
     h='' if home else 'index.html'
     return f'''<a class="skip" href="#main">Skip to the work</a>
-<header class="bar">
+<header class="bar"{' data-field="saar"' if home else ''}>
   <a href="{root}index.html">{NAME}</a>
   <nav aria-label="Main"><a href="{root}index.html#work">Work</a><a href="{root}index.html#about">About</a><a href="#contact">Contact</a></nav>
 </header>

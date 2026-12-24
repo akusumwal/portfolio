@@ -5,17 +5,20 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const small = matchMedia('(max-width: 47.99rem)');
 
 const ACT = { saar: 'fold', table: 'lift', cup: 'stack', lamp: 'turn', tree: 'lean' };
-const hero = $('.hero'), verbs = $$('.hero h1 a[data-obj]'), play = $('.play');
+const FIT = { table: 0.6, saar: 0.68, tree: 0.68 }; // wide objects get a little less room beside the sentence
+const hero = $('.hero'), verbs = $$('.hero h1 a[data-obj]'), play = $('.play'), bar = $('.bar');
 
 if (hero) {
-  const place = () => (small.matches ? { x: 0, y: -0.24, size: 0.4 } : { x: 0.24, y: -0.06, size: 0.74 });
+  let now = 'saar';
+  const place = () => (small.matches ? { x: 0, y: -0.23, size: 0.94 } : { x: 0.24, y: -0.06, size: FIT[now] || 0.74 });
   const v = new View($('.stage', hero), 'saar', place());
   small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
-  let now = 'saar', timer = 0, clock = 0, running = !calm;
+  let timer = 0, clock = 0, running = !calm;
 
   const pick = id => {
-    now = id; hero.dataset.field = id;
+    now = id; hero.dataset.field = bar.dataset.field = id;
     verbs.forEach(a => a.classList.toggle('on', a.dataset.obj === id));
+    if (!small.matches) v.opts.size = FIT[id] || 0.74;
     v.show(id); clock = 0;
   };
   // each object repeats its own movement, slowly
@@ -48,7 +51,7 @@ if (hero) {
 
 const pieces = $$('.piece').map(el => {
   const id = el.dataset.obj, right = el.classList.contains('r');
-  const place = () => (small.matches ? { x: 0, y: -0.2, size: +(el.dataset.small || 0.42) } : { x: right ? -0.17 : 0.17, y: -0.03, size: +(el.dataset.size || 0.74) });
+  const place = () => (small.matches ? { x: 0, y: -0.2, size: +(el.dataset.small || 0.94) } : { x: right ? -0.17 : 0.17, y: -0.03, size: +(el.dataset.size || 0.74) });
   const v = new View($('.stage', el), id, place());
   small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
   return { el, v, id };

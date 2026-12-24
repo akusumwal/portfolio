@@ -1,7 +1,8 @@
 // The 3D objects on the site: which file, how each one moves, and its colours.
 // To add or change a colourway, edit the `ways` list of that object.
 //   made: true   = this is how the real object was made
-//   made: false  = an idea, shown on the site as "Colour idea"
+//   (nothing)    = an idea, shown on the site as "colour idea"
+//   note: '...'  = your own words instead
 
 const CODES = ['S1', 'G2', 'C3', 'H4', 'A5', 'B6'];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -12,6 +13,11 @@ const stagger = (t, i, n, overlap = 0.55) => {
   return ease(clamp((t - i * len * (1 - overlap)) / len));
 };
 
+// `make` runs from 0 to the number of steps: how far step k has got, and part i of n inside it
+const step = (m, k, i = 0, n = 1) => stagger(clamp((m - k) / 0.8), i, n, 0.6);
+// brings a part in from (x, y, z) away; it is hidden until its step starts
+const bring = (o, name, e, x, y, z) => { const n = o.node(name); if (!n) return; n.visible = e > 0.002; o.shift(name, x * (1 - e), y * (1 - e), z * (1 - e)); };
+
 const steel = { color: '#cfd1d2', metal: 1, rough: 0.32 };
 const paint = (color, rough = 0.5) => ({ color, metal: 0, rough });
 
@@ -20,7 +26,7 @@ export const OBJECTS = {
     file: 'saar.glb',
     name: 'SAAR spice tray',
     yaw: -0.62, pitch: 0.42, zoom: 1,
-    state: { fold: 0, open: 0 },
+    state: { fold: 0, open: 0, make: 6 },
     sliders: [
       { id: 'fold', label: 'Fold the handle' },
       { id: 'open', label: 'Lift the lids' },
@@ -31,15 +37,21 @@ export const OBJECTS = {
     },
     pose(o, s) {
       o.node('handle').rotation.z = 1.36 * ease(clamp(s.fold)) * (1 - clamp(s.open * 4));
+      const m = s.make;
+      for (let i = 1; i <= 6; i++) bring(o, 'ring_' + i, step(m, 1, i - 1, 6), i % 2 ? -0.16 : 0.16, 0, 0);
+      for (let i = 1; i <= 3; i++) bring(o, 'cradle_' + i, step(m, 2, i - 1, 3), 0, -0.13, 0);
+      bring(o, 'handle', step(m, 3), 0, 0.15, 0); bring(o, 'collars', step(m, 3), 0, 0.15, 0);
       CODES.forEach((c, i) => {
-        const e = stagger(clamp(s.open), i, 6);
-        o.lift('lid_' + c, e * 0.07);
-        o.lift('tag_' + c, e * 0.047);
-        o.lift('gasket_' + c, e * 0.026);
+        const e = stagger(clamp(s.open), i, 6), a = step(m, 4, i, 6), b = step(m, 5, i, 6);
+        bring(o, 'body_' + c, a, 0, 0.17, 0);
+        ['lid_', 'tag_', 'gasket_'].forEach(k => { const n = o.node(k + c); if (n) n.visible = b > 0.002; });
+        o.lift('lid_' + c, e * 0.07 + (1 - b) * 0.13);
+        o.lift('tag_' + c, e * 0.047 + (1 - b) * 0.1);
+        o.lift('gasket_' + c, e * 0.026 + (1 - b) * 0.07);
       });
     },
     ways: [
-      { id: 'steel', label: 'Brushed steel', made: true, swatch: ['#cfd1d2', '#8f9396'], mats: {} },
+      { id: 'steel', label: 'Brushed steel', note: 'the final design', swatch: ['#cfd1d2', '#8f9396'], mats: {} },
       { id: 'grey', label: 'Grey prototype', made: true, swatch: ['#77787c', '#cfd1d2'],
         mats: { body: paint('#77787c', 0.8), lids: paint('#77787c', 0.8), engrave: paint('#3b3c40', 0.9) } },
       { id: 'walnut', label: 'Walnut lids', swatch: ['#6b4229', '#cfd1d2'], mats: { lids: paint('#6b4229', 0.55), engrave: paint('#23140b', 0.8) } },
@@ -59,7 +71,7 @@ export const OBJECTS = {
     file: 'coffee-table.glb',
     name: 'Lift-top coffee table',
     yaw: 0.5, pitch: 0.2, zoom: 1.02,
-    state: { lift: 0, draw: 0 },
+    state: { lift: 0, draw: 0, make: 6 },
     sliders: [
       { id: 'lift', label: 'Lift the top' },
       { id: 'draw', label: 'Open the drawers' },
@@ -74,8 +86,15 @@ export const OBJECTS = {
       o.node('strut_rod').rotation.x = q;
       o.node('strut_barrel').rotation.x = q - (a - a0);
       const d = 0.225 * ease(clamp(s.draw));
-      o.shift('drawer_left', -d, 0, 0);
-      o.shift('drawer_right', d, 0, 0);
+      const m = s.make, inl = ['inlay_red', 'inlay_black', 'inlay_blue'];
+      inl.forEach((k, i) => bring(o, k, step(m, 1, i, 3), 0, 0, 0.3));
+      bring(o, 'legs', step(m, 2), 0, -0.3, 0);
+      // the arms go in raised, so you can see them, and close at the very end
+      const dr = step(m, 3), up = step(m, 4), tp = step(m, 5);
+      o.shift('drawer_left', -d - 0.6 * (1 - dr), 0, 0); o.shift('drawer_right', d + 0.6 * (1 - dr), 0, 0);
+      o.node('drawer_left').visible = o.node('drawer_right').visible = dr > 0.002;
+      ['arms_a', 'arms_b', 'strut_rod', 'strut_barrel'].forEach(k => bring(o, k, up, 0, 0.45, 0));
+      const top = o.node('top'); top.visible = tp > 0.002; top.position.y += (1 - tp) * 0.5;
     },
     ways: [
       { id: 'made', label: 'Birch and sapele', made: true, swatch: ['#e3c79b', '#6d3520', '#c8201c', '#1f3fae'], mats: {} },
@@ -119,6 +138,29 @@ export const OBJECTS = {
     ],
   },
 
+  // how the three-part plaster mould works
+  mould: {
+    file: 'mould.glb',
+    name: 'Three-part plaster mould',
+    yaw: 0.55, pitch: 0.5, zoom: 1,
+    state: { make: 6 },
+    sliders: [],
+    setup(o) { o.base_('plaster', paint('#d6d1c6', 0.92)); },
+    pose(o, s) {
+      const m = s.make, open = step(m, 5);
+      const back = step(m, 1), front = step(m, 2);
+      o.node('half_back').visible = back > 0.002; o.shift('half_back', 0, 0, -0.1 * (1 - back) - 0.036 * open);
+      o.node('half_front').visible = front > 0.002; o.shift('half_front', 0, 0, 0.1 * (1 - front) + 0.075 * open); o.node('half_front').position.x = -0.03 * open;
+      bring(o, 'base', step(m, 3), 0, -0.07, 0);
+      const cast = m > 4.5, cup = o.node('cup');
+      cup.visible = m < 3.95 || cast;
+      if (cast !== o.cast) { o.cast = cast; o.mats.body.color.set(cast ? '#b8b1a6' : '#f4f3ef'); o.mats.body.roughness = cast ? 0.75 : 0.45; }
+      const f = clamp((m - 4) / 0.7), slip = o.node('slip');
+      slip.visible = f > 0.01 && open < 0.02; slip.scale.y = 1 + f * 46;
+    },
+    ways: [{ id: 'plaster', label: 'Plaster', made: true, swatch: ['#eceae4'], mats: {} }],
+  },
+
   iterations: {
     file: 'cup-iterations.glb',
     name: 'Five handle ideas for the espresso cup',
@@ -135,7 +177,7 @@ export const OBJECTS = {
     file: 'sconce.glb',
     name: 'Nine-disc lamp',
     yaw: 0.5, pitch: 0.12, zoom: 0.98,
-    state: { turn: 0, on: 0 },
+    state: { turn: 0, on: 0, make: 4 },
     sliders: [
       { id: 'turn', label: 'Turn it round' },
       { id: 'on', label: 'Switch it on' },
@@ -144,6 +186,15 @@ export const OBJECTS = {
     pose(o, s) {
       o.root.rotation.y = s.turn * Math.PI * 2;
       o.glow(clamp(s.on));
+      const m = s.make, sides = { l: [-1, 0, 0], f: [0, 0, 1], r: [1, 0, 0] };
+      let i = 0;
+      for (const [k, v] of Object.entries(sides)) for (let j = 1; j <= 3; j++, i++) {
+        const c = step(m, 1, i, 9), e = step(m, 3, i, 9), q = o.size ? o.size.x : 0.3;
+        bring(o, `clip_${k}_${j}`, c, v[0] * q, 0, v[2] * q);
+        bring(o, `disc_${k}_${j}`, e, v[0] * q * 1.3, 0, v[2] * q * 1.3);
+      }
+      bring(o, 'clip_b_2', step(m, 1, 8, 9), 0, 0, -0.2);
+      ['lampholder', 'bulb', 'cable'].forEach(k => bring(o, k, step(m, 2), 0, o.size ? o.size.y : 0.4, 0));
     },
     ways: [
       { id: 'painted', label: 'Blue, green, yellow', made: true, swatch: ['#1f56a8', '#1d7a4a', '#dfa21a'], mats: {} },
@@ -163,15 +214,17 @@ export const OBJECTS = {
     file: 'daily-tree.glb',
     name: 'Daily Tree coat stand',
     yaw: 0.45, pitch: 0.1, zoom: 0.98, wood: true,
-    state: { build: 1, lean: 0 },
+    state: { build: 1, lean: 0, make: 3 },
     sliders: [
       { id: 'build', label: 'Fix the hooks' },
       { id: 'lean', label: 'Lean it on the wall' },
     ],
     pose(o, s) {
+      const m = s.make;
+      bring(o, 'base', step(m, 1), 0, 0, -0.4);
       for (let i = 1; i <= 7; i++) {
         const n = o.node('hook_' + i), b = o.rest('hook_' + i);
-        const e = stagger(clamp(s.build), i - 1, 7, 0.6);
+        const e = Math.min(stagger(clamp(s.build), i - 1, 7, 0.6), step(m, 2, i - 1, 7));
         const side = Math.sign(b.z) || 1;
         n.position.set(b.x, b.y, b.z + side * (1 - e) * 0.22);
         n.visible = e > 0.002;
