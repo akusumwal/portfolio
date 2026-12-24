@@ -126,7 +126,7 @@ page(h(14,14,130,'It had to hold 30&nbsp;kg. The&nbsp;lift held&nbsp;50.'),tx(15
  pic('table/sanding',14,133,66,56,'Drawer edges, 80 grit first'),pic('table/storage',84,133,70,56,'Space under the top'),pic('table/end',158,133,60,56,'The bracket I printed'),pic('table/carcass',222,133,61,56,'Dry fit, no glue yet',pos=(.5,.3)),name=N)
 # CUP
 opener('cup','Espresso<br>cup','A cylinder, a ball and a cone, slip-cast in plaster moulds.',
- [('Brief','Digital ceramics, BA Year 1'),('When','2026'),('Made with','Rhino, 3D-printed master, three-part plaster mould'),('Finish','Sprayed white glaze')],still('cup',170,164,h=78,bg='cup'),still('cups',243,164,h=140,bg='cup'))
+ [('Brief','Digital ceramics, BA Year 1'),('When','2026'),('Made with','Rhino, 3D-printed master, three-part plaster mould'),('Finish','Sprayed white glaze')],still('cup',164,164,h=78,bg='cup'),still('cups',250,164,h=140,bg='cup'))
 N='Espresso cup'
 page(h(14,14,150,'I had to make the mould twice.'),tx(180,15,103,'Cups from the first mould came out with a weak handle. The second is cleaner, and round keys lock its three parts. With both running I could cast about four cups a day.'),
  *[still(n,14+53.8*i+23,85,w=w,bg='grey')+tx(14+53.8*i,91,48,f'<b>{a}</b><br>{d}',cls='s') for i,(n,w,a,d) in enumerate([('m1',21,'Master','3D printed, then sanded smooth.'),('m2',42,'Two halves','Poured one side at a time.'),('m3',40,'Base','A third part, for the recess underneath.'),('m5',40,'Slip','Liquid clay, five minutes, three times.'),('m6',50,'Cup','Out in one piece, handle and all.')])],

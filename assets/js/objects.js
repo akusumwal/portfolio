@@ -123,11 +123,11 @@ export const OBJECTS = {
       o.copy.forEach((g, i) => {
         const e = stagger(clamp(s.stack), i, 2, 0.3);
         g.visible = e > 0.002;
-        g.position.y = (i + 1) * 0.0412 + (1 - e) * 0.045;
+        g.position.y = (i + 1) * 0.0497 + (1 - e) * 0.045;
         g.rotation.y = (i + 1) * -0.42 * e;
         g.traverse(m => { if (m.isMesh) m.castShadow = e > 0.6; });
       });
-      o.frameHeight = 0.0497 + 0.0824 * ease(clamp(s.stack));
+      o.frameHeight = 0.0497 + 0.0994 * ease(clamp(s.stack));
     },
     ways: [
       { id: 'white', label: 'White glaze', note: 'the design', swatch: ['#f4f3ee'], mats: {} },

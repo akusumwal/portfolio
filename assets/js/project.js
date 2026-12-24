@@ -41,11 +41,19 @@ if (open) {
       ? `<label class="flip">${s.label}<input type="checkbox" role="switch" data-k="${s.id}" ${d.state[s.id] ? 'checked' : ''}></label>`
       : `<label>${s.label}<input type="range" min="0" max="1" step="0.01" value="${d.state[s.id]}" style="--v:${d.state[s.id]}" data-k="${s.id}"></label>`).join('') + `</div>`;
   let touched = false;
+  const slide = (t, x) => { t.value = x; t.style.setProperty('--v', x); v.set(t.dataset.k, x); };
   box.addEventListener('input', e => {
     const t = e.target; touched = true;
     if (t.name === 'way') { v.way(t.value); const w = d.ways.find(w => w.id === t.value); $('legend', box).innerHTML = say(w); if (w.field) { open.style.setProperty('--field', w.field); for (const e of [open, $('.bar')]) e.style.setProperty('--on', w.on || ''); } }
     else if (t.type === 'checkbox') v.set(t.dataset.k, +t.checked);
-    else { t.style.setProperty('--v', t.value); v.set(t.dataset.k, +t.value); }
+    else {
+      slide(t, +t.value);
+      if (id === 'shelf') { // only bent wood fits the box, so the two sliders move together
+        const bend = $('[data-k=bend]', box), pack = $('[data-k=pack]', box);
+        if (t === pack) slide(bend, Math.max(+bend.value, Math.min(1, t.value * 3)));
+        else slide(pack, bend.value < 1 ? Math.min(+pack.value, bend.value / 3) : +pack.value);
+      }
+    }
   });
   // show once what it does, then hand over
   if (!calm) v.canvas.addEventListener('ready', () => {
@@ -53,7 +61,7 @@ if (open) {
     (function demo(t) {
       if (touched) return;
       const p = Math.min(1, (t - t0 - 500) / 2600), q = p < 0 ? 0 : Math.sin(p * Math.PI);
-      const val = from + (to - from) * q; inp.value = val; inp.style.setProperty('--v', val); v.set(s.id, val);
+      const val = from + (to - from) * q; slide(inp, val);
       if (p < 1) requestAnimationFrame(demo);
       else if (d.night) { v.set('on', 1); $('[data-k=on]', box).checked = true; } // the lamp ends switched on
     })(t0);
