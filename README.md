@@ -24,6 +24,22 @@ Do not edit `index.html`, `404.html` or `work/*.html` by hand. They are overwrit
 2. In `build/pages.py` add `fig('project/name', 'What the photo shows', 'Caption', 'w7')`.
    `w7` is the width in twelfths of the page. `low` drops it down a little. `bleed` goes edge to edge.
 
+## Put it online
+
+**Cloudflare Pages** is free and works while this repository stays private.
+
+1. Make a free account at [dash.cloudflare.com](https://dash.cloudflare.com), then open Workers & Pages and choose Create application.
+2. At the bottom of that page follow the link to Pages, then choose Import an existing Git repository.
+3. When GitHub asks, give access to this repository only.
+4. Pick a project name. It becomes the address: `name.pages.dev`.
+5. Set the production branch to `main`, the build command to `sh build/online.sh` and the output directory to `_site`. Save and deploy.
+6. Put the new address in `SITE` in `build/settings.py`, so shared links show the right picture.
+
+After that, every change that reaches `main` goes online by itself.
+
+**GitHub Pages** also works, but on a free account only if the repository is public.
+In Settings, Pages, set Source to GitHub Actions, then run the Site action once.
+
 ## Look at it on your computer
 
 `python3 -m http.server` in this folder, then open http://localhost:8000. Opening the file directly will not load the 3D models.
