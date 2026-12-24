@@ -1,6 +1,6 @@
 import os,html,re
 from PIL import Image
-from settings import NAME, EMAIL, LINKEDIN, SITE
+from settings import NAME, EMAIL, LINKEDIN, SITE, SUB, ASK
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>'
 FAV="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3a712'/%3E%3Ccircle cx='21' cy='12' r='6' fill='%2317191b'/%3E%3Cpath d='M21 17l6 10H15z' fill='%2317191b'/%3E%3Crect x='6' y='6' width='7' height='21' fill='%2317191b'/%3E%3C/svg%3E"
@@ -95,9 +95,10 @@ def page(id,title,h1,lead,desc,facts,body,still,still_alt,attrs='',og=None,hero=
     if hero is None:
         hero=f'''<section class="open" data-field="{id}" data-obj="{id}"{attrs}>
     <canvas class="stage" tabindex="0" role="img" aria-label="3D model of the {h1}. Drag, or use the arrow keys, to turn it."></canvas>
-    {poster(id,num(attrs,'x',.2),num(attrs,'y',-.02),num(attrs,'size',.72),0,num(attrs,'sy',.02),num(attrs,'small',.94),alt=still_alt,first=True)}
+    {poster(id,num(attrs,'x',.2),num(attrs,'y',-.02),num(attrs,'size',.72),0,num(attrs,'sy',.045),num(attrs,'small',.94),alt=still_alt,first=True)}
     <header>
       <h1>{h1}</h1>
+      <p class="for">{SUB[id]}<span>{ASK[id]}</span></p>
       <p class="lead">{lead}</p>
     </header>
     <div class="dials"></div>

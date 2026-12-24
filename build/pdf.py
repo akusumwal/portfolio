@@ -6,7 +6,7 @@
 import sys, os, re
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); sys.path.insert(0, 'build')
 from PIL import Image
-from settings import NAME, EMAIL, LINKEDIN
+from settings import NAME, EMAIL, LINKEDIN, SUB, linked, ASK
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 LINK = f'<a href="{LINKEDIN}">{LINKEDIN.split("www.")[-1]}</a>'
 IM='assets/img/'; ST='build/pdf/stills/'; OUT='build/pdf/o/'; os.makedirs(OUT,exist_ok=True)
@@ -68,12 +68,12 @@ ID,SO=dias(ns['IDEAS']),dias(ns['SOURCES'])
 # 1 cover, which is also the contents
 rows=[('saar','SAAR','saar',44,3),('table','Coffee table','tablel',44,12),('cup','Espresso cup','cups',None,17),('lamp','Wall sconce','lamp',None,21),('shelf','Bent wood shelf','shelf',44,24),('tree','Daily Tree','tree',None,27)]
 if SHORT: rows=[(c,n,st,88,KEEP.index(pg)+1) for c,n,st,w,pg in rows if pg in KEEP]
-s=t('h1',14,13,270,NAME+'<br>makes objects that '+('fold, lift and bend.' if SHORT else 'fold, lift, stack, glow, bend and lean.')).replace('<h1 ','<h1 data-c ')
+s=t('h1',14,13,270,'I make objects that '+('fold, lift and bend.' if SHORT else 'fold, lift, stack, glow, bend and lean.')).replace('<h1 ','<h1 data-c ')
 k=297/len(rows)
 for i,(c,n,st,w,pg) in enumerate(rows):
     s+=f'<div class="a z0" style="left:{k*i:.2f}mm;top:98mm;width:{k+.1:.2f}mm;height:112mm;background:{C[c]};color:{ON[c]};padding:5mm 6mm;font-size:11pt;font-weight:620;display:flex;justify-content:space-between;align-items:flex-start"><span>{n}</span><span>{pg}</span></div>'
     s+=still(st,k*i+k/2+(4 if st in ('lamp','cups') else 0),201,w=w,h=None if w else 68 if st=='lamp' else 78,bg=c)
-s+=tx(14,81,150,'Product and Furniture Design portfolio, 2026',cls='lead')
+s+=tx(14,75,150,f'{NAME}<br>Product and Furniture Design portfolio, 2026',cls='lead')
 page(s,folio=False)
 # 2 about
 page(h(14,14,130,'I think with my hands first, then the computer.'),
@@ -85,10 +85,10 @@ page(h(14,14,130,'I think with my hands first, then the computer.'),
  tx(152,143,62,'<b>Making</b><br>Timber and plywood<br>Mould making and slip casting<br>Sheet metal and rod<br>CNC routing, laser cutting, 3D printing<br>Machine sewing',cls='s'),
  tx(221,143,62,'<b>Computer</b><br>Rhino, Fusion 360, Blender<br>Photoshop, Illustrator, Premiere Pro<br>HTML, CSS, JavaScript',cls='s'),bg='grey',name=NAME)
 def opener(id,title,lead,fx,*st,bg=None):
-    page(t('h1',14,14,190,title),tx(14,14+27*(title.count('<br>')+1)+3,92,lead,cls='lead'),*st,facts(fx,y=178),bg=bg or id,name=re.sub('<.*?>',' ',title))
+    page(t('h1',14,14,190,title),tx(14,14+27*(title.count('<br>')+1)+3,100,'<b>'+SUB[id]+'</b><br><span style="display:block;text-wrap:balance">'+ASK[id]+'</span>',cls='lead'),tx(14,14+27*(title.count('<br>')+1)+26,92,lead,cls='lead'),*st,facts(fx,y=178),bg=bg or id,name=re.sub('<.*?>',' ',title))
 # SAAR
 opener('saar','SAAR','A spice tray that sits in the drawer, then lifts out and comes with you to the hob.',
- [('Brief','bulthaup Future Kitchen, BA Year 2'),('When','September to December 2026'),('Result','Winner, bulthaup Mayfair Award'),('Made with','Rhino, Blender, hand-bent aluminium, 3D printing')],still('saar',193,164,w=172,bg='saar'))
+ [('Course','BA Year 2, Future Kitchen brief'),('When','September to December 2026'),('Result','Winner, bulthaup Mayfair Award'),('Made with','Rhino, Blender, hand-bent aluminium, 3D printing')],still('saar',193,164,w=172,bg='saar'))
 page(pic('saar/exhibit-close',0,0,297,190),t('div',45,198.6,200,'<p>The working prototype: hand-bent aluminium, 3D-printed pots, real spices.</p>','s'),name='SAAR')
 N='SAAR'
 page(h(14,14,120,'The drawer has two valleys in it.'),tx(152,15,131,'bulthaup asked for something for the kitchen of the next 10 to 20 years. Their b3 drawer has a floor shaped like two Vs, each 95 mm wide. In the showroom the spices were loose glass jars, and nothing was made to be carried to the hob. In working kitchens, a colour or a label told you what was where.'),
@@ -113,7 +113,7 @@ page(h(14,14,120,'It won the bulthaup Mayfair Award.'),tx(14,50,112,'On 2 Decemb
  pic('saar/exhibit-island',145,14,138,172,'The showroom on the day'),pic('saar/hero',14,113,123,73,'Render: how it should look in steel'),name=N)
 # TABLE
 opener('table','Coffee<br>table','A coffee table whose top lifts up, for eating or working on the sofa.',
- [('Brief','A-Level Design and Technology, for a real client'),('When','2023 to 2024'),('Size','850 × 450 mm body. 450 mm high, 600 mm with the top up'),('Made with','Timber body, sapele and birch top, acrylic. Fusion 360, CNC, laser cutting')],still('tablel',196,166,w=176,bg='table'))
+ [('Course','A-Level Design and Technology'),('When','2023 to 2024'),('Size','850 × 450 mm body. 450 mm high, 600 mm with the top up'),('Made with','Timber body, sapele and birch top, acrylic. Fusion 360, CNC, laser cutting')],still('tablel',196,166,w=176,bg='table'))
 N='Coffee table'
 page(pic('table/raised',0,0,297,190,pos=(.5,.6)),t('div',45,194.6,205,'<p>The client is a chef who wanted one table to do several jobs in a small room. Lifted, the top is 600 mm high and comes towards you, so you can eat or work on the sofa without bending over.</p>','s'),name=N)
 page(h(14,14,120,'Each sketch went back to the client.'),tx(152,15,131,'The first ideas were too big. The client called one top huge, heavy and unnecessary, and they were right. Each round lost some bulk and kept what they liked.'),
@@ -126,7 +126,7 @@ page(h(14,14,130,'It had to hold 30&nbsp;kg. The&nbsp;lift held&nbsp;50.'),tx(15
  pic('table/sanding',14,133,66,56,'Drawer edges, 80 grit first'),pic('table/storage',84,133,70,56,'Space under the top'),pic('table/end',158,133,60,56,'The bracket I printed'),pic('table/carcass',222,133,61,56,'Dry fit, no glue yet',pos=(.5,.3)),name=N)
 # CUP
 opener('cup','Espresso<br>cup','A cylinder, a ball and a cone, slip-cast in plaster moulds.',
- [('Brief','Digital ceramics, BA Year 1'),('When','2026'),('Made with','Rhino, 3D-printed master, three-part plaster mould'),('Finish','Sprayed white glaze')],still('cup',164,164,h=78,bg='cup'),still('cups',250,164,h=140,bg='cup'))
+ [('Course','BA Year 1'),('When','2026'),('Made with','Rhino, 3D-printed master, three-part plaster mould'),('Finish','Sprayed white glaze')],still('cup',164,164,h=78,bg='cup'),still('cups',250,164,h=140,bg='cup'))
 N='Espresso cup'
 page(h(14,14,150,'I had to make the mould twice.'),tx(180,15,103,'Cups from the first mould came out with a weak handle. The second is cleaner, and round keys lock its three parts. With both running I could cast about four cups a day.'),
  *[still(n,14+53.8*i+23,85,w=w,bg='grey')+tx(14+53.8*i,91,48,f'<b>{a}</b><br>{d}',cls='s') for i,(n,w,a,d) in enumerate([('m1',21,'Master','3D printed, then sanded smooth.'),('m2',42,'Two halves','Poured one side at a time.'),('m3',40,'Base','A third part, for the recess underneath.'),('m5',40,'Slip','Liquid clay, five minutes, three times.'),('m6',50,'Cup','Out in one piece, handle and all.')])],
@@ -137,7 +137,7 @@ page(h(14,14,120,'The handles kept falling off.'),tx(152,15,131,'The ball and co
 page(pic('cup/render',0,0,297,147),h(14,155,130,'The next cup gets a lighter handle.'),tx(152,156,131,'I would hollow out the ball and cone from the start, and leave more time for drying, because the mould, the cast and the glaze each took longer than I expected. Then colour. This is a render of the glazes I want to try.'),name=N)
 # LAMP
 opener('lamp','Wall<br>sconce','Nine painted discs around one bulb, for soft light at home.',
- [('Brief','Wall lighting, BA Year 1'),('When','2026'),('Stage','Working prototype, wall fixing still to solve'),('Made with','Sheet metal, steel rod, 3D-printed clips, paint')],still('lampon',212,186,h=186,bg='night'),bg='night')
+ [('Course','BA Year 1'),('When','2026'),('Stage','Working prototype, wall fixing still to solve'),('Made with','Sheet metal, steel rod, 3D-printed clips, paint')],still('lampon',212,186,h=186,bg='night'),bg='night')
 N='Wall sconce'
 page(h(14,14,120,'Card first, then sheet metal.'),tx(152,15,131,'Card is quick, so I could move a disc, stand back, and move it again until the gaps were right. Then each disc is cut on the shears and rounded on the belt sander. A 3D-printed clip grips two rods where they cross, and does all the joining.'),
  pic('lamp/card-front',14,48,49,82,'Card model'),pic('lamp/rods-bent',67,48,49,82,'Bending the frame'),pic('lamp/shears',120,48,78,82,'Square corners off first'),pic('lamp/sander',202,48,81,82,'Then round'),
@@ -146,7 +146,7 @@ page(pic('lamp/final',14,14,78,168,'The finished lamp, in the workshop'),h(104,1
  pic('lamp/render',104,80,179,102,'Render from my CAD file: how the light would fall on a wall'),name=N)
 # SHELF
 opener('shelf','Bent wood<br>shelf','Two bent pieces of walnut that slot together on the wall and come apart to fit in a box.',
- [('Brief','SCP Boxed Collection, BA Year 1'),('When','October to December 2025'),('Stage','Prototype in walnut-faced wood'),('Made with','Laminated bending, walnut, plywood models. Rhino renders')],still('shelf',204,158,w=172,bg='shelf'))
+ [('Course','BA Year 1'),('When','Autumn 2025'),('Stage','Prototype in walnut-faced wood'),('Made with','Laminated bending, walnut, plywood models. Rhino renders')],still('shelf',204,158,w=172,bg='shelf'))
 N='Bent wood shelf'
 page(h(14,14,125,'It started as one strip, bent into a loop.'),tx(152,15,131,'SCP’s Boxed Collection is made of things a customer can carry home the same day, in a standard 480 × 400 × 390 mm box, 10 to 50 made at a time. My first shelf was one strip with a loop for hats and scarves. The note I got back was “form over function”. The curve is open at the back, so a hat would fall straight out.'),
  f'<div class="a z0" style="left:0;top:130mm;width:297mm;height:80mm;background:{C["shelf"]}"></div>',
@@ -157,14 +157,14 @@ page(pic('shelf/made',14,14,176,92,'The walnut shelf I made, with the first loop
  *[pic(f'shelf/{n}',14+68.33*i,150,64,36) for i,n in enumerate(['olive','sage','rose','violet'])],name=N)
 # TREE
 opener('tree','Daily Tree','A coat stand made from nine straight pieces of wood. It leans on the wall, so it needs no drilling.',
- [('Brief','Simple Systems, BA Year 1'),('When','2026'),('Size','1250 mm tall, 300 mm wide'),('Made with','Solid timber, glue, nail gun. 1:5 models and Rhino')],still('tree',215,166,h=150,bg='tree'))
+ [('Course','BA Year 1'),('When','2026'),('Size','1250 mm tall, 300 mm wide'),('Made with','Solid timber, glue, nail gun. 1:5 models and Rhino')],still('tree',215,166,h=150,bg='tree'))
 N='Daily Tree'
-page(h(14,14,120,'A small model showed me the weak spot.'),tx(152,15,131,'The brief was to do more with less: standard timber, straight cuts, no joints a beginner could not make. At 1:5 I fixed the hooks to the sides of the post and could see they would never hold a coat. The front and back faces give more wood to glue and nail into, so I moved them there. It still wants a second foot, to take more weight.'),
+page(h(14,14,120,'A small model showed me the weak spot.'),tx(152,15,131,'The brief was to do more with less, so I kept to standard timber and straight cuts, with no difficult joinery. It can be made quickly. At 1:5 I fixed the hooks to the sides of the post and could see they would never hold a coat. The front and back faces give more wood to glue and nail into, so I moved them there. It still wants a second foot, to take more weight.'),
  pic('tree/studio',14,48,70,140,'The finished stand'),pic('tree/sketches',88,48,107,65.3,'First ideas'),pic('tree/model',199,48,26,65.3,'1:5 model'),pic('tree/models-2',229,48,54,65.3,'Building it at 1:5'),
  pic('tree/making-2',88,125,46,63,'Laid out before glue'),pic('tree/making-4',138,125,57,63,'Glued, then nailed'),pic('tree/hooks',199,125,84,63,'Seven hooks, both faces'),name=N)
 # close
 page(t('h1',14,14,250,'Have a bench free?').replace('<h1 ','<h1 data-d '),tx(14,48,120,'I’d love to hear about your studio.',''+MAIL+'',''+LINK+'',cls='lead'),
- pic('leftovers/holds-cut',14,118,269,64,bg=C['left'],fit=True),tx(170,49,113,'<b>On the bench now: London Leftovers</b><br>Old climbing holds from The Castle Climbing Centre, a bike from The Bike Project and hangers from Raeburn. Each keeps its marks and its colour, and gets new parts cut from hardwood offcuts.'),bg='left',name=NAME)
+ pic('leftovers/holds-cut',14,118,269,64,bg=C['left'],fit=True),tx(170,49,113,linked('<b>On the bench now: London Leftovers</b><br>Old climbing holds from The Castle Climbing Centre, a bike from The Bike Project and hangers from Raeburn. Each keeps its marks and its colour, and gets new parts cut from hardwood offcuts.')),bg='left',name=NAME)
 
 # ---------------- the look
 css='''@font-face{font-family:A;src:url(../../assets/fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}

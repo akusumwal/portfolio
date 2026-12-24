@@ -83,7 +83,7 @@ b+=beat('Next, in welded steel.',
  figs(fig('saar/hero','Render of the steel spice tray on a dark worktop with its handle up.','Render: how it should look in steel','bleed')))
 page('saar','SAAR, a spice tray','SAAR','A spice tray that sits in the drawer, then lifts out and comes with you to the hob.',
  'SAAR is a wire spice tray for the bulthaup prism drawer. Winner of the bulthaup Mayfair Award 2026.',
- [('Brief','bulthaup Future Kitchen, BA Year 2'),('When','September to December 2026'),('Result','Winner, bulthaup Mayfair Award'),('Made with','Rhino, Blender, hand-bent aluminium, 3D printing')],
+ [('Course','BA Year 2, Future Kitchen brief'),('When','September to December 2026'),('Result','Winner, bulthaup Mayfair Award'),('Made with','Rhino, Blender, hand-bent aluminium, 3D printing')],
  b,'saar/exhibit-cut','The SAAR prototype: grey pots in a wire tray.',' data-size=".94" data-small=".97"')
 
 # ---------------- TABLE
@@ -131,13 +131,13 @@ b+=beat('Next time the drawers will close flush.',
  ['These sit 2 to 3 mm proud. I would also make new handle brackets, strong enough to carry the brass without glue, and hang a net under the curved cut-out, to use the empty space there for books.',
   'It was shown at the End of Year 13 Exhibition at Dover Grammar School for Boys in 2024. The 3D model at the top of this page is rebuilt from my drawings and photos.'])
 page('table','Lift-top coffee table','Coffee table','A coffee table whose top lifts up, for eating or working on the sofa.',
- 'A coffee table with a lifting top, Bauhaus inlay and two drawers. Designed and made by Ayan, with CNC and laser-cut parts.',
- [('Brief','A-Level Design and Technology, for a real client'),('When','2023 to 2024'),('Size','850 × 450 mm body, 900 × 500 mm top. 450 mm high, 600 mm with the top up'),('Made with','Timber body, sapele and birch top, acrylic, hairpin legs. Fusion 360, CNC, laser cutting')],
+ 'A coffee table with a lifting top, Bauhaus inlay and two drawers. I designed and made it, with CNC and laser-cut parts.',
+ [('Course','A-Level Design and Technology'),('When','2023 to 2024'),('Size','850 × 450 mm body, 900 × 500 mm top. 450 mm high, 600 mm with the top up'),('Made with','Timber body, sapele and birch top, acrylic, hairpin legs. Fusion 360, CNC, laser cutting')],
  b,'table/cut-raised','The coffee table with its top raised.',' data-size=".84" data-small=".97"')
 
 # ---------------- CUP
 b=beat('The fifth handle was the right one.',
- ['I wanted a cup made only of Bauhaus shapes. I tried bowls, then kept a plain cylinder. For the handle I drew five versions in Rhino. A bar and a cone, a ball on a tall cone, a bar and a ball. The one I chose is a ball sitting on a small cone, which gives your fingers something to grip.'],
+ ['The cup had to be slip-cast in a small batch, at most 90 mm tall and 80 mm wide, and any handle had to be solid, not a loop for a finger. I wanted to make it only from Bauhaus shapes. I tried bowls, then kept a plain cylinder. For the handle I drew five versions in Rhino. A bar and a cone, a ball on a tall cone, a bar and a ball. The one I chose is a ball sitting on a small cone, which gives your fingers something to grip.'],
  view('iterations','The five handles, from my CAD file.',size='1.62',small='1.1',still='cup/iterations',field='lamp'))
 b+=beat('It starts as something you can sand.',
  ['I 3D printed the cup as a master and sanded the layer lines away, because plaster copies everything, scratches included.'],
@@ -179,12 +179,12 @@ b+=beat('The next cup gets a lighter handle.',
       fig('cup/render','Render of four cups on pink: all white, white with a red ball, black with a yellow ball, and all blue.','Render: glazes I want to try','bleed')))
 page('cup','Espresso cup','Espresso cup','A cylinder, a ball and a cone, slip-cast in plaster moulds.',
  'A Bauhaus-inspired espresso cup with a ball and cone handle, slip-cast in a three-part plaster mould.',
- [('Brief','Digital ceramics, BA Year 1'),('When','2026'),('Made with','Rhino, 3D-printed master, three-part plaster mould, slip casting, sprayed white glaze')],
+ [('Course','BA Year 1'),('When','2026'),('Made with','Rhino, 3D-printed master, three-part plaster mould, slip casting, sprayed white glaze')],
  b,'cup/cut-greenware','The espresso cup with its ball and cone handle.',' data-size=".74" data-small=".94"')
 
 # ---------------- LAMP
 b=beat('Nine discs stand between you and the bulb.',
- ['From the front they hide it. Their backs are bare metal, so the light bounces off them and comes out round the edges.',
+ ['The brief wanted soft light that washes over a wall, using sheet metal or tube. So from the front the discs hide the bulb. Their backs are bare metal, so the light bounces off them and comes out round the edges.',
   'I designed it in card first. Card is quick, so I could move a disc, stand back, and move it again until the gaps and overlaps were right. The colours stayed, but on the finished lamp blue went from the bottom to the top.'],
  figs(fig('lamp/card-front','Card model of the lamp: yellow, dark green and pale blue circles on a thin frame.','Card model, front','w5'),
       fig('lamp/card-angle','The card model seen from an angle, showing the discs on each side.','And from the side','w5 s8 low'),
@@ -216,7 +216,7 @@ b+=beat('It still needs a way onto the wall.',
  figs(fig('lamp/render','Render of the lamp on a dim wall. Light escapes between the discs and fans out across the plaster.','Render from my CAD file: how the light would fall on a wall','bleed stand')))
 page('lamp','Wall sconce','Wall sconce','Nine painted discs around one bulb, for soft light at home.',
  'A wall light made from nine painted metal discs on a bent steel frame, held by 3D-printed clips.',
- [('Brief','Wall lighting, BA Year 1'),('When','2026'),('Stage','Working prototype, wall fixing still to solve'),('Made with','Sheet metal, steel rod, 3D-printed clips, paint. Card models and Rhino')],
+ [('Course','BA Year 1'),('When','2026'),('Stage','Working prototype, wall fixing still to solve'),('Made with','Sheet metal, steel rod, 3D-printed clips, paint. Card models and Rhino')],
  b,'lamp/cut','The finished lamp with blue, green and yellow discs.',' data-size=".76" data-small=".94"')
 
 # ---------------- SHELF
@@ -249,12 +249,12 @@ b+=beat('One shelf, four walls.',
  row(*[fig(f'shelf/{n}',f'Render of the walnut shelf on {a} wall, with a plant and small things on it.') for n,a in [('olive','an olive green'),('sage','a pale sage'),('rose','a deep pink'),('violet','a violet')]],cols=2,ratio='1.926'))
 page('shelf','Bent wood shelf','Bent wood shelf','Two bent pieces of walnut that slot together on the wall and come apart to fit in a box.',
  'A wall shelf in bent walnut, designed for the SCP Boxed Collection brief. Two pieces slot together and pack into one box.',
- [('Brief','SCP Boxed Collection, BA Year 1'),('When','October to December 2025'),('Stage','Prototype in walnut-faced wood'),('Made with','Laminated bending, walnut, plywood models. Rhino renders')],
+ [('Course','BA Year 1'),('When','Autumn 2025'),('Stage','Prototype in walnut-faced wood'),('Made with','Laminated bending, walnut, plywood models. Rhino renders')],
  b,'shelf/cut','The bent walnut shelf on an olive wall.',' data-size=".74" data-x=".215" data-small=".85"')
 
 # ---------------- TREE
 b=beat('The brief was to do more with less.',
- ['Simple Systems asks for useful furniture from ordinary timber, in the spirit of Ishinomaki Lab. So: standard sections, straight cuts, no joints a beginner could not make.',
+ ['Simple Systems asks for small furniture that is easy to put together by hand, in the spirit of Ishinomaki Lab: solid wood, glue, nails, and as little material as possible. So I kept to standard timber and straight cuts, with no difficult joinery. It can be made quickly.',
   'I drew a coat stand that branches like a tree and leans on the wall, so it needs no drilling. That makes it right for a rented room or a small hallway.'],
  figs(fig('tree/studio','The finished coat stand leaning on a white wall, seen whole.','','w4'),
       fig('tree/sketches','Three line sketches of coat stands with branching hooks.','First ideas','w8 low',frame=True)))
@@ -282,29 +282,30 @@ b+=beat('It wants a second foot.',
  figs(fig('tree/detail','The foot of the coat stand where the post meets the base board.','The base today','w8 s4')))
 page('tree','Daily Tree, a coat stand','Daily Tree','A coat stand made from nine straight pieces of wood.',
  'Daily Tree is a leaning coat stand made from nine straight cuts of timber, glue and pins.',
- [('Brief','Simple Systems, BA Year 1'),('When','2026'),('Size','1250 mm tall, 300 mm wide'),('Made with','Solid timber, glue, nail gun. 1:5 models and Rhino')],
+ [('Course','BA Year 1'),('When','2026'),('Size','1250 mm tall, 300 mm wide'),('Made with','Solid timber, glue, nail gun. 1:5 models and Rhino')],
  b,'tree/cut','The Daily Tree coat stand.',' data-size=".84" data-small=".96"')
 
 # ---------------- LEFTOVERS
 hero='''<section class="open" data-field="left">
     <header>
       <h1>London Leftovers</h1>
+      <p class="for">'''+SUB['left']+'<span>'+ASK['left']+'</span>'+'''</p>
       <p class="lead">Things London has finished with, and what they could do next. This one is still on the bench.</p>
     </header>
     <div class="holds">'''+img('leftovers/holds-cut','Six old climbing holds in a row: yellow, black, spotted purple, green, yellow and red.','100vw',True)+img('leftovers/holds-a','','100vw',cls='more')+img('leftovers/holds-b','','100vw',cls='more b')+'''</div>
   </section>'''
 b=beat('Three places in London gave me things they had finished with.',
- ['The brief is reuse and recycle, so I started by asking. The Castle Climbing Centre gave me retired holds of every size. The Bike Project gave me a whole bike. Raeburn, the fashion studio that remakes surplus fabric, gave me hangers, lanyards and cloth.'],
- figs(fig('leftovers/bag','A bright orange bag full of old climbing holds in many colours.','Holds from The Castle Climbing Centre','w5'),
-      fig('leftovers/bike','An old mountain bike on a stand in a bike workshop.','A bike from The Bike Project','w7 low'),
+ [linked('The brief is to find a new life for things people have finished with, so I started by asking. The Castle Climbing Centre gave me retired holds of every size. The Bike Project gave me a whole bike. Raeburn, the fashion studio that remakes surplus fabric, gave me hangers, lanyards and cloth.')],
+ figs(fig('leftovers/bag','A bright orange bag full of old climbing holds in many colours.',linked('Holds from The Castle Climbing Centre'),'w5'),
+      fig('leftovers/bike','An old mountain bike on a stand in a bike workshop.',linked('A bike from The Bike Project'),'w7 low'),
       fig('leftovers/bike-parts','The same bike taken apart on the floor.','The same bike, taken apart','w7'),
-      fig('leftovers/hangers','Black clothes hangers and printed lanyards on camouflage fabric.','Hangers and lanyards from Raeburn','w5 low')))
+      fig('leftovers/hangers','Black clothes hangers and printed lanyards on camouflage fabric.',linked('Hangers and lanyards from Raeburn'),'w5 low')))
 b+=beat('The plan: new parts in hardwood.',
- ['Each object keeps its marks and its colour. I add parts cut from hardwood offcuts that give it a new job.',
+ ['The old object has to stay easy to see, so each one keeps its marks and its colour. I add parts cut from hardwood offcuts that give it a new job.',
   'This page will grow as the work does.'],
  figs(fig('leftovers/holds-wide','Six climbing holds lined up on a white bench below a bookshelf.','','bleed')))
 page('left','London Leftovers','London Leftovers','','An ongoing reuse project with objects from The Bike Project, The Castle Climbing Centre and Raeburn.',
- [('Brief','Reuse and Recycle, BA Year 2'),('When','November 2026, in progress'),('With','The Bike Project, The Castle Climbing Centre, Raeburn')],
+ [('Course','BA Year 2'),('When','November 2026, in progress'),('With',linked('The Bike Project, The Castle Climbing Centre, Raeburn'))],
  b,'leftovers/holds-cut','',hero=hero)
 
 # ---------------- HOME
@@ -316,6 +317,7 @@ def piece(id,h,p,meta,right=False,attrs='',photo='',cap='',alt=''):
       <figure class="real">{img(photo,'','(max-width: 48rem) 86vw, 50vw',root='')}<figcaption>{cap}</figcaption></figure>
       <div class="say">
         <h2>{h}</h2>
+        <p class="for">{SUB[id]}<span>{ASK[id]}</span></p>
         <p>{p}</p>
         <p class="meta">{meta}</p>
         <a class="go" href="work/{FILE[id]}.html">See how it was made {ARROW}</a>
@@ -328,7 +330,7 @@ reel=[('cup/plaster-setup','The cup master half buried in clay.','Bedding the cu
 # the tiles under the opening: colour, page, name, picture size
 ALL=[('saar','saar','SAAR',557,373),('table','coffee-table','Coffee table',678,341),('cup','espresso-cup','Espresso cup',514,443),('lamp','wall-sconce','Wall sconce',449,596),('shelf','bent-wood-shelf','Bent wood shelf',700,348),('tree','daily-tree','Daily Tree',286,629),('left','london-leftovers','London Leftovers',425,352)]
 START='lamp' # the object the home page opens on: saar, table, cup, lamp, shelf or tree. SAAR comes straight after, so a different one stops it showing twice.
-home=head(f'{NAME}, product and furniture designer',f'Portfolio of {NAME}, a second-year Product and Furniture Design student in London. Winner of the bulthaup Mayfair Award 2026.','')+early('','home',START)+f'''<script type="module" src="assets/js/home.js"></script>
+home=head(f'{NAME}, product and furniture designer',f'I’m {NAME}, a second-year Product and Furniture Design student in London. I won the bulthaup Mayfair Award 2026.','')+early('','home',START)+f'''<script type="module" src="assets/js/home.js"></script>
 </head>
 <body>
 {bar('',True,START)}
@@ -336,26 +338,26 @@ home=head(f'{NAME}, product and furniture designer',f'Portfolio of {NAME}, a sec
   <section class="hero" data-field="{START}">
     <canvas class="stage" aria-hidden="true"></canvas>
     {poster(START,.24,-.06,{'table':.6,'saar':.68,'tree':.68,'cup':.58,'lamp':.72,'shelf':.66}[START],0,-.23,.94,'','',True)}
-    <h1>{NAME} makes objects that <span class="nb"><a href="work/saar.html" data-obj="saar">fold</a>,</span> <span class="nb"><a href="work/coffee-table.html" data-obj="table">lift</a>,</span> <span class="nb"><a href="work/espresso-cup.html" data-obj="cup">stack</a>,</span> <span class="nb"><a href="work/wall-sconce.html" data-obj="lamp">glow</a>,</span> <a href="work/bent-wood-shelf.html" data-obj="shelf">bend</a> and <span class="nb"><a href="work/daily-tree.html" data-obj="tree">lean</a>.</span></h1>
+    <h1>I make objects that <span class="nb"><a href="work/saar.html" data-obj="saar">fold</a>,</span> <span class="nb"><a href="work/coffee-table.html" data-obj="table">lift</a>,</span> <span class="nb"><a href="work/espresso-cup.html" data-obj="cup">stack</a>,</span> <span class="nb"><a href="work/wall-sconce.html" data-obj="lamp">glow</a>,</span> <a href="work/bent-wood-shelf.html" data-obj="shelf">bend</a> and <span class="nb"><a href="work/daily-tree.html" data-obj="tree">lean</a>.</span></h1>
     <div class="foot">
-      <p>Second-year Product and Furniture Design student in London, looking for studio experience. Winner of the bulthaup Mayfair Award 2026.</p>
+      <p>I’m {NAME}, a second-year Product and Furniture Design student in London, looking for studio experience. I won the bulthaup Mayfair Award 2026.</p>
       <button class="play" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg><span>Pause</span></button>
     </div>
   </section>
 
   <nav class="all" id="work" aria-label="All projects">
-'''+''.join(f'''    <a href="work/{f}.html" data-field="{k}"><img src="assets/img/all/{k}.webp" width="{w}" height="{h}" alt=""><span>{n}</span></a>
+'''+''.join(f'''    <a href="work/{f}.html" data-field="{k}"><img src="assets/img/all/{k}.webp" width="{w}" height="{h}" alt=""><span>{n}<small>{SUB[k]}</small></span></a>
 ''' for k,f,n,w,h in ALL)+'''  </nav>
 '''
 home+=piece('saar','SAAR','Six spices in one wire tray. It sits in the drawer and lifts out to the hob.','Winner, bulthaup Mayfair Award 2026',photo='saar/exhibit-close',cap='The prototype, on show at bulthaup Mayfair',alt='The SAAR spice tray prototype.',attrs=' data-size=".9" data-small=".97"')
-home+=piece('table','Coffee table','The top lifts up and comes towards you, for dinner on the sofa.','Made for a chef, 2024',True,photo='table/raised',cap='The finished table, top raised',alt='The coffee table with its top raised.',attrs=' data-size=".86" data-small=".9"')
+home+=piece('table','Coffee table','The top lifts up and comes towards you, for dinner on the sofa.','Birch and sapele, 2024',True,photo='table/raised',cap='The finished table, top raised',alt='The coffee table with its top raised.',attrs=' data-size=".86" data-small=".9"')
 home+=piece('cup','Espresso cup','A cylinder, a ball and a cone, cast in plaster moulds I made myself.','Slip-cast ceramic, 2026',photo='cup/greenware',cap='A whole cast, before firing',alt='The espresso cup.',attrs=' data-size=".8" data-small=".94"')
 home+=piece('lamp','Wall sconce','Nine painted metal discs around one bulb.','Sheet metal and steel rod, 2026',True,photo='lamp/final',cap='The finished lamp',alt='The wall sconce.',attrs=' data-size=".8" data-small="1"')
-home+=piece('shelf','Bent wood shelf','Two bent pieces of walnut slot together on the wall. Pull them apart and they fit in a box.','For the SCP Boxed Collection brief, 2025',photo='shelf/made',cap='The shelf I made, on a table',alt='The bent wood shelf.',attrs=' data-size=".82" data-small=".96"')
+home+=piece('shelf','Bent wood shelf','Two bent pieces of walnut slot together on the wall. Pull them apart and they fit in a box.','Walnut-faced wood, 2025',photo='shelf/made',cap='The shelf I made, on a table',alt='The bent wood shelf.',attrs=' data-size=".82" data-small=".96"')
 home+=piece('tree','Daily Tree','A coat stand that leans on the wall. Nine straight pieces of wood, no drilling.','Timber, 2026',True,photo='tree/studio',cap='The finished stand',alt='The Daily Tree coat stand.',attrs=' data-size=".88" data-small=".96"')
 home+=f'''  <section class="bench" data-field="left">
     <div class="in">
-      <h2>London Leftovers</h2>
+      <h2>London Leftovers<small>{SUB['left']}<span>{ASK['left']}</span></small></h2>
       <div class="txt"><p>On the bench now. Old climbing holds, a whole bike and some heavy clothes hangers, each waiting for a new part in hardwood.</p><a class="go" href="work/london-leftovers.html">See where it is up to {ARROW}</a></div>
     </div>
     {img('leftovers/holds-cut','Six old climbing holds in a row, in bright colours.','(max-width: 48rem) 165vw, 100vw',root='')}
