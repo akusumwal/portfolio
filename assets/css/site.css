@@ -106,14 +106,14 @@ p { text-wrap: pretty; }
 .all { scroll-margin-top: -4rem; display: grid; grid-template-columns: repeat(12, 1fr); }
 .all a { grid-column: span 3; } .all a:nth-child(n+5) { grid-column: span 4; }
 .all a { background: var(--field); color: var(--on); display: flex; flex-direction: column; justify-content: space-between; height: clamp(15rem, 21vw, 22rem); padding: 1.1rem 1.2rem 1.2rem; text-decoration: none; overflow: hidden; }
-.all a:first-child { padding-left: var(--edge); }
+.all a:first-child, .all a:nth-child(5) { padding-left: var(--edge); }
 .all img { flex: 1; min-height: 0; width: 100%; height: auto; object-fit: contain; object-position: 50% 100%; order: 2; margin-top: 1rem; transition: transform 0.5s var(--out); transform-origin: 50% 100%; }
 .all span { font-weight: 600; line-height: 1.15; }
 .all a img { transform-origin: 50% 90%; }
 .all a:hover img, .all a:focus-visible img { transform: scale(1.07) rotate(-2deg); }
 .all a:focus-visible { outline: 3px solid var(--on); outline-offset: -6px; }
-@media (max-width: 60rem) { .all a, .all a:first-child { height: 11.5rem; padding: 0.9rem 0.9rem 1rem; } }
-@media (max-width: 47.99rem) { .all a:nth-child(-n+4) { grid-column: span 6; } .all a:nth-child(n+5) { grid-column: span 4; } .all a:first-child { padding-left: var(--edge); } }
+@media (max-width: 60rem) { .all a, .all a:first-child, .all a:nth-child(5) { height: 11.5rem; padding: 0.9rem 0.9rem 1rem; } }
+@media (max-width: 47.99rem) { .all a:nth-child(-n+4) { grid-column: span 6; } .all a:nth-child(n+5) { grid-column: span 4; } .all a:first-child, .all a:nth-child(5) { padding-left: var(--edge); } }
 .piece { position: relative; height: 260svh; background: var(--field); color: var(--on); }
 .piece, .open, .scene, .real figcaption { transition: background-color 0.7s var(--out), color 0.4s; }
 .piece .hold { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; }
