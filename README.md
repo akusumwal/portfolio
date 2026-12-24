@@ -27,7 +27,7 @@ Do not edit `index.html`, `404.html` or `work/*.html` by hand. They are overwrit
 
 ## The PDF portfolio
 
-`build/pdf.py` makes a 26-page A4 PDF from the same photos, for applications that ask for one. The steps are at the top of that file. The words in it are separate from the website, so change them there too.
+`build/pdf.py` makes a 29-page A4 PDF from the same photos, for applications that ask for one. `build/pdf.py short` makes a 16-page one with SAAR, the coffee table and the shelf, for emailing a studio. The steps are at the top of that file. The words in it are separate from the website, so change them there too.
 
 ## Put it online
 

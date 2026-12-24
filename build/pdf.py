@@ -1,5 +1,5 @@
 # Makes the PDF portfolio (29 A4 pages) from the same photos as the website.
-# 1. python3 build/pdf.py
+# 1. python3 build/pdf.py          (or: python3 build/pdf.py short, for the 16-page one with three projects)
 # 2. python3 -m http.server   and open http://localhost:8000/build/pdf/ in Chrome
 # 3. Print, Save as PDF. Paper size A4 landscape, margins none, background graphics on.
 # To change words or pictures, edit the pages below. x, y, width and height are in millimetres.
@@ -43,8 +43,12 @@ def svg(src,x,y,w,cap,bold=False):
     m=re.search(r'<svg.*?</svg>',src,re.S)[0]
     return f'<figure style="left:{x}mm;top:{y}mm;width:{w}mm"><div class="fr{" pk" if bold else ""}">{m}</div><figcaption>{"<b>"+cap+"</b>" if bold else cap}</figcaption></figure>'
 def facts(items,y=183,x=14,w=62): return ''.join(tx(x+i*(w+7),y,w,f'<b>{a}</b><br>{b}',cls='s') for i,(a,b) in enumerate(items))
-P=[]
+P=[]; ALL=[]
+# the short PDF keeps these pages of the long one: cover, about, SAAR, coffee table, shelf, contact
+SHORT='short' in sys.argv; KEEP=[1,2,3,4,5,6,7,8,11,12,13,14,24,25,26,29]
 def page(*parts,bg='white',name='',folio=True):
+    ALL.append(1)
+    if SHORT and len(ALL) not in KEEP: return
     n=len(P)+1
     f=f'<div class="folio"><span>{name}</span><span>{n}</span></div>' if folio else ''
     P.append(f'<section style="background:{C[bg]};color:{ON[bg]}">{"".join(parts)}{f}</section>')
@@ -63,8 +67,9 @@ ID,SO=dias(ns['IDEAS']),dias(ns['SOURCES'])
 # ---------------- the pages
 # 1 cover, which is also the contents
 rows=[('saar','SAAR','saar',44,3),('table','Coffee table','tablel',44,12),('cup','Espresso cup','cups',None,17),('lamp','Wall sconce','lamp',None,21),('shelf','Bent wood shelf','shelf',44,24),('tree','Daily Tree','tree',None,27)]
-s=t('h1',14,13,270,NAME+'<br>makes objects that fold, lift, stack, glow, bend and lean.').replace('<h1 ','<h1 data-c ')
-k=297/6
+if SHORT: rows=[(c,n,st,88,KEEP.index(pg)+1) for c,n,st,w,pg in rows if pg in KEEP]
+s=t('h1',14,13,270,NAME+'<br>makes objects that '+('fold, lift and bend.' if SHORT else 'fold, lift, stack, glow, bend and lean.')).replace('<h1 ','<h1 data-c ')
+k=297/len(rows)
 for i,(c,n,st,w,pg) in enumerate(rows):
     s+=f'<div class="a z0" style="left:{k*i:.2f}mm;top:98mm;width:{k+.1:.2f}mm;height:112mm;background:{C[c]};color:{ON[c]};padding:5mm 6mm;font-size:11pt;font-weight:620;display:flex;justify-content:space-between;align-items:flex-start"><span>{n}</span><span>{pg}</span></div>'
     s+=still(st,k*i+k/2+(4 if st in ('lamp','cups') else 0),201,w=w,h=None if w else 68 if st=='lamp' else 78,bg=c)
