@@ -24,7 +24,7 @@ function drag(v) {
 const open = $('.open[data-obj]');
 if (open) {
   const id = open.dataset.obj, d = OBJECTS[id];
-  const place = () => (small.matches ? { x: 0, y: +(open.dataset.sy || 0.02), size: +(open.dataset.small || 0.94), cap: short.matches ? 0.42 : 0.5 } : { cap: 1, x: +(open.dataset.x || 0.2), y: +(open.dataset.y || (short.matches && innerHeight < 544 ? -0.08 : -0.02)), size: +(open.dataset.size || 0.72) * Math.min(1, innerWidth / innerHeight / 1.5) * (innerHeight < 544 ? (id === 'saar' || id === 'table' ? 0.9 : 0.78) : 1) });
+  const place = () => (small.matches ? { x: 0, y: +(open.dataset.sy || 0.02), size: +(open.dataset.small || 0.94), cap: short.matches ? 0.42 : 0.5 } : { cap: 1, x: +(open.dataset.x || 0.2), y: +(open.dataset.y || (innerHeight < 544 ? -0.08 : innerHeight <= 680 ? -0.05 : -0.02)), size: +(open.dataset.size || 0.72) * Math.min(1, innerWidth / innerHeight / 1.5) * (innerHeight < 544 ? (id === 'saar' || id === 'table' ? 0.9 : 0.78) : innerHeight <= 680 ? 0.9 : 1) });
   const v = new View($('.stage', open), id, place());
   small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
   drag(v);

@@ -338,7 +338,7 @@ home=head(f'{NAME}, product and furniture designer',f'Portfolio of {NAME}, a sec
     {poster(START,.24,-.06,{'table':.6,'saar':.68,'tree':.68,'cup':.58,'lamp':.72,'shelf':.66}[START],0,-.23,.94,'','',True)}
     <h1>{NAME} makes objects that <span class="nb"><a href="work/saar.html" data-obj="saar">fold</a>,</span> <span class="nb"><a href="work/coffee-table.html" data-obj="table">lift</a>,</span> <span class="nb"><a href="work/espresso-cup.html" data-obj="cup">stack</a>,</span> <span class="nb"><a href="work/wall-sconce.html" data-obj="lamp">glow</a>,</span> <a href="work/bent-wood-shelf.html" data-obj="shelf">bend</a> and <span class="nb"><a href="work/daily-tree.html" data-obj="tree">lean</a>.</span></h1>
     <div class="foot">
-      <p>Product and Furniture Design student in London. Winner of the bulthaup Mayfair Award 2026.</p>
+      <p>Second-year Product and Furniture Design student in London, looking for studio experience. Winner of the bulthaup Mayfair Award 2026.</p>
       <button class="play" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg><span>Pause</span></button>
     </div>
   </section>
