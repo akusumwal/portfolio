@@ -5,24 +5,25 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const small = matchMedia('(max-width: 47.99rem), (max-aspect-ratio: 1/1)'); // phones, and tablets held upright
 
 const ACT = { saar: 'fold', table: 'lift', cup: 'stack', lamp: 'turn', tree: 'lean' };
-const FIT = { table: 0.6, saar: 0.68, tree: 0.68 }; // wide objects get a little less room beside the sentence
+const FIT = { table: 0.6, saar: 0.68, tree: 0.68, cup: 0.58, lamp: 0.72 }; // wide objects get a little less room beside the sentence
 const hero = $('.hero'), verbs = $$('.hero h1 a[data-obj]'), play = $('.play'), first = $('.poster img'), bar = $('.bar');
 
 if (hero) {
-  let now = 'saar';
-  const place = () => (small.matches ? { x: 0, y: -0.23, size: 0.94 } : { x: 0.24, y: -0.06, size: FIT[now] || 0.74 });
-  const v = new View($('.stage', hero), 'saar', place());
+  let now = hero.dataset.field; // which object is first is set in build/pages.py
+  const place = () => (small.matches ? { x: 0, y: -0.23, size: 0.94 } : { x: 0.24, y: -0.06, size: FIT[now] });
+  const v = new View($('.stage', hero), now, place());
   small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
   let timer = 0, clock = 0, running = !calm, paused = false;
 
   let want = now;
+  verbs.find(a => a.dataset.obj === now).classList.add('on');
   const pick = async id => {
     want = id;
     verbs.forEach(a => a.classList.toggle('on', a.dataset.obj === id));
     if (v.ready) { await preload(id).catch(() => {}); if (want !== id) return; } // colour and object change together
-    else { first.src = first.src.replace(/\w+(?=\.webp)/, id); first.parentElement.style.setProperty('--s', FIT[id] || 0.74); }
+    else { first.src = first.src.replace(/\w+(?=\.webp)/, id); first.parentElement.style.setProperty('--s', FIT[id]); }
     now = id; hero.dataset.field = bar.dataset.field = id;
-    if (!small.matches) v.opts.size = FIT[id] || 0.74;
+    if (!small.matches) v.opts.size = FIT[id];
     v.target = {}; v.id = id; v.reset(); v.show(id); clock = 0;
   };
   // each object repeats its own movement, slowly
@@ -50,7 +51,7 @@ if (hero) {
   });
   if (calm) play.hidden = true; else v.canvas.addEventListener('ready', () => { if (running) run(true); }, { once: true }); // the tour starts once there is something to see
   hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { v.tyaw = (e.clientX / innerWidth - 0.5) * 0.5; v.tpitch = (e.clientY / innerHeight - 0.5) * 0.2; } });
-  v.canvas.addEventListener('ready', () => setTimeout(() => { if (!navigator.connection?.saveData) preload('table'); }, 1200), { once: true });
+  v.canvas.addEventListener('ready', () => setTimeout(() => { if (!navigator.connection?.saveData) preload(after(now)); }, 1200), { once: true });
 }
 
 const pieces = $$('.piece').map(el => {

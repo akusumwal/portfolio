@@ -291,15 +291,16 @@ def piece(id,h,p,meta,right=False,attrs='',photo='',cap='',alt=''):
 
 '''
 reel=[('cup/plaster-setup','The cup master half buried in clay.','Bedding the cup master in clay'),('table/cnc','Routed pockets in a wooden panel.','Pockets for the inlay'),('saar/frame','A hand lifting the handle of a wire frame.','The spice tray frame, handle up'),('lamp/clips','Backs of metal discs with black clips.','Clips that hold the lamp together'),('tree/making-4','A nail gun fixing a hook.','Pinning a hook'),('cup/strapped','A plaster mould tied with straps.','A mould, strapped for pouring'),('table/sanding','Fingers sanding a drawer edge.','Drawer edge, 80 grit'),('saar/rings','Pairs of wire rings.','Six rings before joining'),('lamp/shears','Sheet metal in bench shears.','Cutting discs'),('cup/sponging','A sponge smoothing the rim of a cup.','Taking off the seam'),('more/shelf-model','A strip of pale wood bent into a loop to make a small wall shelf.','Model for a bent shelf')]
-home=head(f'{NAME}, product and furniture designer',f'Portfolio of {NAME}, a second-year Product and Furniture Design student in London. Winner of the bulthaup Mayfair Award 2026.','')+early('','home','saar')+f'''<script type="module" src="assets/js/home.js"></script>
+START='lamp' # the object the home page opens on: saar, table, cup, lamp or tree. SAAR comes straight after, so a different one stops it showing twice.
+home=head(f'{NAME}, product and furniture designer',f'Portfolio of {NAME}, a second-year Product and Furniture Design student in London. Winner of the bulthaup Mayfair Award 2026.','')+early('','home',START)+f'''<script type="module" src="assets/js/home.js"></script>
 </head>
 <body>
-{bar('',True)}
+{bar('',True,START)}
 <main id="main">
-  <section class="hero" data-field="saar">
+  <section class="hero" data-field="{START}">
     <canvas class="stage" aria-hidden="true"></canvas>
-    {poster('saar',.24,-.06,.68,0,-.23,.94,'','',True)}
-    <h1>{NAME} makes objects that <span class="nb"><a href="work/saar.html" data-obj="saar" class="on">fold</a>,</span> <span class="nb"><a href="work/coffee-table.html" data-obj="table">lift</a>,</span> <span class="nb"><a href="work/espresso-cup.html" data-obj="cup">stack</a>,</span> <a href="work/wall-sconce.html" data-obj="lamp">turn</a> and <span class="nb"><a href="work/daily-tree.html" data-obj="tree">lean</a>.</span></h1>
+    {poster(START,.24,-.06,{'table':.6,'saar':.68,'tree':.68,'cup':.58,'lamp':.72}[START],0,-.23,.94,'','',True)}
+    <h1>{NAME} makes objects that <span class="nb"><a href="work/saar.html" data-obj="saar">fold</a>,</span> <span class="nb"><a href="work/coffee-table.html" data-obj="table">lift</a>,</span> <span class="nb"><a href="work/espresso-cup.html" data-obj="cup">stack</a>,</span> <a href="work/wall-sconce.html" data-obj="lamp">turn</a> and <span class="nb"><a href="work/daily-tree.html" data-obj="tree">lean</a>.</span></h1>
     <div class="foot">
       <p>Product and Furniture Design student in London. Winner of the bulthaup Mayfair Award 2026.</p>
       <button class="play" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg><span>Pause</span></button>

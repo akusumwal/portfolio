@@ -78,10 +78,10 @@ def head(title,desc,root,path=''):
 <link rel="stylesheet" href="{root}assets/css/site.css">
 <noscript><style>.still {{ display: block; }} .play, .dials, .hint {{ display: none; }}</style></noscript>
 '''
-def bar(root,home=False):
+def bar(root,home=False,first=''):
     h='' if home else 'index.html'
     return f'''<a class="skip" href="#main">Skip to the work</a>
-<header class="bar"{' data-field="saar"' if home else ''}>
+<header class="bar"{f' data-field="{first}"' if home else ''}>
   <a href="{root}index.html">{NAME}</a>
   <nav aria-label="Main"><a href="{root}index.html#work">Work</a><a href="{root}index.html#about">About</a><a href="#contact">Contact</a></nav>
 </header>

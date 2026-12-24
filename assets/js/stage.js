@@ -259,7 +259,7 @@ export class View {
 let raf = 0, prev = 0;
 export function wake() { if (!raf && !window.__still) { prev = performance.now(); raf = requestAnimationFrame(tick); } }
 function tick(t) {
-  raf = 0; const dt = Math.min(0.05, Math.max(0.001, (t - prev) / 1000)); prev = t;
+  raf = 0; const dt = Math.min(0.25, Math.max(0.001, (t - prev) / 1000)); prev = t;
   let again = false;
   for (const v of views) {
     if (!v.visible || !v.ready) continue;
