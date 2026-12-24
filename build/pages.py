@@ -292,6 +292,8 @@ def piece(id,h,p,meta,right=False,attrs='',photo='',cap='',alt=''):
 
 '''
 reel=[('cup/plaster-setup','The cup master half buried in clay.','Bedding the cup master in clay'),('table/cnc','Routed pockets in a wooden panel.','Pockets for the inlay'),('saar/frame','A hand lifting the handle of a wire frame.','The spice tray frame, handle up'),('lamp/clips','Backs of metal discs with black clips.','Clips that hold the lamp together'),('tree/making-4','A nail gun fixing a hook.','Pinning a hook'),('cup/strapped','A plaster mould tied with straps.','A mould, strapped for pouring'),('table/sanding','Fingers sanding a drawer edge.','Drawer edge, 80 grit'),('saar/rings','Pairs of wire rings.','Six rings before joining'),('lamp/shears','Sheet metal in bench shears.','Cutting discs'),('cup/sponging','A sponge smoothing the rim of a cup.','Taking off the seam'),('more/shelf-model','A strip of pale wood bent into a loop to make a small wall shelf.','Model for a bent shelf')]
+# the row of six under the opening: colour, page, name, picture size
+ALL=[('saar','saar','SAAR',557,373),('table','coffee-table','Coffee table',678,341),('cup','espresso-cup','Espresso cup',514,443),('lamp','wall-sconce','Wall sconce',449,596),('tree','daily-tree','Daily Tree',286,629),('left','london-leftovers','London Leftovers',425,352)]
 START='lamp' # the object the home page opens on: saar, table, cup, lamp or tree. SAAR comes straight after, so a different one stops it showing twice.
 home=head(f'{NAME}, product and furniture designer',f'Portfolio of {NAME}, a second-year Product and Furniture Design student in London. Winner of the bulthaup Mayfair Award 2026.','')+early('','home',START)+f'''<script type="module" src="assets/js/home.js"></script>
 </head>
@@ -308,7 +310,9 @@ home=head(f'{NAME}, product and furniture designer',f'Portfolio of {NAME}, a sec
     </div>
   </section>
 
-  <div id="work"></div>
+  <nav class="all" id="work" aria-label="All projects">
+'''+''.join(f'''    <a href="work/{f}.html" data-field="{k}"><img src="assets/img/all/{k}.webp" width="{w}" height="{h}" alt=""><span>{n}</span></a>
+''' for k,f,n,w,h in ALL)+'''  </nav>
 '''
 home+=piece('saar','SAAR','Six spices in one wire tray. It sits in the drawer and lifts out to the hob.','Winner, bulthaup Mayfair Award 2026',photo='saar/exhibit-close',cap='The prototype, on show at bulthaup Mayfair',alt='The SAAR spice tray prototype.',attrs=' data-size=".9" data-small=".97"')
 home+=piece('table','Coffee table','The top lifts up and comes towards you, for dinner on the sofa.','Made for a chef, 2024',True,photo='table/raised',cap='The finished table, top raised',alt='The coffee table with its top raised.',attrs=' data-size=".86" data-small=".9"')

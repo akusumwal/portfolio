@@ -3,6 +3,7 @@ import { View, wake, preload, calm } from './stage.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const small = matchMedia('(max-width: 47.99rem), (max-aspect-ratio: 1/1)'); // phones, and tablets held upright
+const short = matchMedia('(max-height: 46rem)'); // small phones, or the browser's own bars showing
 
 const ACT = { saar: 'fold', table: 'lift', cup: 'stack', lamp: 'glow', tree: 'lean' };
 const FIT = { table: 0.6, saar: 0.68, tree: 0.68, cup: 0.58, lamp: 0.72 }; // wide objects get a little less room beside the sentence
@@ -10,9 +11,9 @@ const hero = $('.hero'), verbs = $$('.hero h1 a[data-obj]'), play = $('.play'), 
 
 if (hero) {
   let now = hero.dataset.field; // which object is first is set in build/pages.py
-  const place = () => (small.matches ? { x: 0, y: -0.23, size: 0.94 } : { x: 0.24, y: -0.06, size: FIT[now] });
+  const place = () => (small.matches ? { x: 0, y: short.matches ? -0.245 : -0.23, size: 0.94, cap: short.matches ? 0.37 : 0.44 } : { cap: 1, x: 0.24, y: -0.06, size: FIT[now] });
   const v = new View($('.stage', hero), now, place());
-  small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
+  for (const m of [small, short]) m.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
   hero.addEventListener('night', e => bar.classList.toggle('lit', e.detail));
   let timer = 0, clock = 0, running = !calm, paused = false;
 
@@ -57,7 +58,7 @@ if (hero) {
 
 const pieces = $$('.piece').map(el => {
   const id = el.dataset.obj, right = el.classList.contains('r');
-  const place = () => (small.matches ? { x: 0, y: -0.2, size: +(el.dataset.small || 0.94) } : { x: right ? -0.2 : 0.17, y: -0.03, size: +(el.dataset.size || 0.74) });
+  const place = () => (small.matches ? { x: 0, y: -0.2, size: +(el.dataset.small || 0.94), cap: 0.5 } : { cap: 1, x: right ? -0.2 : 0.17, y: -0.03, size: +(el.dataset.size || 0.74) });
   const v = new View($('.stage', el), id, place());
   small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
   return { el, v, id };

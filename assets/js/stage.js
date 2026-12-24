@@ -243,7 +243,7 @@ export class View {
     const r = Math.max(R, Math.hypot(o.size.x, o.frameHeight, o.size.z) / 2);
     const fov = (this.cam.fov * Math.PI) / 180, asp = W / H;
     const need = r / (opt.size * d.zoom);
-    const dist = need / Math.tan(fov / 2) / Math.min(1, asp);
+    const dist = need / Math.tan(fov / 2) / Math.min(1, asp, opt.cap || 1); // cap: the most height it may take, for upright screens
     this.cam.aspect = asp; this.cam.near = dist / 50; this.cam.far = dist * 6;
     this.cam.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, mid + Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist);
     this.cam.lookAt(0, mid, 0);
@@ -260,7 +260,7 @@ export class View {
     this.ctx.clearRect(0, 0, W, H);
     this.ctx.drawImage(size, 0, size.height - H, W, H, 0, 0, W, H);
     if (this.dusk > 0.01) { // light on the wall behind the lamp
-      const x = W * (0.5 + opt.x), y = H * (0.5 + opt.y), rad = Math.min(W, H) * opt.size * 0.85, g = this.ctx.createRadialGradient(x, y, 0, x, y, rad);
+      const x = W * (0.5 + opt.x), y = H * (0.5 + opt.y), rad = Math.min(W, H, H * (opt.cap || 1)) * opt.size * 0.85, g = this.ctx.createRadialGradient(x, y, 0, x, y, rad);
       const a = this.dusk * o.state.on; for (let i = 0; i <= 12; i++) g.addColorStop(i / 12, `rgba(255,190,110,${(0.85 * a * (0.5 + 0.5 * Math.cos(Math.PI * i / 12)) ** 1.5).toFixed(3)})`);
       this.ctx.globalCompositeOperation = 'destination-over'; this.ctx.fillStyle = g; this.ctx.fillRect(0, 0, W, H); this.ctx.globalCompositeOperation = 'source-over';
     }
