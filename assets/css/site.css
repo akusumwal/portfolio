@@ -179,13 +179,24 @@ p { text-wrap: pretty; }
 .sw i b { flex: 1; }
 .sw input:checked + i { box-shadow: 0 0 0 3px var(--on); }
 .sw input:focus-visible + i { outline: 3px solid var(--on); outline-offset: 5px; }
-.sl { display: flex; flex-wrap: wrap; gap: 0.9rem 2rem; }
-.sl label { display: grid; gap: 0.2rem; font-size: 1rem; width: 13rem; }
-input[type=range] { appearance: none; -webkit-appearance: none; width: 100%; height: 2.75rem; background: none; margin: 0; cursor: pointer; }
-input[type=range]::-webkit-slider-runnable-track { height: 3px; background: currentColor; border-radius: 3px; }
-input[type=range]::-moz-range-track { height: 3px; background: currentColor; border-radius: 3px; }
-input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.6rem; height: 1.6rem; margin-top: calc(1.5px - 0.8rem); border-radius: 50%; background: var(--on); border: 0; }
-input[type=range]::-moz-range-thumb { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--on); border: 0; }
+/* the 3D controls: a track you can fill, and a switch of the same family */
+.sl { display: flex; flex-wrap: wrap; align-items: end; gap: 0.9rem 1.75rem; }
+.sl label { display: grid; gap: 0.1rem; font-size: 1rem; width: 14rem; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.sl label.flip { width: auto; }
+.sl input { --t: 2rem; --k: 1.5rem; --pad: calc((var(--t) - var(--k)) / 2); --off: color-mix(in srgb, var(--on) 20%, var(--field)); appearance: none; -webkit-appearance: none; display: block; height: 2.75rem; margin: 0; background: none; border-radius: 1rem; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.sl input[type=range] { width: 100%; --bar: radial-gradient(circle closest-side, var(--on) 97%, transparent) calc(var(--v, 0) * 100%) 0 / var(--t) 100% no-repeat, linear-gradient(var(--on) 0 0) 0 0 / calc(var(--t) / 2 + var(--v, 0) * (100% - var(--t))) 100% no-repeat, var(--off); }
+.sl input[type=range]::-webkit-slider-runnable-track { height: var(--t); box-sizing: border-box; padding: 0 var(--pad); border-radius: var(--t); background: var(--bar); }
+.sl input[type=range]::-moz-range-track { height: var(--t); border-radius: var(--t); background: var(--bar); }
+.sl input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: var(--k); height: var(--k); border-radius: 50%; margin-top: var(--pad); background: var(--field); border: 0; transition: transform 0.2s; }
+.sl input[type=range]::-moz-range-thumb { width: var(--k); height: var(--k); border-radius: 50%; background: var(--field); border: var(--pad) solid var(--on); box-sizing: content-box; }
+.sl input[type=range]:active::-webkit-slider-thumb { transform: scale(0.84); }
+.sl input[type=checkbox] { position: relative; width: 3.75rem; }
+.sl input[type=checkbox]::before, .sl input[type=checkbox]::after { content: ''; position: absolute; top: 50%; border-radius: var(--t); transition: translate 0.3s var(--out), background-color 0.3s; }
+.sl input[type=checkbox]::before { left: 0; right: 0; height: var(--t); margin-top: calc(var(--t) / -2); background: var(--off); }
+.sl input[type=checkbox]::after { left: var(--pad); width: var(--k); height: var(--k); margin-top: calc(var(--k) / -2); background: var(--on); }
+.sl input[type=checkbox]:checked::before { background: var(--on); }
+.sl input[type=checkbox]:checked::after { background: var(--field); translate: calc(3.75rem - var(--t)) 0; }
+.sl input:focus-visible { outline: 3px solid var(--on); outline-offset: 2px; }
 
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.5rem var(--gap); padding: clamp(1.75rem, 3vw, 2.75rem) var(--edge); border-bottom: 1px solid var(--line); }
 .facts dt { font-size: 1rem; color: var(--soft); }
@@ -305,7 +316,7 @@ figcaption { font-size: 1rem; line-height: 1.4; color: var(--soft); margin-top: 
   .phones li { flex: 0 0 62%; scroll-snap-align: start; }
   .open { min-height: 100svh; padding-top: 4.75rem; } .open header { max-width: none; }
   .dials { flex-direction: column; align-items: stretch; gap: 1rem; }
-  .sl { flex-wrap: nowrap; gap: 1.25rem; } .sl label { width: auto; flex: 1; }
+  .sl { flex-wrap: nowrap; gap: 1.25rem; } .sl label { width: auto; flex: 1; } .sl label.flip { flex: none; }
 }
 
 @media (max-height: 34rem) {

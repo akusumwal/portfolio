@@ -36,12 +36,15 @@ if (open) {
     `<fieldset><legend aria-live="polite">${say(d.ways[0])}</legend><div class="sw">` +
     d.ways.map((w, i) => `<label><input type="radio" name="way" value="${w.id}" ${i ? '' : 'checked'}><i>${w.swatch.map(c => `<b style="background:${c}"></b>`).join('')}</i><span class="hide">${w.label}</span></label>`).join('') +
     `</div></fieldset><div class="sl">` +
-    d.sliders.map(s => `<label>${s.label}<input type="range" min="0" max="1" step="0.01" value="${d.state[s.id]}" data-k="${s.id}"></label>`).join('') + `</div>`;
+    d.sliders.map(s => s.flip
+      ? `<label class="flip">${s.label}<input type="checkbox" role="switch" data-k="${s.id}" ${d.state[s.id] ? 'checked' : ''}></label>`
+      : `<label>${s.label}<input type="range" min="0" max="1" step="0.01" value="${d.state[s.id]}" style="--v:${d.state[s.id]}" data-k="${s.id}"></label>`).join('') + `</div>`;
   let touched = false;
   box.addEventListener('input', e => {
     const t = e.target; touched = true;
     if (t.name === 'way') { v.way(t.value); $('legend', box).innerHTML = say(d.ways.find(w => w.id === t.value)); }
-    else v.set(t.dataset.k, +t.value);
+    else if (t.type === 'checkbox') v.set(t.dataset.k, +t.checked);
+    else { t.style.setProperty('--v', t.value); v.set(t.dataset.k, +t.value); }
   });
   // show once what it does, then hand over
   if (!calm) v.canvas.addEventListener('ready', () => {
@@ -49,9 +52,9 @@ if (open) {
     (function demo(t) {
       if (touched) return;
       const p = Math.min(1, (t - t0 - 500) / 2600), q = p < 0 ? 0 : Math.sin(p * Math.PI);
-      const val = from + (to - from) * q; inp.value = val; v.set(s.id, val);
+      const val = from + (to - from) * q; inp.value = val; inp.style.setProperty('--v', val); v.set(s.id, val);
       if (p < 1) requestAnimationFrame(demo);
-      else if (d.night) { v.set('on', 1); $('[data-k=on]', box).value = 1; } // the lamp ends switched on
+      else if (d.night) { v.set('on', 1); $('[data-k=on]', box).checked = true; } // the lamp ends switched on
     })(t0);
   }, { once: true });
 }

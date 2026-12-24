@@ -180,7 +180,7 @@ export const OBJECTS = {
     state: { turn: 0, on: 0, make: 4 },
     sliders: [
       { id: 'turn', label: 'Turn it round' },
-      { id: 'on', label: 'Switch it on' },
+      { id: 'on', label: 'Switch it on', flip: true },
     ],
     setup(o) { o.base_('metal_back', { color: '#a9abab', metal: 1, rough: 0.42 }); },
     pose(o, s) {
