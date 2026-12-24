@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+_p/
+_site/
+build/pdf/o/
+build/pdf/index.html
