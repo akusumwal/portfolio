@@ -1,4 +1,4 @@
-# Makes the PDF portfolio (26 A4 pages) from the same photos as the website.
+# Makes the PDF portfolio (29 A4 pages) from the same photos as the website.
 # 1. python3 build/pdf.py
 # 2. python3 -m http.server   and open http://localhost:8000/build/pdf/ in Chrome
 # 3. Print, Save as PDF. Paper size A4 landscape, margins none, background graphics on.
@@ -10,8 +10,8 @@ from settings import NAME, EMAIL, LINKEDIN
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 LINK = f'<a href="{LINKEDIN}">{LINKEDIN.split("www.")[-1]}</a>'
 IM='assets/img/'; ST='build/pdf/stills/'; OUT='build/pdf/o/'; os.makedirs(OUT,exist_ok=True)
-C=dict(saar='#f3a712',table='#2350b8',cup='#cf2e1a',lamp='#f4b9b2',tree='#14583f',left='#ff7a2e',ink='#17191b',grey='#eceeee',white='#ffffff',night='#2b161b')
-ON=dict(saar='#17191b',table='#fff',cup='#fff',lamp='#17191b',tree='#fff',left='#17191b',ink='#fff',grey='#17191b',white='#17191b',night='#ffe6d3')
+C=dict(saar='#f3a712',table='#2350b8',cup='#cf2e1a',lamp='#f4b9b2',shelf='#bcc274',tree='#14583f',left='#ff7a2e',ink='#17191b',grey='#eceeee',white='#ffffff',night='#2b161b')
+ON=dict(saar='#17191b',table='#fff',cup='#fff',lamp='#17191b',shelf='#17191b',tree='#fff',left='#17191b',ink='#fff',grey='#17191b',white='#17191b',night='#ffe6d3')
 DPI=230
 def pic(src,x,y,w,h,cap='',pos=(.5,.5),fit=False,bg=None,cls=''):
     m=Image.open(IM+src+'.webp'); m=m.convert('RGB') if m.mode!='RGBA' else m
@@ -62,12 +62,12 @@ ID,SO=dias(ns['IDEAS']),dias(ns['SOURCES'])
 
 # ---------------- the pages
 # 1 cover, which is also the contents
-rows=[('saar','SAAR','saar',52,3),('table','Coffee table','tablel',52,12),('cup','Espresso cup','cups',None,17),('lamp','Wall sconce','lamp',None,21),('tree','Daily Tree','tree',None,24)]
-s=t('h1',14,13,270,NAME+'<br>makes objects that fold, lift, stack, glow and lean.').replace('<h1 ','<h1 data-c ')
-k=297/5
+rows=[('saar','SAAR','saar',44,3),('table','Coffee table','tablel',44,12),('cup','Espresso cup','cups',None,17),('lamp','Wall sconce','lamp',None,21),('shelf','Bent wood shelf','shelf',44,24),('tree','Daily Tree','tree',None,27)]
+s=t('h1',14,13,270,NAME+'<br>makes objects that fold, lift, stack, glow, bend and lean.').replace('<h1 ','<h1 data-c ')
+k=297/6
 for i,(c,n,st,w,pg) in enumerate(rows):
     s+=f'<div class="a z0" style="left:{k*i:.2f}mm;top:98mm;width:{k+.1:.2f}mm;height:112mm;background:{C[c]};color:{ON[c]};padding:5mm 6mm;font-size:11pt;font-weight:620;display:flex;justify-content:space-between;align-items:flex-start"><span>{n}</span><span>{pg}</span></div>'
-    s+=still(st,k*i+k/2+(4 if st in ('lamp','cups') else 0),201,w=w,h=None if w else 78,bg=c)
+    s+=still(st,k*i+k/2+(4 if st in ('lamp','cups') else 0),201,w=w,h=None if w else 68 if st=='lamp' else 78,bg=c)
 s+=tx(14,81,150,'Product and Furniture Design portfolio, 2026',cls='lead')
 page(s,folio=False)
 # 2 about
@@ -139,6 +139,17 @@ page(h(14,14,120,'Card first, then sheet metal.'),tx(152,15,131,'Card is quick, 
  *[still(n,14+45*i+18,185,h=36,bg='white')+tx(14+45*i,188,42,a,cls='s') for i,(n,a) in enumerate([('lamp1','<b>Frame</b>'),('lamp2','<b>Clips and bulb</b>'),('lamp','<b>Nine discs</b>')])],pic('lamp/clips',150,142,133,46,'Behind the discs: bare metal, bent rod and a clip at every crossing',pos=(.5,.4)),name=N)
 page(pic('lamp/final',14,14,78,168,'The finished lamp, in the workshop'),h(104,14,150,'It still needs a way onto the wall.'),tx(104,50,120,'The outside is painted by hand and the inside stays bare metal, so the light bounces off it and comes out round the edges. The back is left open for the wall, but the fixing is the part I have not solved. I would also paint the discs more smoothly.'),
  pic('lamp/render',104,80,179,102,'Render from my CAD file: how the light would fall on a wall'),name=N)
+# SHELF
+opener('shelf','Bent wood<br>shelf','Two bent pieces of walnut that slot together on the wall and come apart to fit in a box.',
+ [('Brief','SCP Boxed Collection, BA Year 1'),('When','October to December 2025'),('Stage','Prototype in walnut-faced wood'),('Made with','Laminated bending, walnut, plywood models. Rhino renders')],still('shelf',204,158,w=172,bg='shelf'))
+N='Bent wood shelf'
+page(h(14,14,125,'It started as one strip, bent into a loop.'),tx(152,15,131,'SCP’s Boxed Collection is made of things a customer can carry home the same day, in a standard 480 × 400 × 390 mm box, 10 to 50 made at a time. My first shelf was one strip with a loop for hats and scarves. The note I got back was “form over function”. The curve is open at the back, so a hat would fall straight out.'),
+ f'<div class="a z0" style="left:0;top:130mm;width:297mm;height:80mm;background:{C["shelf"]}"></div>',
+ pic('shelf/loop1',14,50,131,68,'First idea'),pic('shelf/ply-loop',152,50,131,68,'The same loop in bent plywood'),
+ *[still(n,14+68.33*i+30,170-dy,w=w,bg='shelf')+tx(14+68.33*i,178,58,f'<b>{a}</b><br>{d}',cls='s') for i,(n,w,dy,a,d) in enumerate([('shelf2',50,0,'Bend','Thin sheets, glued and pressed round one curve.'),('shelf3',50,0,'Cut','Two matching pieces, slotted halfway through.'),('shelf4',58,0,'Slot','Turn one round. Each piece holds the other.'),('shelfp',56,0,'Pack','Pull them apart and they lie in the box.')])],name=N)
+page(pic('shelf/made',14,14,176,92,'The walnut shelf I made, with the first loop model behind it',pos=(.3,.6)),pic('shelf/tins',197,14,86,92,'Trying the two pieces with a full tin on each',pos=(.5,.45)),
+ h(14,121,120,'One shelf, four walls.'),tx(152,122,131,'Walnut is dark and warm, so it can take a strong colour behind it. One pressing gives both halves, which suits a company like SCP. The box also holds the screws and a paper template for the wall.'),
+ *[pic(f'shelf/{n}',14+68.33*i,150,64,36) for i,n in enumerate(['olive','sage','rose','violet'])],name=N)
 # TREE
 opener('tree','Daily Tree','A coat stand made from nine straight pieces of wood. It leans on the wall, so it needs no drilling.',
  [('Brief','Simple Systems, BA Year 1'),('When','2026'),('Size','1250 mm tall, 300 mm wide'),('Made with','Solid timber, glue, nail gun. 1:5 models and Rhino')],still('tree',215,166,h=150,bg='tree'))
