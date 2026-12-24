@@ -20,6 +20,7 @@
 <noscript><style>.still { display: block; } .play, .dials, .hint { display: none; }</style></noscript>
 <link rel="modulepreload" href="assets/js/stage.js">
 <link rel="modulepreload" href="assets/js/objects.js">
+<link rel="modulepreload" href="assets/js/shelf.js">
 <link rel="modulepreload" href="assets/vendor/three.bundle.js">
 <link rel="preload" href="assets/models/sconce.glb" as="fetch" crossorigin>
 <script type="module" src="assets/js/home.js"></script>
@@ -35,7 +36,7 @@
   <section class="hero" data-field="lamp">
     <canvas class="stage" aria-hidden="true"></canvas>
     <div class="poster" style="--x:0.24;--y:-0.06;--s:0.72;--mx:0;--my:-0.23;--ms:0.94"><img src="assets/img/poster/lamp.webp" width="1400" height="1400" alt="" fetchpriority=high></div>
-    <h1>Ayan Kusumwal makes objects that <span class="nb"><a href="work/saar.html" data-obj="saar">fold</a>,</span> <span class="nb"><a href="work/coffee-table.html" data-obj="table">lift</a>,</span> <span class="nb"><a href="work/espresso-cup.html" data-obj="cup">stack</a>,</span> <a href="work/wall-sconce.html" data-obj="lamp">glow</a> and <span class="nb"><a href="work/daily-tree.html" data-obj="tree">lean</a>.</span></h1>
+    <h1>Ayan Kusumwal makes objects that <span class="nb"><a href="work/saar.html" data-obj="saar">fold</a>,</span> <span class="nb"><a href="work/coffee-table.html" data-obj="table">lift</a>,</span> <span class="nb"><a href="work/espresso-cup.html" data-obj="cup">stack</a>,</span> <span class="nb"><a href="work/wall-sconce.html" data-obj="lamp">glow</a>,</span> <a href="work/bent-wood-shelf.html" data-obj="shelf">bend</a> and <span class="nb"><a href="work/daily-tree.html" data-obj="tree">lean</a>.</span></h1>
     <div class="foot">
       <p>Product and Furniture Design student in London. Winner of the bulthaup Mayfair Award 2026.</p>
       <button class="play" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg><span>Pause</span></button>
@@ -47,6 +48,7 @@
     <a href="work/coffee-table.html" data-field="table"><img src="assets/img/all/table.webp" width="678" height="341" alt=""><span>Coffee table</span></a>
     <a href="work/espresso-cup.html" data-field="cup"><img src="assets/img/all/cup.webp" width="514" height="443" alt=""><span>Espresso cup</span></a>
     <a href="work/wall-sconce.html" data-field="lamp"><img src="assets/img/all/lamp.webp" width="449" height="596" alt=""><span>Wall sconce</span></a>
+    <a href="work/bent-wood-shelf.html" data-field="shelf"><img src="assets/img/all/shelf.webp" width="700" height="348" alt=""><span>Bent wood shelf</span></a>
     <a href="work/daily-tree.html" data-field="tree"><img src="assets/img/all/tree.webp" width="286" height="629" alt=""><span>Daily Tree</span></a>
     <a href="work/london-leftovers.html" data-field="left"><img src="assets/img/all/left.webp" width="425" height="352" alt=""><span>London Leftovers</span></a>
   </nav>
@@ -106,10 +108,24 @@
     </div>
   </section>
 
-  <section class="piece" data-field="tree" data-obj="tree" data-size=".88" data-small=".96">
+  <section class="piece" data-field="shelf" data-obj="shelf" data-size=".82" data-small=".96">
     <div class="hold">
       <canvas class="stage" aria-hidden="true"></canvas>
-      <div class="poster" style="--x:0.17;--y:-0.03;--s:.88;--mx:0;--my:-0.2;--ms:.96"><img src="assets/img/poster/tree.webp" width="1400" height="1400" alt="The Daily Tree coat stand." loading=lazy></div>
+      <div class="poster" style="--x:0.17;--y:-0.03;--s:.82;--mx:0;--my:-0.2;--ms:.96"><img src="assets/img/poster/shelf.webp" width="1400" height="1400" alt="The bent wood shelf." loading=lazy></div>
+      <figure class="real"><img src="assets/img/shelf/made.webp" srcset="assets/img/shelf/made-800.webp 800w, assets/img/shelf/made.webp 1374w" sizes="(max-width: 48rem) 86vw, 50vw" width="1374" height="704" alt="" loading="lazy" decoding="async"><figcaption>The shelf I made, on a table</figcaption></figure>
+      <div class="say">
+        <h2>Bent wood shelf</h2>
+        <p>Two bent pieces of walnut slot together on the wall. Pull them apart and they fit in a box.</p>
+        <p class="meta">For the SCP Boxed Collection brief, 2025</p>
+        <a class="go" href="work/bent-wood-shelf.html">See how it was made <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="piece r" data-field="tree" data-obj="tree" data-size=".88" data-small=".96">
+    <div class="hold">
+      <canvas class="stage" aria-hidden="true"></canvas>
+      <div class="poster" style="--x:-0.2;--y:-0.03;--s:.88;--mx:0;--my:-0.2;--ms:.96"><img src="assets/img/poster/tree.webp" width="1400" height="1400" alt="The Daily Tree coat stand." loading=lazy></div>
       <figure class="real"><img src="assets/img/tree/studio.webp" width="980" height="1940" alt="" loading="lazy" decoding="async"><figcaption>The finished stand</figcaption></figure>
       <div class="say">
         <h2>Daily Tree</h2>

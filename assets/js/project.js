@@ -42,7 +42,7 @@ if (open) {
   let touched = false;
   box.addEventListener('input', e => {
     const t = e.target; touched = true;
-    if (t.name === 'way') { v.way(t.value); $('legend', box).innerHTML = say(d.ways.find(w => w.id === t.value)); }
+    if (t.name === 'way') { v.way(t.value); const w = d.ways.find(w => w.id === t.value); $('legend', box).innerHTML = say(w); if (w.field) { open.style.setProperty('--field', w.field); for (const e of [open, $('.bar')]) e.style.setProperty('--on', w.on || ''); } }
     else if (t.type === 'checkbox') v.set(t.dataset.k, +t.checked);
     else { t.style.setProperty('--v', t.value); v.set(t.dataset.k, +t.value); }
   });
@@ -82,6 +82,7 @@ $$('.scene').forEach(el => {
     const m = Math.min(n, Math.max(0, -r.top / (r.height - h) * (n - 0.6) + 0.6));
     v.set('make', Math.max(0.99, m)); v.tyaw = -0.35 + m / n * 0.7;
     if (id === 'table') { v.set('lift', m > 3.9 && m < 5.8 ? 1 : 0); v.tpitch = 0.22; }
+    if (id === 'shelf') v.set('pack', m > 5.25 ? 1 : 0);
     if (id === 'lamp') v.set('on', m > 3.9 ? 1 : 0);
     items.forEach((li, i) => li.classList.toggle('on', i === Math.min(n - 1, Math.floor(m))));
   };

@@ -50,10 +50,10 @@ def scene(id,h,steps,still,attrs=''):
 def poster(id,x,y,s,mx,my,ms,root='../',alt='',first=False):
     # the object's first frame as a picture, exactly where the 3D will appear; it shows until the 3D is ready, or for good if there is no 3D
     return f'<div class="poster" style="--x:{x};--y:{y};--s:{s};--mx:{mx};--my:{my};--ms:{ms}"><img src="{root}assets/img/poster/{id}.webp" width="1400" height="1400" alt="{html.escape(alt)}" {"fetchpriority=high" if first else "loading=lazy"}></div>'
-MODEL={'saar':'saar','table':'coffee-table','cup':'cup','lamp':'sconce','tree':'daily-tree'}
+MODEL={'saar':'saar','table':'coffee-table','cup':'cup','lamp':'sconce','shelf':'','tree':'daily-tree'}
 def early(root,script,model):
     # fetch the 3D parts side by side instead of one after another
-    return ''.join(f'<link rel="modulepreload" href="{root}assets/{p}.js">\n' for p in ('js/stage','js/objects','vendor/three.bundle'))+f'<link rel="preload" href="{root}assets/models/{MODEL[model]}.glb" as="fetch" crossorigin>\n'
+    return ''.join(f'<link rel="modulepreload" href="{root}assets/{p}.js">\n' for p in ('js/stage','js/objects','js/shelf','vendor/three.bundle'))+(f'<link rel="preload" href="{root}assets/models/{MODEL[model]}.glb" as="fetch" crossorigin>\n' if MODEL[model] else '')
 def num(attrs,k,d):
     m=re.search(rf'data-{k}="([^"]+)"',attrs); return m[1] if m else d
 def head(title,desc,root,path=''):
@@ -86,8 +86,8 @@ def bar(root,home=False,first=''):
   <nav aria-label="Main"><a href="{root}index.html#work">Work</a><a href="{root}index.html#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 '''
-NEXT={'saar':('table','Coffee table'),'table':('cup','Espresso cup'),'cup':('lamp','Wall sconce'),'lamp':('tree','Daily Tree'),'tree':('left','London Leftovers'),'left':('saar','SAAR')}
-FILE={'saar':'saar','table':'coffee-table','cup':'espresso-cup','lamp':'wall-sconce','tree':'daily-tree','left':'london-leftovers'}
+NEXT={'saar':('table','Coffee table'),'table':('cup','Espresso cup'),'cup':('lamp','Wall sconce'),'lamp':('shelf','Bent wood shelf'),'shelf':('tree','Daily Tree'),'tree':('left','London Leftovers'),'left':('saar','SAAR')}
+FILE={'saar':'saar','table':'coffee-table','cup':'espresso-cup','lamp':'wall-sconce','shelf':'bent-wood-shelf','tree':'daily-tree','left':'london-leftovers'}
 def page(id,title,h1,lead,desc,facts,body,still,still_alt,attrs='',og=None,hero=None):
     f=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in facts)
     n,nt=NEXT[id]

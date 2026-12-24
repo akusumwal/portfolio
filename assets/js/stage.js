@@ -65,12 +65,14 @@ function grain() {
 const loader = new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder);
 const files = {};
 const load = f => (files[f] ||= loader.loadAsync(MODELS + f));
+const fetch3d = d => (d.build ? { scene: d.build(T) } : load(d.file)); // most objects are files, the shelf is drawn in code
 
 class Obj {
   constructor(id, gltf) {
     this.id = id; this.def = OBJECTS[id];
     this.holder = new T.Group();
-    this.root = gltf.scene.clone(true);
+    this.root = this.def.build ? gltf.scene : gltf.scene.clone(true);
+    this.strips = gltf.scene.strips;
     this.holder.add(this.root);
     this.nodes = {}; this.rests = {}; this.mats = {}; this.base = {}; this.copy = [];
     const seen = new Map();
@@ -146,10 +148,10 @@ class Obj {
 const cache = {};
 async function make(id) {
   if (!OBJECTS[id]) throw new Error('No object called ' + id);
-  const g = await load(OBJECTS[id].file);
+  const g = await fetch3d(OBJECTS[id]);
   return new Obj(id, g);
 }
-export const preload = id => (cache[id] ||= load(OBJECTS[id].file));
+export const preload = id => (cache[id] ||= Promise.resolve(OBJECTS[id].file && load(OBJECTS[id].file)));
 
 // One picture on the page.
 export class View {
@@ -162,7 +164,9 @@ export class View {
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(1024, 1024); this.sun.shadow.radius = 5; this.sun.shadow.bias = -0.0004; this.sun.shadow.normalBias = 0.0006;
     this.floor = new T.Mesh(new T.PlaneGeometry(1, 1), new T.ShadowMaterial({ opacity: this.opts.shadow }));
     this.floor.rotation.x = -Math.PI / 2; this.floor.receiveShadow = true;
-    this.scene.add(this.sun, this.sun.target, this.floor);
+    this.back = new T.Mesh(new T.PlaneGeometry(1, 1), new T.ShadowMaterial({ opacity: 0 })); // a wall, for things that hang on one
+    this.back.receiveShadow = true; this.back.position.z = -0.0005;
+    this.scene.add(this.sun, this.sun.target, this.floor, this.back);
     this.objs = {}; this.dusk = 0; this.target = {}; this.yaw = 0; this.pitch = 0; this.tyaw = 0; this.tpitch = 0; this.enter = 1;
     this.visible = false; this.dirty = true; this.ready = false;
     this.io = new IntersectionObserver(e => { this.visible = e[0].isIntersecting; if (this.visible) { this.start(); wake(); } }, { rootMargin: '25% 0px' });
@@ -237,7 +241,7 @@ export class View {
     }
     o.holder.scale.setScalar(1);
     o.holder.position.y = this.enter < 1 ? (1 - out(this.enter)) * R * 3.2 : 0;
-    const yaw = d.yaw + this.yaw, pitch = Math.max(0.02, d.pitch + this.pitch);
+    const yaw = d.yaw + this.yaw, pitch = Math.max(0.02, d.pitch + this.pitch + (o.tilt || 0));
     const mid = o.frameHeight / 2;
     // fit the object's bounding ball into `size` of the canvas's smaller side
     const r = Math.max(R, Math.hypot(o.size.x, o.frameHeight, o.size.z) / 2);
@@ -250,8 +254,11 @@ export class View {
     this.cam.setViewOffset(W, H, -opt.x * W, -opt.y * H, W, H);
     this.cam.updateProjectionMatrix();
     this.sun.position.set(Math.sin(yaw - 0.7) * r * 3, mid + r * 4.4, Math.cos(yaw - 0.7) * r * 3); this.sun.target.position.set(0, mid * 0.5, 0);
-    const sc = this.sun.shadow.camera; sc.left = sc.bottom = -r * 1.9; sc.right = sc.top = r * 1.9; sc.near = r * 0.5; sc.far = r * 10; sc.updateProjectionMatrix();
-    this.floor.scale.setScalar(r * 14); this.floor.position.y = -0.0005; this.floor.material.opacity = opt.shadow * (1 - 0.7 * this.dusk) * (this.enter < 1 ? out(this.enter) : 1);
+    if (d.build) this.sun.position.set(-r * 2, mid + r * 4.2, r * 4.6); // the light stays put when the object hangs on a wall
+    const sc = this.sun.shadow.camera, sr = r * (d.build ? 2.6 : 1.9); sc.left = sc.bottom = -sr; sc.right = sc.top = sr; sc.near = r * 0.5; sc.far = r * 10; sc.updateProjectionMatrix();
+    this.floor.scale.setScalar(r * 14); this.floor.position.y = -0.0005; this.floor.material.opacity = opt.shadow * (1 - 0.7 * this.dusk) * (this.enter < 1 ? out(this.enter) : 1) * (o.floor ?? 1);
+    this.back.visible = o.wall > 0.01 && this.enter > 0.98; if (this.back.visible) { this.back.scale.setScalar(r * 14); this.back.material.opacity = opt.shadow * 1.35 * o.wall; }
+    this.floor.visible = this.floor.material.opacity > 0.005;
     const size = gl.domElement;
     if (size.width < W || size.height < H) gl.setSize(Math.max(size.width, W), Math.max(size.height, H), false);
     gl.setViewport(0, 0, W, H); gl.setScissor(0, 0, W, H); gl.setScissorTest(true);

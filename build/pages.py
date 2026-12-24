@@ -219,6 +219,39 @@ page('lamp','Wall sconce','Wall sconce','Nine painted discs around one bulb, for
  [('Brief','Wall lighting, BA Year 1'),('When','2026'),('Stage','Working prototype, wall fixing still to solve'),('Made with','Sheet metal, steel rod, 3D-printed clips, paint. Card models and Rhino')],
  b,'lamp/cut','The finished lamp with blue, green and yellow discs.',' data-size=".76" data-small=".94"')
 
+# ---------------- SHELF
+b=beat('Small enough to carry home under your arm.',
+ ['That is the idea behind the Boxed Collection by SCP, the London design shop: pieces a customer can buy, box and all, and take home the same day. The box is a standard DHL one, 480 × 400 × 390 mm, and SCP makes 10 to 50 at a time.',
+  'So the shelf has to be wider than its own box, and easy to make again and again.'],
+ figs(fig('shelf/made','The walnut shelf lying on a table, with the pale plywood loop model behind it.','The walnut shelf I made, with the first loop model behind it','bleed')))
+b+=beat('It started as one strip, bent into a loop.',
+ ['The two sides hold small things. Hats and scarves were meant to go in the curve. I drew it, then bent thin plywood round to see it for real.'],
+ figs(fig('shelf/loop1','Render of a shelf made from one strip of wood with a full loop in the middle.','First idea, from my slides','w5'),
+      fig('shelf/ply-loop','A strip of pale plywood bent into a loop, seen from the side.','The same loop in bent plywood','w7 low')))
+b+=pull('Form over function.','The feedback on the loop, from my notes. The curve is open at the back, so a hat would fall straight out.')
+b+=scene('shelf','One bent sheet makes the whole shelf.',[
+ ('Layers','','Thin sheets with glue in between. Thin enough to bend.'),
+ ('Bend','','Pressed round one curve and left to set, so the wood keeps the shape.'),
+ ('Cut','× 2','One wide sheet cuts into two matching pieces, with slots halfway through.'),
+ ('Slot','','Turn one round and push the slots together. Each piece holds the other.'),
+ ('Hang','','Three places to stand things, and a leg pointing down to hang things from.'),
+ ('Pack','','Pull the two apart and they lie in the box, one round the other.')],'shelf/cut',' data-small=".84"')
+b+=beat('Bent once, cut in two, packed in one box.',
+ ['Laminated bending suits a company like SCP. The same mould is used every time, and one pressing gives both halves. In the box they sit round a packet with the screws and a paper template for the wall.'],
+ figs(fig('shelf/sheet','Render of a bent walnut sheet with a cut line down the middle and two slots.','One sheet: a cut down the middle and two slots','w4'),
+      fig('shelf/box','Render of an open box with the two bent pieces standing inside.','Both halves in the box','w8 low'),
+      fig('shelf/box-plan','Render looking straight down into the box, with a white packet in the middle.','From above, with the screws and the template','w8')))
+b+=beat('Then I tried it with tins.',
+ ['I bent the real pieces from thin wood with a walnut face. I hung them on the kitchen drawer handles and put a full tin on each.'],
+ figs(fig('shelf/tins','Two bent walnut pieces hanging from drawer handles, each holding a food tin.','Two pieces, two tins, two rubber bands','w6 s4')))
+b+=beat('One shelf, four walls.',
+ ['Walnut is dark and warm, so it can take a strong colour behind it. The model at the top has the same walls to try.'],
+ row(*[fig(f'shelf/{n}',f'Render of the walnut shelf on {a} wall, with a plant and small things on it.') for n,a in [('olive','an olive green'),('sage','a pale sage'),('rose','a deep pink'),('violet','a violet')]],cols=2,ratio='1.926'))
+page('shelf','Bent wood shelf','Bent wood shelf','Two bent pieces of walnut that slot together on the wall and come apart to fit in a box.',
+ 'A wall shelf in bent walnut, designed for the SCP Boxed Collection brief. Two pieces slot together and pack into one box.',
+ [('Brief','SCP Boxed Collection, BA Year 1'),('When','October to December 2025'),('Stage','Prototype in walnut-faced wood'),('Made with','Laminated bending, walnut, plywood models. Rhino renders')],
+ b,'shelf/cut','The bent walnut shelf on an olive wall.',' data-size=".82" data-small=".85"')
+
 # ---------------- TREE
 b=beat('The brief was to do more with less.',
  ['Simple Systems asks for useful furniture from ordinary timber, in the spirit of Ishinomaki Lab. So: standard sections, straight cuts, no joints a beginner could not make.',
@@ -292,9 +325,9 @@ def piece(id,h,p,meta,right=False,attrs='',photo='',cap='',alt=''):
 
 '''
 reel=[('cup/plaster-setup','The cup master half buried in clay.','Bedding the cup master in clay'),('table/cnc','Routed pockets in a wooden panel.','Pockets for the inlay'),('saar/frame','A hand lifting the handle of a wire frame.','The spice tray frame, handle up'),('lamp/clips','Backs of metal discs with black clips.','Clips that hold the lamp together'),('tree/making-4','A nail gun fixing a hook.','Pinning a hook'),('cup/strapped','A plaster mould tied with straps.','A mould, strapped for pouring'),('table/sanding','Fingers sanding a drawer edge.','Drawer edge, 80 grit'),('saar/rings','Pairs of wire rings.','Six rings before joining'),('lamp/shears','Sheet metal in bench shears.','Cutting discs'),('cup/sponging','A sponge smoothing the rim of a cup.','Taking off the seam'),('more/shelf-model','A strip of pale wood bent into a loop to make a small wall shelf.','Model for a bent shelf')]
-# the row of six under the opening: colour, page, name, picture size
-ALL=[('saar','saar','SAAR',557,373),('table','coffee-table','Coffee table',678,341),('cup','espresso-cup','Espresso cup',514,443),('lamp','wall-sconce','Wall sconce',449,596),('tree','daily-tree','Daily Tree',286,629),('left','london-leftovers','London Leftovers',425,352)]
-START='lamp' # the object the home page opens on: saar, table, cup, lamp or tree. SAAR comes straight after, so a different one stops it showing twice.
+# the tiles under the opening: colour, page, name, picture size
+ALL=[('saar','saar','SAAR',557,373),('table','coffee-table','Coffee table',678,341),('cup','espresso-cup','Espresso cup',514,443),('lamp','wall-sconce','Wall sconce',449,596),('shelf','bent-wood-shelf','Bent wood shelf',700,348),('tree','daily-tree','Daily Tree',286,629),('left','london-leftovers','London Leftovers',425,352)]
+START='lamp' # the object the home page opens on: saar, table, cup, lamp, shelf or tree. SAAR comes straight after, so a different one stops it showing twice.
 home=head(f'{NAME}, product and furniture designer',f'Portfolio of {NAME}, a second-year Product and Furniture Design student in London. Winner of the bulthaup Mayfair Award 2026.','')+early('','home',START)+f'''<script type="module" src="assets/js/home.js"></script>
 </head>
 <body>
@@ -302,8 +335,8 @@ home=head(f'{NAME}, product and furniture designer',f'Portfolio of {NAME}, a sec
 <main id="main">
   <section class="hero" data-field="{START}">
     <canvas class="stage" aria-hidden="true"></canvas>
-    {poster(START,.24,-.06,{'table':.6,'saar':.68,'tree':.68,'cup':.58,'lamp':.72}[START],0,-.23,.94,'','',True)}
-    <h1>{NAME} makes objects that <span class="nb"><a href="work/saar.html" data-obj="saar">fold</a>,</span> <span class="nb"><a href="work/coffee-table.html" data-obj="table">lift</a>,</span> <span class="nb"><a href="work/espresso-cup.html" data-obj="cup">stack</a>,</span> <a href="work/wall-sconce.html" data-obj="lamp">glow</a> and <span class="nb"><a href="work/daily-tree.html" data-obj="tree">lean</a>.</span></h1>
+    {poster(START,.24,-.06,{'table':.6,'saar':.68,'tree':.68,'cup':.58,'lamp':.72,'shelf':.66}[START],0,-.23,.94,'','',True)}
+    <h1>{NAME} makes objects that <span class="nb"><a href="work/saar.html" data-obj="saar">fold</a>,</span> <span class="nb"><a href="work/coffee-table.html" data-obj="table">lift</a>,</span> <span class="nb"><a href="work/espresso-cup.html" data-obj="cup">stack</a>,</span> <span class="nb"><a href="work/wall-sconce.html" data-obj="lamp">glow</a>,</span> <a href="work/bent-wood-shelf.html" data-obj="shelf">bend</a> and <span class="nb"><a href="work/daily-tree.html" data-obj="tree">lean</a>.</span></h1>
     <div class="foot">
       <p>Product and Furniture Design student in London. Winner of the bulthaup Mayfair Award 2026.</p>
       <button class="play" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg><span>Pause</span></button>
@@ -318,7 +351,8 @@ home+=piece('saar','SAAR','Six spices in one wire tray. It sits in the drawer an
 home+=piece('table','Coffee table','The top lifts up and comes towards you, for dinner on the sofa.','Made for a chef, 2024',True,photo='table/raised',cap='The finished table, top raised',alt='The coffee table with its top raised.',attrs=' data-size=".86" data-small=".9"')
 home+=piece('cup','Espresso cup','A cylinder, a ball and a cone, cast in plaster moulds I made myself.','Slip-cast ceramic, 2026',photo='cup/greenware',cap='A whole cast, before firing',alt='The espresso cup.',attrs=' data-size=".8" data-small=".94"')
 home+=piece('lamp','Wall sconce','Nine painted metal discs around one bulb.','Sheet metal and steel rod, 2026',True,photo='lamp/final',cap='The finished lamp',alt='The wall sconce.',attrs=' data-size=".8" data-small="1"')
-home+=piece('tree','Daily Tree','A coat stand that leans on the wall. Nine straight pieces of wood, no drilling.','Timber, 2026',photo='tree/studio',cap='The finished stand',alt='The Daily Tree coat stand.',attrs=' data-size=".88" data-small=".96"')
+home+=piece('shelf','Bent wood shelf','Two bent pieces of walnut slot together on the wall. Pull them apart and they fit in a box.','For the SCP Boxed Collection brief, 2025',photo='shelf/made',cap='The shelf I made, on a table',alt='The bent wood shelf.',attrs=' data-size=".82" data-small=".96"')
+home+=piece('tree','Daily Tree','A coat stand that leans on the wall. Nine straight pieces of wood, no drilling.','Timber, 2026',True,photo='tree/studio',cap='The finished stand',alt='The Daily Tree coat stand.',attrs=' data-size=".88" data-small=".96"')
 home+=f'''  <section class="bench" data-field="left">
     <div class="in">
       <h2>London Leftovers</h2>

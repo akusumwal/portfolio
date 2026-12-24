@@ -5,8 +5,8 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const small = matchMedia('(max-width: 47.99rem), (max-aspect-ratio: 1/1)'); // phones, and tablets held upright
 const short = matchMedia('(max-height: 46rem)'); // small phones, or the browser's own bars showing
 
-const ACT = { saar: 'fold', table: 'lift', cup: 'stack', lamp: 'glow', tree: 'lean' };
-const FIT = { table: 0.6, saar: 0.68, tree: 0.68, cup: 0.58, lamp: 0.72 }; // wide objects get a little less room beside the sentence
+const ACT = { saar: 'fold', table: 'lift', cup: 'stack', lamp: 'glow', shelf: 'bend', tree: 'lean' };
+const FIT = { table: 0.6, saar: 0.68, tree: 0.68, cup: 0.58, lamp: 0.72, shelf: 0.66 }; // wide objects get a little less room beside the sentence
 const hero = $('.hero'), verbs = $$('.hero h1 a[data-obj]'), play = $('.play'), first = $('.poster img'), bar = $('.bar');
 
 if (hero) {
@@ -35,6 +35,7 @@ if (hero) {
     const w = 0.5 - 0.5 * Math.cos(Math.min(clock, 60) * 1.15);
     if (now === 'lamp') { v.target.turn = Math.min(1, clock / 5); v.target.on = clock > 1.2 ? 1 : 0; }
     else if (now === 'tree') { v.target.build = Math.min(1, 0.25 + clock / 1.6); v.target.lean = clock > 1.9 ? 1 : 0; }
+    else if (now === 'shelf') { v.target.bend = Math.min(1, clock / 2.4); v.target.pack = 0; }
     else v.target[ACT[now]] = w;
   };
   const after = id => verbs[(verbs.findIndex(a => a.dataset.obj === id) + 1) % verbs.length].dataset.obj;
@@ -69,6 +70,7 @@ const moves = {
   table: (v, p) => { v.set('lift', Math.min(1, p * 1.7)); v.set('draw', Math.max(0, p * 2 - 1)); v.tyaw = 0.25 - p * 0.75; v.tpitch = p * 0.12; },
   cup: (v, p) => { v.set('stack', Math.min(1, p * 1.7)); v.tyaw = -0.3 + p * 0.6; },
   lamp: (v, p, q) => { v.set('turn', p); v.set('on', p > 0.35 && !q ? 1 : 0); },
+  shelf: (v, p, q) => { v.set('bend', Math.min(1, p * 1.9)); v.set('pack', p > 0.7 && !q ? Math.min(1, (p - 0.7) * 4) : q ? 1 : 0); v.tyaw = -0.3 + p * 0.5; },
   tree: (v, p) => { v.set('build', Math.min(1, p * 1.4)); v.set('lean', p > 0.75 ? 1 : 0); v.tyaw = -0.5 + p * 0.6; },
 };
 function scroll() {

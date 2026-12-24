@@ -4,6 +4,8 @@
 //   (nothing)    = an idea, shown on the site as "colour idea"
 //   note: '...'  = your own words instead
 
+import { build as shelf, pose as shelfPose } from './shelf.js';
+
 const CODES = ['S1', 'G2', 'C3', 'H4', 'A5', 'B6'];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -208,6 +210,26 @@ export const OBJECTS = {
     colour(o, m) {
       ['l1', 'l2', 'l3', 'f1', 'f2', 'f3', 'r1', 'r2', 'r3'].forEach((k, i) => o.tint('disc_' + k, m.discs && paint(m.discs[i], 0.5)));
     },
+  },
+
+  shelf: {
+    build: shelf,
+    name: 'Bent wood shelf',
+    yaw: 0.36, pitch: 0.2, zoom: 1.3,
+    state: { bend: 1, pack: 0, make: 6 },
+    sliders: [
+      { id: 'bend', label: 'Bend the wood' },
+      { id: 'pack', label: 'Pack it in the box' },
+    ],
+    pose: shelfPose,
+    // `field` is the wall it hangs on. These four are the walls in my own renders.
+    ways: [
+      { id: 'olive', label: 'Walnut, olive wall', note: 'from my renders', swatch: ['#7a4e34', '#bcc274'], field: '#bcc274', mats: {} },
+      { id: 'sage', label: 'Walnut, sage wall', note: 'from my renders', swatch: ['#7a4e34', '#a3b9aa'], field: '#a3b9aa', mats: {} },
+      { id: 'rose', label: 'Walnut, pink wall', note: 'from my renders', swatch: ['#7a4e34', '#e0647d'], field: '#e0647d', mats: {} },
+      { id: 'violet', label: 'Walnut, violet wall', note: 'from my renders', swatch: ['#7a4e34', '#9789bb'], field: '#9789bb', mats: {} },
+      { id: 'ash', label: 'Ash, navy wall', swatch: ['#e3cba4', '#24345c'], field: '#24345c', on: '#f4ead8', mats: { wood: paint('#efd7b0', 0.6), edge: paint('#efd9b8', 0.7) } },
+    ],
   },
 
   tree: {
