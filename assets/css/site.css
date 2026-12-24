@@ -275,6 +275,7 @@ figcaption { font-size: 1rem; line-height: 1.4; color: var(--soft); margin-top: 
   .piece .say, .piece.r .say { left: var(--edge); right: var(--edge); width: auto; }
   .bench h2, .bench .txt, .about h2, .about .big, .about figure, .beat h2, .beat .txt { grid-column: 1 / -1; }
   .still, .piece.r .still { left: 10%; top: 10%; width: 80%; height: 34%; } .open .still { top: 32%; } .scene .still { top: 16%; height: 28%; }
+  .view { height: 24rem; }
   .bench img { width: 165%; max-width: none; }
   .also li:nth-child(n) { grid-column: 1 / -1; }
   .figs figure, .figs .w4, .figs .w5, .figs .w7, .figs .w8, .figs .w9 { grid-column: 1 / -1; }
