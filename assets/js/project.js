@@ -1,0 +1,66 @@
+// Project pages: the object at the top that you can turn, move and recolour,
+// smaller 3D views, and the before/after picture.
+import { View, wake, calm } from './stage.js';
+import { OBJECTS } from './objects.js';
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const small = matchMedia('(max-width: 47.99rem)');
+
+function drag(v) {
+  let on = null;
+  const c = v.canvas;
+  c.addEventListener('pointerdown', e => { on = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove', e => { if (!on) return; v.turn(-(e.clientX - on[0]) * 0.008, e.pointerType === 'mouse' ? (e.clientY - on[1]) * 0.005 : 0); on = [e.clientX, e.clientY]; });
+  const off = () => (on = null);
+  c.addEventListener('pointerup', off); c.addEventListener('pointercancel', off);
+  c.addEventListener('keydown', e => {
+    const k = { ArrowLeft: [-0.25, 0], ArrowRight: [0.25, 0], ArrowUp: [0, 0.12], ArrowDown: [0, -0.12] }[e.key];
+    if (k) { e.preventDefault(); v.turn(...k); }
+  });
+}
+
+const open = $('.open[data-obj]');
+if (open) {
+  const id = open.dataset.obj, d = OBJECTS[id];
+  const place = () => (small.matches ? { x: 0, y: +(open.dataset.sy || 0.02), size: +(open.dataset.small || 0.42) } : { x: +(open.dataset.x || 0.2), y: +(open.dataset.y || -0.02), size: +(open.dataset.size || 0.72) });
+  const v = new View($('.stage', open), id, place());
+  small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
+  drag(v);
+
+  const box = $('.dials', open);
+  const say = w => `<b>${w.label}</b>, ${w.made ? 'as made' : 'colour idea'}`;
+  box.innerHTML =
+    `<fieldset><legend aria-live="polite">${say(d.ways[0])}</legend><div class="sw">` +
+    d.ways.map((w, i) => `<label><input type="radio" name="way" value="${w.id}" ${i ? '' : 'checked'}><i>${w.swatch.map(c => `<b style="background:${c}"></b>`).join('')}</i><span class="hide">${w.label}</span></label>`).join('') +
+    `</div></fieldset><div class="sl">` +
+    d.sliders.map(s => `<label>${s.label}<input type="range" min="0" max="1" step="0.01" value="${d.state[s.id]}" data-k="${s.id}"></label>`).join('') + `</div>`;
+  let touched = false;
+  box.addEventListener('input', e => {
+    const t = e.target; touched = true;
+    if (t.name === 'way') { v.way(t.value); $('legend', box).innerHTML = say(d.ways.find(w => w.id === t.value)); }
+    else v.set(t.dataset.k, +t.value);
+  });
+  // show once what it does, then hand over
+  if (!calm) v.canvas.addEventListener('ready', () => {
+    const s = d.sliders[0], inp = $(`[data-k=${s.id}]`, box), from = d.state[s.id], to = from ? 0 : 1; const t0 = performance.now();
+    (function demo(t) {
+      if (touched) return;
+      const p = Math.min(1, (t - t0 - 500) / 2600), q = p < 0 ? 0 : Math.sin(p * Math.PI);
+      const val = from + (to - from) * q; inp.value = val; v.set(s.id, val);
+      if (p < 1) requestAnimationFrame(demo);
+    })(t0);
+  }, { once: true });
+}
+
+$$('.view[data-obj]').forEach(el => {
+  const v = new View($('.stage', el), el.dataset.obj, { x: 0, y: -0.02, size: +(small.matches ? el.dataset.small || 0.8 : el.dataset.size || 0.8) });
+  drag(v);
+  if (el.dataset.way) v.way(el.dataset.way);
+  if (!calm && el.dataset.obj === 'iterations') {
+    const move = () => { const r = el.getBoundingClientRect(); v.set('spread', Math.min(1, Math.max(0, (innerHeight - r.top) / innerHeight * 1.5 - 0.35))); };
+    addEventListener('scroll', move, { passive: true }); move();
+  }
+});
+
+$$('.swap input').forEach(i => { const f = () => i.parentElement.style.setProperty('--cut', i.value + '%'); i.addEventListener('input', f); f(); });
+document.addEventListener('no3d', e => e.target.parentElement.classList.add('no3d'));

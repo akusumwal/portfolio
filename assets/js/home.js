@@ -1,0 +1,75 @@
+// Home page: the sentence swaps the object, and scrolling makes each object do its thing.
+import { View, wake, preload, calm } from './stage.js';
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const small = matchMedia('(max-width: 47.99rem)');
+
+const ACT = { saar: 'fold', table: 'lift', cup: 'stack', lamp: 'turn', tree: 'lean' };
+const hero = $('.hero'), verbs = $$('.hero h1 a[data-obj]'), play = $('.play');
+
+if (hero) {
+  const place = () => (small.matches ? { x: 0, y: -0.24, size: 0.4 } : { x: 0.24, y: -0.06, size: 0.74 });
+  const v = new View($('.stage', hero), 'saar', place());
+  small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
+  let now = 'saar', timer = 0, clock = 0, running = !calm;
+
+  const pick = id => {
+    now = id; hero.dataset.field = id;
+    verbs.forEach(a => a.classList.toggle('on', a.dataset.obj === id));
+    v.show(id); clock = 0;
+  };
+  // each object repeats its own movement, slowly
+  v.onframe = (t, dt) => {
+    if (calm) return;
+    clock += dt;
+    const w = 0.5 - 0.5 * Math.cos(Math.min(clock, 60) * 1.15);
+    if (now === 'lamp') { v.target.turn = Math.min(1, clock / 3.4); v.target.on = clock > 1.6 ? 1 : 0; }
+    else if (now === 'tree') { v.target.build = Math.min(1, 0.25 + clock / 1.6); v.target.lean = clock > 1.9 ? 1 : 0; }
+    else v.target[ACT[now]] = w;
+  };
+  const next = () => { const i = verbs.findIndex(a => a.dataset.obj === now); pick(verbs[(i + 1) % verbs.length].dataset.obj); };
+  const run = on => {
+    running = on; clearInterval(timer);
+    if (on) timer = setInterval(() => { if (v.visible && !document.hidden) next(); }, 5200);
+    play.setAttribute('aria-pressed', String(!on));
+    $('span', play).textContent = on ? 'Pause' : 'Play';
+    $('path', play).setAttribute('d', on ? 'M7 5v14M17 5v14' : 'M7 4l13 8-13 8z');
+  };
+  play.addEventListener('click', () => run(!running));
+  verbs.forEach(a => {
+    const go = () => { if (now !== a.dataset.obj) { run(false); pick(a.dataset.obj); } };
+    a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') go(); });
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) go(); });
+  });
+  if (calm) play.hidden = true; else run(true);
+  hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { v.tyaw = (e.clientX / innerWidth - 0.5) * 0.5; v.tpitch = (e.clientY / innerHeight - 0.5) * 0.2; } });
+  v.canvas.addEventListener('ready', () => setTimeout(() => verbs.forEach(a => preload(a.dataset.obj)), 1200), { once: true });
+}
+
+const pieces = $$('.piece').map(el => {
+  const id = el.dataset.obj, right = el.classList.contains('r');
+  const place = () => (small.matches ? { x: 0, y: -0.2, size: +(el.dataset.small || 0.42) } : { x: right ? -0.17 : 0.17, y: -0.03, size: +(el.dataset.size || 0.74) });
+  const v = new View($('.stage', el), id, place());
+  small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
+  return { el, v, id };
+});
+
+const moves = {
+  saar: (v, p) => { v.set('open', Math.min(1, p * 1.25)); v.tyaw = -0.35 + p * 0.75; v.tpitch = p * 0.12; },
+  table: (v, p) => { v.set('lift', Math.min(1, p * 1.7)); v.set('draw', Math.max(0, p * 2 - 1)); v.tyaw = 0.25 - p * 0.75; v.tpitch = p * 0.12; },
+  cup: (v, p) => { v.set('stack', Math.min(1, p * 1.7)); v.tyaw = -0.3 + p * 0.6; },
+  lamp: (v, p) => { v.set('turn', p); v.set('on', p > 0.35 ? 1 : 0); },
+  tree: (v, p) => { v.set('build', Math.min(1, p * 1.4)); v.set('lean', p > 0.75 ? 1 : 0); v.tyaw = -0.5 + p * 0.6; },
+};
+function scroll() {
+  const h = innerHeight;
+  for (const { el, v, id } of pieces) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < -h * 0.3 || r.top > h * 1.3) continue;
+    // starts a little before the section fills the screen, ends when it lets go
+    const p = Math.min(1, Math.max(0, (h * 0.35 - r.top) / (r.height - h * 0.65)));
+    moves[id](v, calm ? 0.7 : p); wake();
+  }
+}
+addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', scroll); scroll();
+document.addEventListener('no3d', e => e.target.parentElement.classList.add('no3d'));
