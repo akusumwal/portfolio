@@ -112,7 +112,7 @@ def page(id,title,h1,lead,desc,facts,body,still,still_alt,attrs='',og=None,hero=
 
 {body}</main>
 
-<a class="next" data-field="{n}" href="{FILE[n]}.html"><span>Next project</span><strong>{nt} {ARROW}</strong></a>
+<nav aria-label="Next project"><a class="next" data-field="{n}" href="{FILE[n]}.html"><span>Next project</span><strong>{nt} {ARROW}</strong></a></nav>
 <footer class="close" id="contact"><span>{NAME}</span><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{LINKEDIN}">LinkedIn</a><a href="../index.html#work">All work</a></footer>
 </body>
 </html>

@@ -69,7 +69,7 @@ b+=beat('Every lid has a code, and a tag you can tap.',
  ['The letter tells you the job the spice does in the pan. An NFC tag inside the lid opens a refill page on your phone, with sets for six cuisines.',
   '<p><a class="go" href="https://akusumwal.github.io/saar/">Open the refill app '+ARROW+'</a></p>'],
  '''    <div class="codes">'''+''.join(f'<p><b>{c}</b>{n}</p>' for c,n in [('S-1','Seeds'),('G-2','Ground'),('C-3','Colour'),('H-4','Heat'),('A-5','Aromatic'),('B-6','Blend')])+'''</div>
-    <ul class="phones">'''+''.join('<li>'+img(f'saar/app-{i}',a,'(max-width: 48rem) 62vw, 33vw')+'</li>' for i,a in [(2,'App screen listing the Indian spice set.'),(3,'App screen showing the set in my drawer and how full each pot is.'),(4,'App screen with past refills.')])+'''</ul>
+    <ul class="phones" tabindex="0" aria-label="Screens from the refill app">'''+''.join('<li>'+img(f'saar/app-{i}',a,'(max-width: 48rem) 62vw, 33vw')+'</li>' for i,a in [(2,'App screen listing the Indian spice set.'),(3,'App screen showing the set in my drawer and how full each pot is.'),(4,'App screen with past refills.')])+'''</ul>
 ''')
 b+=beat('The film.',['58 seconds, modelled and animated in Blender from the same CAD file.'],
  '''    <div class="figs"><figure class="bleed"><video controls preload="none" playsinline poster="../assets/img/saar/film.webp" width="1280" height="720" aria-label="One minute film showing how SAAR works"><source src="../assets/video/saar-film.mp4" type="video/mp4"></video></figure></div>
