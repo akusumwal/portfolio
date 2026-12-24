@@ -72,7 +72,7 @@ export const OBJECTS = {
   table: {
     file: 'coffee-table.glb',
     name: 'Lift-top coffee table',
-    yaw: 0.5, pitch: 0.2, zoom: 1.02,
+    yaw: 0.5, pitch: 0.2, zoom: 1.02, room: s => 1 + 0.24 * (s.draw || 0), // step back when the drawers come out
     state: { lift: 0, draw: 0, make: 6 },
     sliders: [
       { id: 'lift', label: 'Lift the top' },

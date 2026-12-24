@@ -246,7 +246,7 @@ export class View {
     // fit the object's bounding ball into `size` of the canvas's smaller side
     const r = Math.max(R, Math.hypot(o.size.x, o.frameHeight, o.size.z) / 2);
     const fov = (this.cam.fov * Math.PI) / 180, asp = W / H;
-    const need = r / (opt.size * d.zoom);
+    const need = (r * (d.room ? d.room(o.state) : 1)) / (opt.size * d.zoom);
     const dist = need / Math.tan(fov / 2) / Math.min(1, asp, opt.cap || 1); // cap: the most height it may take, for upright screens
     this.cam.aspect = asp; this.cam.near = dist / 50; this.cam.far = dist * 6;
     this.cam.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, mid + Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist);

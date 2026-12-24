@@ -11,6 +11,7 @@ The website is plain HTML, CSS and JavaScript. Two small Python scripts write th
 | The object the home page opens on | `START` in `build/pages.py` | rebuild |
 | Project colours | top of `assets/css/site.css` | nothing |
 | Colour options on a 3D model | `ways` lists in `assets/js/objects.js` | nothing |
+| The bent wood shelf in 3D | `assets/js/shelf.js` (drawn in code, so the wood can bend) | nothing |
 | How a model moves | `pose` in `assets/js/objects.js` | nothing |
 
 Rebuild: `python3 build/pages.py` (needs Python with Pillow: `pip install pillow`).

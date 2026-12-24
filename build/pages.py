@@ -250,7 +250,7 @@ b+=beat('One shelf, four walls.',
 page('shelf','Bent wood shelf','Bent wood shelf','Two bent pieces of walnut that slot together on the wall and come apart to fit in a box.',
  'A wall shelf in bent walnut, designed for the SCP Boxed Collection brief. Two pieces slot together and pack into one box.',
  [('Brief','SCP Boxed Collection, BA Year 1'),('When','October to December 2025'),('Stage','Prototype in walnut-faced wood'),('Made with','Laminated bending, walnut, plywood models. Rhino renders')],
- b,'shelf/cut','The bent walnut shelf on an olive wall.',' data-size=".82" data-small=".85"')
+ b,'shelf/cut','The bent walnut shelf on an olive wall.',' data-size=".74" data-x=".215" data-small=".85"')
 
 # ---------------- TREE
 b=beat('The brief was to do more with less.',
