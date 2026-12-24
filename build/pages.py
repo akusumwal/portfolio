@@ -139,7 +139,7 @@ page('table','Lift-top coffee table','Coffee table','A coffee table whose top li
 # ---------------- CUP
 b=beat('Five handles before the right one.',
  ['The body was easy: a cylinder. The handle took five goes in Rhino. A bar and a cone, a ball on a tall cone, a bar and a ball. The last one is a ball sitting on a small cone, and you can hold it with two fingers.'],
- view('iterations','The five handles, from my CAD file.',size='1.95',small='1.7',still='cup/iterations',field='lamp'))
+ view('iterations','The five handles, from my CAD file.',size='1.62',small='1.62',still='cup/iterations',field='lamp'))
 b+=beat('It starts as something you can sand.',
  ['I 3D printed the cup as a master and sanded the layer lines away, because plaster copies everything, scratches included.'],
  figs(fig('cup/master','White 3D-printed cup with a ball and cone handle, beside a piece of sandpaper.','The master','w7'),

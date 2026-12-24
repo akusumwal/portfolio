@@ -58,7 +58,7 @@ $$('.view[data-obj]').forEach(el => {
   drag(v);
   if (el.dataset.way) v.way(el.dataset.way);
   if (!calm && el.dataset.obj === 'iterations') {
-    const move = () => { const r = el.getBoundingClientRect(); v.set('spread', Math.min(1, Math.max(0, (innerHeight - r.top) / innerHeight * 1.5 - 0.35))); };
+    const move = () => { const r = el.getBoundingClientRect(); v.set('spread', Math.min(1, Math.max(0.55, (innerHeight - r.top) / innerHeight * 1.5 - 0.35))); };
     addEventListener('scroll', move, { passive: true }); move();
   }
 });

@@ -283,7 +283,7 @@ figcaption { font-size: 1rem; line-height: 1.4; color: var(--soft); margin-top: 
   .parts li { grid-template-columns: 2fr 1fr 3fr; } .parts li span:last-child { grid-column: 1 / -1; color: var(--soft); }
   .codes { grid-template-columns: 1fr 1fr; }
   .scene.runs .hold { padding-top: 1.5rem; } .scene li { padding: 0.4rem 0; }
-  .row { grid-template-columns: 1fr 1fr; } .row.one { grid-template-columns: 1fr; } .row.line { gap: 1.5rem var(--gap); }
+  .row { grid-template-columns: 1fr 1fr; } .row.one { grid-template-columns: 1fr; } .row.one figcaption { padding-left: var(--edge); } .row.line.one figcaption { padding-left: 0; } .row.line { gap: 1.5rem var(--gap); }
   .phones { display: flex; overflow-x: auto; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); scroll-snap-type: x mandatory; scroll-padding: var(--edge); }
   .phones li { flex: 0 0 62%; scroll-snap-align: start; }
   .open { min-height: 100svh; padding-top: 4.75rem; } .open header { max-width: none; }
