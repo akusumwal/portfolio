@@ -24,6 +24,10 @@ Do not edit `index.html`, `404.html` or `work/*.html` by hand. They are overwrit
 2. In `build/pages.py` add `fig('project/name', 'What the photo shows', 'Caption', 'w7')`.
    `w7` is the width in twelfths of the page. `low` drops it down a little. `bleed` goes edge to edge.
 
+## The PDF portfolio
+
+`build/pdf.py` makes a 26-page A4 PDF from the same photos, for applications that ask for one. The steps are at the top of that file. The words in it are separate from the website, so change them there too.
+
 ## Put it online
 
 **Cloudflare Pages** is free and works while this repository stays private.
