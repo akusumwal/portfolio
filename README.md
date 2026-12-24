@@ -8,6 +8,7 @@ The website is plain HTML, CSS and JavaScript. Two small Python scripts write th
 | --- | --- | --- |
 | Name, email or LinkedIn | `build/settings.py` | rebuild |
 | Any words, photos or captions | `build/pages.py` | rebuild |
+| The object the home page opens on | `START` in `build/pages.py` | rebuild |
 | Project colours | top of `assets/css/site.css` | nothing |
 | Colour options on a 3D model | `ways` lists in `assets/js/objects.js` | nothing |
 | How a model moves | `pose` in `assets/js/objects.js` | nothing |
