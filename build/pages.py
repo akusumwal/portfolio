@@ -273,11 +273,12 @@ page('left','London Leftovers','London Leftovers','','An ongoing reuse project w
  b,'leftovers/holds-cut','',hero=hero)
 
 # ---------------- HOME
-def piece(id,h,p,meta,right=False,attrs='',still='',alt=''):
+def piece(id,h,p,meta,right=False,attrs='',photo='',cap='',alt=''):
     return f'''  <section class="piece{' r' if right else ''}" data-field="{id}" data-obj="{id}"{attrs}>
     <div class="hold">
       <canvas class="stage" aria-hidden="true"></canvas>
       {poster(id,-.2 if right else .17,-.03,num(attrs,'size',.74),0,-.2,num(attrs,'small',.94),'',alt)}
+      <figure class="real">{img(photo,'','(max-width: 48rem) 86vw, 50vw',root='')}<figcaption>{cap}</figcaption></figure>
       <div class="say">
         <h2>{h}</h2>
         <p>{p}</p>
@@ -306,11 +307,11 @@ home=head(f'{NAME}, product and furniture designer',f'Portfolio of {NAME}, a sec
 
   <div id="work"></div>
 '''
-home+=piece('saar','SAAR','Six spices in one wire tray. It sits in the drawer and lifts out to the hob.','Winner, bulthaup Mayfair Award 2026',still='saar/exhibit-cut',alt='The SAAR spice tray prototype.',attrs=' data-size=".9" data-small=".97"')
-home+=piece('table','Coffee table','The top lifts up and comes towards you, for dinner on the sofa.','Made for a chef, 2024',True,still='table/cut-raised',alt='The coffee table with its top raised.',attrs=' data-size=".86" data-small=".9"')
-home+=piece('cup','Espresso cup','A cylinder, a ball and a cone, cast in plaster moulds I made myself.','Slip-cast ceramic, 2026',still='cup/cut-greenware',alt='The espresso cup.',attrs=' data-size=".8" data-small=".94"')
-home+=piece('lamp','Wall sconce','Nine painted metal discs around one bulb.','Sheet metal and steel rod, 2026',True,still='lamp/cut',alt='The wall sconce.',attrs=' data-size=".8" data-small="1"')
-home+=piece('tree','Daily Tree','A coat stand that leans on the wall. Nine straight pieces of wood, no drilling.','Timber, 2026',still='tree/cut',alt='The Daily Tree coat stand.',attrs=' data-size=".88" data-small=".96"')
+home+=piece('saar','SAAR','Six spices in one wire tray. It sits in the drawer and lifts out to the hob.','Winner, bulthaup Mayfair Award 2026',photo='saar/exhibit-close',cap='The prototype, on show at bulthaup Mayfair',alt='The SAAR spice tray prototype.',attrs=' data-size=".9" data-small=".97"')
+home+=piece('table','Coffee table','The top lifts up and comes towards you, for dinner on the sofa.','Made for a chef, 2024',True,photo='table/raised',cap='The finished table, top raised',alt='The coffee table with its top raised.',attrs=' data-size=".86" data-small=".9"')
+home+=piece('cup','Espresso cup','A cylinder, a ball and a cone, cast in plaster moulds I made myself.','Slip-cast ceramic, 2026',photo='cup/greenware',cap='Straight out of the mould, before firing',alt='The espresso cup.',attrs=' data-size=".8" data-small=".94"')
+home+=piece('lamp','Wall sconce','Nine painted metal discs around one bulb.','Sheet metal and steel rod, 2026',True,photo='lamp/final',cap='The finished lamp',alt='The wall sconce.',attrs=' data-size=".8" data-small="1"')
+home+=piece('tree','Daily Tree','A coat stand that leans on the wall. Nine straight pieces of wood, no drilling.','Timber, 2026',photo='tree/studio',cap='The finished stand',alt='The Daily Tree coat stand.',attrs=' data-size=".88" data-small=".96"')
 home+=f'''  <section class="bench" data-field="left">
     <div class="in">
       <h2>London Leftovers</h2>

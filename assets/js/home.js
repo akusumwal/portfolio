@@ -75,7 +75,13 @@ function scroll() {
     if (r.bottom < -h * 0.3 || r.top > h * 1.3) continue;
     // starts a little before the section fills the screen, ends when it lets go
     const p = Math.min(1, Math.max(0, (h * 0.35 - r.top) / (r.height - h * 0.65)));
-    moves[id](v, calm ? 0.7 : p); wake();
+    if (calm) { moves[id](v, 0.7); wake(); continue; }
+    // first the 3D does its thing, then the photo of the real one comes up over it
+    const photo = $('.real', el), pic = $('img', photo); pic.loading = 'eager';
+    const q = pic.complete && pic.naturalWidth ? Math.min(1, Math.max(0, (p - 0.6) / 0.22)) : 0;
+    if (!pic.complete) pic.addEventListener('load', scroll, { once: true });
+    moves[id](v, Math.min(1, p / 0.62)); photo.style.setProperty('--q', q); photo.classList.toggle('in', q > 0);
+    v.canvas.style.opacity = q > 0.5 ? 2 - 2 * q : ''; wake();
   }
 }
 addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', scroll); scroll();

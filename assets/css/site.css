@@ -95,8 +95,14 @@ p { text-wrap: pretty; }
 @keyframes turn { 0% { transform: perspective(6em) rotateY(0) } 100% { transform: perspective(6em) rotateY(360deg) } }
 @keyframes lean { 45% { transform: skewX(-16deg) } }
 
-.piece { position: relative; height: 190svh; background: var(--field); color: var(--on); }
+.piece { position: relative; height: 260svh; background: var(--field); color: var(--on); }
 .piece .hold { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; }
+/* the 3D gives way to a photo of the real thing; --q runs from 0 to 1 */
+.real { --q: 0; position: absolute; left: 67%; top: 47%; transform: translate(-50%, -50%); clip-path: inset(calc((1 - var(--q)) * 100%) 0 0 0); visibility: hidden; width: max-content; }
+.real.in { visibility: visible; }
+.piece.r .real { left: 30%; }
+.real img { width: auto; height: auto; max-width: 52vw; max-height: 74svh; transform: scale(calc(1.12 - 0.12 * var(--q))); }
+.real figcaption { position: relative; background: var(--field); color: inherit; max-width: none; margin: 0; padding-top: 1.1rem; font-size: 1rem; }
 .piece .say { position: absolute; left: var(--edge); bottom: clamp(1.75rem, 5vw, 4rem); width: min(31rem, 100% - 2 * var(--edge)); }
 .piece.r .say { left: auto; right: var(--edge); width: min(29rem, 42vw); }
 .piece h2 { font-size: clamp(2.9rem, 6.6vw, 6.6rem); }
@@ -276,7 +282,8 @@ figcaption { font-size: 1rem; line-height: 1.4; color: var(--soft); margin-top: 
 @media (max-width: 47.99rem) {
   .hero { padding-top: 46svh; }
   .hero .foot p { font-size: 1rem; }
-  .piece { height: 165svh; }
+  .piece { height: 230svh; }
+
   .piece .say, .piece.r .say { left: var(--edge); right: var(--edge); width: auto; }
   .bench h2, .bench .txt, .about h2, .about .big, .about figure, .beat h2, .beat .txt { grid-column: 1 / -1; }
   .still { left: 10%; top: 10%; width: 80%; height: 34%; } .scene .still { top: 16%; height: 28%; }
@@ -313,6 +320,7 @@ figcaption { font-size: 1rem; line-height: 1.4; color: var(--soft); margin-top: 
 
 .nb { white-space: nowrap; }
 @media (max-width: 47.99rem), (max-aspect-ratio: 1/1) { .poster img { width: calc(min(100cqw, 100cqh) * var(--ms) * 2.1333); left: calc(50% + var(--mx) * 100%); top: calc(50% + var(--my) * 100%); }
+  .real, .piece.r .real { left: 50%; top: 31%; } .real img { max-width: 86vw; max-height: 42svh; }
   .open .holds img { width: 180%; max-width: none; } .open .holds .more { display: block; width: 222%; margin: 1.5rem 0 0 -122%; }
 }
 /* large monitors: everything grows together, so text stays readable from the same distance */
