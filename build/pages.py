@@ -111,7 +111,7 @@ b+=scene('table','How it goes together.',[
  ('Legs','× 4','Hairpin legs, screwed on at equal distances from the edge.'),
  ('Drawers','× 2','One at each end, on metal runners.'),
  ('Lift arms','× 2','Bought in, not made by me. They bring the top up and towards you.'),
- ('Top','× 1','Birch, in a sapele frame.')],'table/cut',' data-size=".76" data-small=".92"')
+ ('Top','× 1','Birch, in a sapele frame.')],'table/cut',' data-size=".76" data-small=".82"')
 b+=beat('The sapele kept bending, so the birch holds it straight.',
  ['The top is a sapele frame around a birch panel. The frame warped as I made it. I clamped it straight, fitted the birch inside and screwed the two together, and each now keeps the other in line.'],
  figs(fig('table/carcass','The table body standing on its end, fitted together dry.','Dry fit, no glue yet','w4'),
