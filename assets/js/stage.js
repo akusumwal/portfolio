@@ -178,7 +178,7 @@ export class View {
   }
   async show(id, first) {
     this.id = id;
-    if (!this.started) return;
+    if (!this.started || failed) return;
     if (!this.objs[id]) this.objs[id] = await make(id);
     if (this.id !== id) return;
     const o = this.objs[id];

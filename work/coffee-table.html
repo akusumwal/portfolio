@@ -18,6 +18,10 @@
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <noscript><style>.still { display: block; } .play, .dials, .hint { display: none; }</style></noscript>
+<link rel="modulepreload" href="../assets/js/stage.js">
+<link rel="modulepreload" href="../assets/js/objects.js">
+<link rel="modulepreload" href="../assets/vendor/three.bundle.js">
+<link rel="preload" href="../assets/models/coffee-table.glb" as="fetch" crossorigin>
 <script type="module" src="../assets/js/project.js"></script>
 </head>
 <body data-field="table">
@@ -30,7 +34,7 @@
 <main id="main">
   <section class="open" data-field="table" data-obj="table" data-size=".84" data-small=".97">
     <canvas class="stage" tabindex="0" role="img" aria-label="3D model of the Coffee table. Drag, or use the arrow keys, to turn it."></canvas>
-    <img class="still" src="../assets/img/table/cut-raised.webp" width="1281" height="849" alt="The coffee table with its top raised." loading="lazy">
+    <div class="poster" style="--x:0.2;--y:-0.02;--s:.84;--mx:0;--my:0.02;--ms:.97"><img src="../assets/img/poster/table.webp" width="1400" height="1400" alt="The coffee table with its top raised." fetchpriority=high></div>
     <header>
       <h1>Coffee table</h1>
       <p class="lead">A coffee table whose top lifts up to become a desk or a dinner table.</p>

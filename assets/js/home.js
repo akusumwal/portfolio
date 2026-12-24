@@ -6,7 +6,7 @@ const small = matchMedia('(max-width: 47.99rem), (max-aspect-ratio: 1/1)'); // p
 
 const ACT = { saar: 'fold', table: 'lift', cup: 'stack', lamp: 'turn', tree: 'lean' };
 const FIT = { table: 0.6, saar: 0.68, tree: 0.68 }; // wide objects get a little less room beside the sentence
-const hero = $('.hero'), verbs = $$('.hero h1 a[data-obj]'), play = $('.play'), bar = $('.bar');
+const hero = $('.hero'), verbs = $$('.hero h1 a[data-obj]'), play = $('.play'), first = $('.poster img'), bar = $('.bar');
 
 if (hero) {
   let now = 'saar';
@@ -15,9 +15,13 @@ if (hero) {
   small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
   let timer = 0, clock = 0, running = !calm, paused = false;
 
-  const pick = id => {
-    now = id; hero.dataset.field = bar.dataset.field = id;
+  let want = now;
+  const pick = async id => {
+    want = id;
     verbs.forEach(a => a.classList.toggle('on', a.dataset.obj === id));
+    if (v.ready) { await preload(id).catch(() => {}); if (want !== id) return; } // colour and object change together
+    else { first.src = first.src.replace(/\w+(?=\.webp)/, id); first.parentElement.style.setProperty('--s', FIT[id] || 0.74); }
+    now = id; hero.dataset.field = bar.dataset.field = id;
     if (!small.matches) v.opts.size = FIT[id] || 0.74;
     v.target = {}; v.id = id; v.reset(); v.show(id); clock = 0;
   };
@@ -34,17 +38,17 @@ if (hero) {
   const next = () => { pick(after(now)); preload(after(now)); };
   const run = on => {
     running = on; clearInterval(timer);
-    if (on) timer = setInterval(() => { if (v.visible && !document.hidden) next(); }, 5200);
+    if (on) timer = setInterval(() => { if (v.ready && v.visible && !document.hidden) next(); }, 5200);
     $('span', play).textContent = on ? 'Pause' : 'Play';
     $('path', play).setAttribute('d', on ? 'M7 5v14M17 5v14' : 'M7 4l13 8-13 8z');
   };
   play.addEventListener('click', () => { paused = running; run(!running); wake(); });
   verbs.forEach(a => {
-    const go = () => { if (now !== a.dataset.obj) { run(false); paused = false; pick(a.dataset.obj); } };
+    const go = () => { if (want !== a.dataset.obj) { run(false); paused = false; pick(a.dataset.obj); } };
     a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') go(); });
     a.addEventListener('focus', () => { if (a.matches(':focus-visible')) go(); });
   });
-  if (calm) play.hidden = true; else run(true);
+  if (calm) play.hidden = true; else v.canvas.addEventListener('ready', () => { if (running) run(true); }, { once: true }); // the tour starts once there is something to see
   hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { v.tyaw = (e.clientX / innerWidth - 0.5) * 0.5; v.tpitch = (e.clientY / innerHeight - 0.5) * 0.2; } });
   v.canvas.addEventListener('ready', () => setTimeout(() => { if (!navigator.connection?.saveData) preload('table'); }, 1200), { once: true });
 }

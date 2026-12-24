@@ -18,6 +18,10 @@
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <noscript><style>.still { display: block; } .play, .dials, .hint { display: none; }</style></noscript>
+<link rel="modulepreload" href="../assets/js/stage.js">
+<link rel="modulepreload" href="../assets/js/objects.js">
+<link rel="modulepreload" href="../assets/vendor/three.bundle.js">
+<link rel="preload" href="../assets/models/daily-tree.glb" as="fetch" crossorigin>
 <script type="module" src="../assets/js/project.js"></script>
 </head>
 <body data-field="tree">
@@ -30,7 +34,7 @@
 <main id="main">
   <section class="open" data-field="tree" data-obj="tree" data-size=".84" data-small=".96">
     <canvas class="stage" tabindex="0" role="img" aria-label="3D model of the Daily Tree. Drag, or use the arrow keys, to turn it."></canvas>
-    <img class="still" src="../assets/img/tree/cut.webp" width="362" height="1385" alt="The Daily Tree coat stand." loading="lazy">
+    <div class="poster" style="--x:0.2;--y:-0.02;--s:.84;--mx:0;--my:0.02;--ms:.96"><img src="../assets/img/poster/tree.webp" width="1400" height="1400" alt="The Daily Tree coat stand." fetchpriority=high></div>
     <header>
       <h1>Daily Tree</h1>
       <p class="lead">A coat stand made from nine straight pieces of wood.</p>

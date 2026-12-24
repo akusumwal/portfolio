@@ -1,4 +1,4 @@
-import os,html
+import os,html,re
 from PIL import Image
 from settings import NAME, EMAIL, LINKEDIN, SITE
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
@@ -47,6 +47,15 @@ def scene(id,h,steps,still,attrs=''):
   </section>
 
 '''
+def poster(id,x,y,s,mx,my,ms,root='../',alt='',first=False):
+    # the object's first frame as a picture, exactly where the 3D will appear; it shows until the 3D is ready, or for good if there is no 3D
+    return f'<div class="poster" style="--x:{x};--y:{y};--s:{s};--mx:{mx};--my:{my};--ms:{ms}"><img src="{root}assets/img/poster/{id}.webp" width="1400" height="1400" alt="{html.escape(alt)}" {"fetchpriority=high" if first else "loading=lazy"}></div>'
+MODEL={'saar':'saar','table':'coffee-table','cup':'cup','lamp':'sconce','tree':'daily-tree'}
+def early(root,script,model):
+    # fetch the 3D parts side by side instead of one after another
+    return ''.join(f'<link rel="modulepreload" href="{root}assets/{p}.js">\n' for p in ('js/stage','js/objects','vendor/three.bundle'))+f'<link rel="preload" href="{root}assets/models/{MODEL[model]}.glb" as="fetch" crossorigin>\n'
+def num(attrs,k,d):
+    m=re.search(rf'data-{k}="([^"]+)"',attrs); return m[1] if m else d
 def head(title,desc,root,path=''):
     return f'''<!doctype html>
 <html lang="en-GB">
@@ -82,18 +91,18 @@ FILE={'saar':'saar','table':'coffee-table','cup':'espresso-cup','lamp':'wall-sco
 def page(id,title,h1,lead,desc,facts,body,still,still_alt,attrs='',og=None,hero=None):
     f=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in facts)
     n,nt=NEXT[id]
-    w,hh=Image.open(f'{R}assets/img/{still}.webp').size
+    pre=early('../','project',id) if hero is None else ''
     if hero is None:
         hero=f'''<section class="open" data-field="{id}" data-obj="{id}"{attrs}>
     <canvas class="stage" tabindex="0" role="img" aria-label="3D model of the {h1}. Drag, or use the arrow keys, to turn it."></canvas>
-    <img class="still" src="../assets/img/{still}.webp" width="{w}" height="{hh}" alt="{still_alt}" loading="lazy">
+    {poster(id,num(attrs,'x',.2),num(attrs,'y',-.02),num(attrs,'size',.72),0,num(attrs,'sy',.02),num(attrs,'small',.94),alt=still_alt,first=True)}
     <header>
       <h1>{h1}</h1>
       <p class="lead">{lead}</p>
     </header>
     <div class="dials"></div>
   </section>'''
-    t=head(f'{title} by {NAME}',desc,'../',f'work/{FILE[id]}.html')+('<script type="module" src="../assets/js/project.js"></script>\n' if 'data-obj' in hero+body or 'class="swap"' in body else '')+f'''</head>
+    t=head(f'{title} by {NAME}',desc,'../',f'work/{FILE[id]}.html')+pre+('<script type="module" src="../assets/js/project.js"></script>\n' if 'data-obj' in hero+body or 'class="swap"' in body else '')+f'''</head>
 <body data-field="{id}">
 {bar('../')}
 <main id="main">

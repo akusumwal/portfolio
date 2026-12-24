@@ -256,7 +256,7 @@ hero='''<section class="open" data-field="left">
       <h1>London Leftovers</h1>
       <p class="lead">Things London has finished with, and what they could do next. This one is still on the bench.</p>
     </header>
-    <div style="align-self:end;grid-row:2 / 4;margin:3rem calc(-1 * var(--edge)) 0">'''+img('leftovers/holds-cut','Six old climbing holds in a row: yellow, black, spotted purple, green, yellow and red.','100vw',True)+'''</div>
+    <div class="holds">'''+img('leftovers/holds-cut','Six old climbing holds in a row: yellow, black, spotted purple, green, yellow and red.','100vw',True)+img('leftovers/holds-cut','','100vw',cls='more')+'''</div>
   </section>'''
 b=beat('Three places in London gave me things they had finished with.',
  ['The brief is reuse and recycle, so I started by asking. The Castle Climbing Centre gave me retired holds of every size. The Bike Project gave me a whole bike. Raeburn, the fashion studio that remakes surplus fabric, gave me hangers, lanyards and cloth.'],
@@ -274,11 +274,10 @@ page('left','London Leftovers','London Leftovers','','An ongoing reuse project w
 
 # ---------------- HOME
 def piece(id,h,p,meta,right=False,attrs='',still='',alt=''):
-    w,hh=Image.open(f'{R}assets/img/{still}.webp').size
     return f'''  <section class="piece{' r' if right else ''}" data-field="{id}" data-obj="{id}"{attrs}>
     <div class="hold">
       <canvas class="stage" aria-hidden="true"></canvas>
-      <img class="still" src="assets/img/{still}.webp" width="{w}" height="{hh}" alt="{alt}" loading="lazy">
+      {poster(id,-.2 if right else .17,-.03,num(attrs,'size',.74),0,-.2,num(attrs,'small',.94),'',alt)}
       <div class="say">
         <h2>{h}</h2>
         <p>{p}</p>
@@ -290,14 +289,14 @@ def piece(id,h,p,meta,right=False,attrs='',still='',alt=''):
 
 '''
 reel=[('cup/plaster-setup','The cup master half buried in clay.','Bedding the cup master in clay'),('table/cnc','Routed pockets in a wooden panel.','Pockets for the inlay'),('saar/frame','A hand lifting the handle of a wire frame.','The spice tray frame, handle up'),('lamp/clips','Backs of metal discs with black clips.','Clips that hold the lamp together'),('tree/making-4','A nail gun fixing a hook.','Pinning a hook'),('cup/strapped','A plaster mould tied with straps.','A mould, strapped for pouring'),('table/sanding','Fingers sanding a drawer edge.','Drawer edge, 80 grit'),('saar/rings','Pairs of wire rings.','Six rings before joining'),('lamp/shears','Sheet metal in bench shears.','Cutting discs'),('cup/sponging','A sponge smoothing the rim of a cup.','Taking off the seam')]
-home=head(f'{NAME}, product and furniture designer',f'Portfolio of {NAME}, a second-year Product and Furniture Design student in London. Winner of the bulthaup Mayfair Award 2026.','')+f'''<script type="module" src="assets/js/home.js"></script>
+home=head(f'{NAME}, product and furniture designer',f'Portfolio of {NAME}, a second-year Product and Furniture Design student in London. Winner of the bulthaup Mayfair Award 2026.','')+early('','home','saar')+f'''<script type="module" src="assets/js/home.js"></script>
 </head>
 <body>
 {bar('',True)}
 <main id="main">
   <section class="hero" data-field="saar">
     <canvas class="stage" aria-hidden="true"></canvas>
-    <img class="still" src="assets/img/saar/exhibit-cut.webp" width="961" height="499" alt="">
+    {poster('saar',.24,-.06,.68,0,-.23,.94,'','',True)}
     <h1>{NAME} makes objects that <span class="nb"><a href="work/saar.html" data-obj="saar" class="on">fold</a>,</span> <span class="nb"><a href="work/coffee-table.html" data-obj="table">lift</a>,</span> <span class="nb"><a href="work/espresso-cup.html" data-obj="cup">stack</a>,</span> <a href="work/wall-sconce.html" data-obj="lamp">turn</a> and <span class="nb"><a href="work/daily-tree.html" data-obj="tree">lean</a>.</span></h1>
     <div class="foot">
       <p>Product and Furniture Design student in London. Winner of the bulthaup Mayfair Award 2026.</p>

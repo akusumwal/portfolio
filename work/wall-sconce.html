@@ -18,6 +18,10 @@
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <noscript><style>.still { display: block; } .play, .dials, .hint { display: none; }</style></noscript>
+<link rel="modulepreload" href="../assets/js/stage.js">
+<link rel="modulepreload" href="../assets/js/objects.js">
+<link rel="modulepreload" href="../assets/vendor/three.bundle.js">
+<link rel="preload" href="../assets/models/sconce.glb" as="fetch" crossorigin>
 <script type="module" src="../assets/js/project.js"></script>
 </head>
 <body data-field="lamp">
@@ -30,7 +34,7 @@
 <main id="main">
   <section class="open" data-field="lamp" data-obj="lamp" data-size=".76" data-small=".94">
     <canvas class="stage" tabindex="0" role="img" aria-label="3D model of the Wall sconce. Drag, or use the arrow keys, to turn it."></canvas>
-    <img class="still" src="../assets/img/lamp/cut.webp" width="551" height="1229" alt="The finished lamp with blue, green and yellow discs." loading="lazy">
+    <div class="poster" style="--x:0.2;--y:-0.02;--s:.76;--mx:0;--my:0.02;--ms:.94"><img src="../assets/img/poster/lamp.webp" width="1400" height="1400" alt="The finished lamp with blue, green and yellow discs." fetchpriority=high></div>
     <header>
       <h1>Wall sconce</h1>
       <p class="lead">Nine painted discs around one bulb, for soft light at home.</p>

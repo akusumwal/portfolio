@@ -18,6 +18,10 @@
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <noscript><style>.still { display: block; } .play, .dials, .hint { display: none; }</style></noscript>
+<link rel="modulepreload" href="../assets/js/stage.js">
+<link rel="modulepreload" href="../assets/js/objects.js">
+<link rel="modulepreload" href="../assets/vendor/three.bundle.js">
+<link rel="preload" href="../assets/models/saar.glb" as="fetch" crossorigin>
 <script type="module" src="../assets/js/project.js"></script>
 </head>
 <body data-field="saar">
@@ -30,7 +34,7 @@
 <main id="main">
   <section class="open" data-field="saar" data-obj="saar" data-size=".94" data-small=".97">
     <canvas class="stage" tabindex="0" role="img" aria-label="3D model of the SAAR. Drag, or use the arrow keys, to turn it."></canvas>
-    <img class="still" src="../assets/img/saar/exhibit-cut.webp" width="961" height="499" alt="The SAAR prototype: grey pots in a wire tray." loading="lazy">
+    <div class="poster" style="--x:0.2;--y:-0.02;--s:.94;--mx:0;--my:0.02;--ms:.97"><img src="../assets/img/poster/saar.webp" width="1400" height="1400" alt="The SAAR prototype: grey pots in a wire tray." fetchpriority=high></div>
     <header>
       <h1>SAAR</h1>
       <p class="lead">A spice tray that sits in the drawer, then lifts out and comes with you to the hob.</p>

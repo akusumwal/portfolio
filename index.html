@@ -18,6 +18,10 @@
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <noscript><style>.still { display: block; } .play, .dials, .hint { display: none; }</style></noscript>
+<link rel="modulepreload" href="assets/js/stage.js">
+<link rel="modulepreload" href="assets/js/objects.js">
+<link rel="modulepreload" href="assets/vendor/three.bundle.js">
+<link rel="preload" href="assets/models/saar.glb" as="fetch" crossorigin>
 <script type="module" src="assets/js/home.js"></script>
 </head>
 <body>
@@ -30,7 +34,7 @@
 <main id="main">
   <section class="hero" data-field="saar">
     <canvas class="stage" aria-hidden="true"></canvas>
-    <img class="still" src="assets/img/saar/exhibit-cut.webp" width="961" height="499" alt="">
+    <div class="poster" style="--x:0.24;--y:-0.06;--s:0.68;--mx:0;--my:-0.23;--ms:0.94"><img src="assets/img/poster/saar.webp" width="1400" height="1400" alt="" fetchpriority=high></div>
     <h1>Ayan Kusumwal makes objects that <span class="nb"><a href="work/saar.html" data-obj="saar" class="on">fold</a>,</span> <span class="nb"><a href="work/coffee-table.html" data-obj="table">lift</a>,</span> <span class="nb"><a href="work/espresso-cup.html" data-obj="cup">stack</a>,</span> <a href="work/wall-sconce.html" data-obj="lamp">turn</a> and <span class="nb"><a href="work/daily-tree.html" data-obj="tree">lean</a>.</span></h1>
     <div class="foot">
       <p>Product and Furniture Design student in London. Winner of the bulthaup Mayfair Award 2026.</p>
@@ -42,7 +46,7 @@
   <section class="piece" data-field="saar" data-obj="saar" data-size=".9" data-small=".97">
     <div class="hold">
       <canvas class="stage" aria-hidden="true"></canvas>
-      <img class="still" src="assets/img/saar/exhibit-cut.webp" width="961" height="499" alt="The SAAR spice tray prototype." loading="lazy">
+      <div class="poster" style="--x:0.17;--y:-0.03;--s:.9;--mx:0;--my:-0.2;--ms:.97"><img src="assets/img/poster/saar.webp" width="1400" height="1400" alt="The SAAR spice tray prototype." loading=lazy></div>
       <div class="say">
         <h2>SAAR</h2>
         <p>Six spices in one wire tray. It sits in the drawer and lifts out to the hob.</p>
@@ -55,7 +59,7 @@
   <section class="piece r" data-field="table" data-obj="table" data-size=".86" data-small=".9">
     <div class="hold">
       <canvas class="stage" aria-hidden="true"></canvas>
-      <img class="still" src="assets/img/table/cut-raised.webp" width="1281" height="849" alt="The coffee table with its top raised." loading="lazy">
+      <div class="poster" style="--x:-0.2;--y:-0.03;--s:.86;--mx:0;--my:-0.2;--ms:.9"><img src="assets/img/poster/table.webp" width="1400" height="1400" alt="The coffee table with its top raised." loading=lazy></div>
       <div class="say">
         <h2>Coffee table</h2>
         <p>The top lifts up and comes towards you, for dinner on the sofa.</p>
@@ -68,7 +72,7 @@
   <section class="piece" data-field="cup" data-obj="cup" data-size=".8" data-small=".94">
     <div class="hold">
       <canvas class="stage" aria-hidden="true"></canvas>
-      <img class="still" src="assets/img/cup/cut-greenware.webp" width="832" height="880" alt="The espresso cup." loading="lazy">
+      <div class="poster" style="--x:0.17;--y:-0.03;--s:.8;--mx:0;--my:-0.2;--ms:.94"><img src="assets/img/poster/cup.webp" width="1400" height="1400" alt="The espresso cup." loading=lazy></div>
       <div class="say">
         <h2>Espresso cup</h2>
         <p>A cylinder, a ball and a cone, cast in plaster moulds I made myself.</p>
@@ -81,7 +85,7 @@
   <section class="piece r" data-field="lamp" data-obj="lamp" data-size=".8" data-small="1">
     <div class="hold">
       <canvas class="stage" aria-hidden="true"></canvas>
-      <img class="still" src="assets/img/lamp/cut.webp" width="551" height="1229" alt="The wall sconce." loading="lazy">
+      <div class="poster" style="--x:-0.2;--y:-0.03;--s:.8;--mx:0;--my:-0.2;--ms:1"><img src="assets/img/poster/lamp.webp" width="1400" height="1400" alt="The wall sconce." loading=lazy></div>
       <div class="say">
         <h2>Wall sconce</h2>
         <p>Nine painted metal discs around one bulb.</p>
@@ -94,7 +98,7 @@
   <section class="piece" data-field="tree" data-obj="tree" data-size=".88" data-small=".96">
     <div class="hold">
       <canvas class="stage" aria-hidden="true"></canvas>
-      <img class="still" src="assets/img/tree/cut.webp" width="362" height="1385" alt="The Daily Tree coat stand." loading="lazy">
+      <div class="poster" style="--x:0.17;--y:-0.03;--s:.88;--mx:0;--my:-0.2;--ms:.96"><img src="assets/img/poster/tree.webp" width="1400" height="1400" alt="The Daily Tree coat stand." loading=lazy></div>
       <div class="say">
         <h2>Daily Tree</h2>
         <p>A coat stand that leans on the wall. Nine straight pieces of wood, no drilling.</p>
