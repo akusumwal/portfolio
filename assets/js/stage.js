@@ -261,7 +261,7 @@ export class View {
     this.ctx.drawImage(size, 0, size.height - H, W, H, 0, 0, W, H);
     if (this.dusk > 0.01) { // light on the wall behind the lamp
       const x = W * (0.5 + opt.x), y = H * (0.5 + opt.y), rad = Math.min(W, H) * opt.size * 0.85, g = this.ctx.createRadialGradient(x, y, 0, x, y, rad);
-      const a = this.dusk * o.state.on; for (const [at, k] of [[0, 0.85], [0.25, 0.55], [0.55, 0.2], [1, 0]]) g.addColorStop(at, `rgba(255,190,110,${k * a})`);
+      const a = this.dusk * o.state.on; for (let i = 0; i <= 12; i++) g.addColorStop(i / 12, `rgba(255,190,110,${(0.85 * a * (0.5 + 0.5 * Math.cos(Math.PI * i / 12)) ** 1.5).toFixed(3)})`);
       this.ctx.globalCompositeOperation = 'destination-over'; this.ctx.fillStyle = g; this.ctx.fillRect(0, 0, W, H); this.ctx.globalCompositeOperation = 'source-over';
     }
     this.dirty = false;
