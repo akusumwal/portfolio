@@ -118,7 +118,7 @@ b+=beat('The sapele kept bending, so the birch holds it straight.',
       fig('table/frame','A dark hardwood frame held square with a strap clamp.','The sapele frame, clamped straight','w4 low'),
       fig('table/sanding','Fingers sanding the edge of a drawer with yellow sandpaper.','Drawer edges, 80 grit first','w4'),
       fig('table/outside','The finished body and top outside in the sun, before the legs went on.','Outside, before its legs','w9')))
-b+=beat('It had to hold 30 kg with the top up.',
+b+=beat('It had to hold 30&nbsp;kg with the top up.',
  ['That was the number in my specification, so I loaded it with weights, lifted and shut. The lift arms are bought in. The rest of the table is built around them.'],
  figs(fig('table/lift','Side view of the raised top with its black arms and gas strut.','Arms and gas strut','w8'),
       fig('table/load','A heavy dumbbell resting on the end of the table top.','Testing with a dumbbell','w4 low')))

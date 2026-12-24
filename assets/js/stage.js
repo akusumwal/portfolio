@@ -192,7 +192,6 @@ export class View {
     if (this.enter === 1 && this.last) { this.scene.remove(this.last.holder); this.last = null; }
     Object.assign(o.state, calm ? {} : this.target);
     this.dirty = true; this.ready = true;
-    this.canvas.classList.add('is-ready');
     this.canvas.dispatchEvent(new CustomEvent('ready', { bubbles: true }));
     wake();
   }
@@ -253,6 +252,7 @@ export class View {
     this.ctx.clearRect(0, 0, W, H);
     this.ctx.drawImage(size, 0, size.height - H, W, H, 0, 0, W, H);
     this.dirty = false;
+    if (!this.shown) { this.shown = true; c.classList.add('is-ready'); } // only now is there something to look at
   }
 }
 

@@ -65,9 +65,10 @@ p { text-wrap: pretty; }
 .still { display: none; position: absolute; object-fit: contain; left: 57%; top: 14%; width: 39%; height: 66%; }
 .no3d .still { display: block; }
 /* first frame of the 3D as a picture, placed the same way as the camera places the object */
-.poster { position: absolute; inset: 0; container-type: size; pointer-events: none; transition: opacity 0.45s 0.15s; }
+.poster { position: absolute; inset: 0; container-type: size; pointer-events: none; }
 .poster img { position: absolute; width: calc(min(100cqw, 100cqh) * var(--s) * 2.1333); height: auto; max-width: none; left: calc(50% + var(--x) * 100%); top: calc(50% + var(--y) * 100%); transform: translate(-50%, -50%); }
-.is-ready + .poster { opacity: 0; }
+.is-ready + .poster { visibility: hidden; }
+.stage:has(+ .poster) { transition: none; } /* the picture and the 3D match, so swap them in one go */
 .no3d .stage, .no3d .dials, .no3d .hint, .no3d .play { display: none; }
 
 /* ---------- home ---------- */
