@@ -30,7 +30,7 @@ b+=beat('So I looked at how India already carries things.',
  SOURCES)
 b+=pull('Great design but unfortunately it is unmanufacturable on CNC wire bending machines. It has to be made from smaller parts and fabricated.',
  'A wire-bending manufacturer, replying to my first drawing. So I split it into parts. They quoted £375 for one frame, and I built the prototype myself.')
-b+=scene('saar','One impossible wire became four simple ones.',[
+b+=scene('saar','One impossible wire became four simple shapes.',[
  ('Spine','× 1','264 mm of 3 mm rod. It runs down the middle and carries the handle.'),
  ('Rings','× 6','82 mm inside. Each one holds a pot by its rim.'),
  ('Cradles','× 3','179 mm wide, bent to the drawer’s double V so the tray cannot slide.'),
@@ -116,10 +116,9 @@ b+=beat('The sapele kept bending, so the birch holds it straight.',
  ['The top is a sapele frame around a birch panel. The frame warped as I made it. I clamped it straight, fitted the birch inside and screwed the two together, and each now keeps the other in line.'],
  figs(fig('table/carcass','The table body standing on its end, fitted together dry.','Dry fit, no glue yet','w4'),
       fig('table/frame','A dark hardwood frame held square with a strap clamp.','The sapele frame, clamped straight','w4 low'),
-      fig('table/sanding','Fingers sanding the edge of a drawer with yellow sandpaper.','Drawer edges, 80 grit first','w4'),
-      fig('table/outside','The finished body and top outside in the sun, before the legs went on.','Outside, before its legs','w9')))
+      fig('table/sanding','Fingers sanding the edge of a drawer with yellow sandpaper.','Drawer edges, 80 grit first','w4')))
 b+=beat('It had to hold 30&nbsp;kg. The lift held&nbsp;50.',
- ['I tested it with weights, and with the things people put on tables every day. The lift arms, legs and drawer runners are bought in. I made the rest around them.', 'The arms did not fit at first, because I had missed a dimension. I routed a groove down each side and set in strips stained walnut, so the fix looks like part of the design.'],
+ ['That was the target in my specification. I tested the raised top with weights and with the things people put on tables every day, and the lift mechanism carried up to 50&nbsp;kg. The lift arms, legs and drawer runners are bought in. I made the rest around them.', 'The arms did not fit at first, because I had missed a dimension. I routed a groove down each side and set in strips stained walnut, so the fix looks like part of the design.'],
  figs(fig('table/lift','Side view of the raised top with its black arms and gas strut.','Arms and gas strut','w8'),
       fig('table/load','A heavy dumbbell resting on the end of the table top.','Testing with a dumbbell','w4 low')))
 b+=beat('Storage where you would reach for it.',
@@ -133,7 +132,7 @@ b+=beat('Next time the drawers will close flush.',
   'It was shown at the End of Year 13 Exhibition at Dover Grammar School for Boys in 2024. The 3D model at the top of this page is rebuilt from my drawings and photos.'])
 page('table','Lift-top coffee table','Coffee table','A coffee table whose top lifts up, for eating or working on the sofa.',
  'A coffee table with a lifting top, Bauhaus inlay and two drawers. Designed and made by Ayan, with CNC and laser-cut parts.',
- [('Brief','A-Level Design and Technology, for a real client'),('When','2023 to 2024'),('Size','850 × 450 mm body, 900 × 500 mm top. 450 mm high, 600 mm with the top up'),('Made with','Pine body, sapele and birch top, acrylic, hairpin legs. Fusion 360, CNC, laser cutting')],
+ [('Brief','A-Level Design and Technology, for a real client'),('When','2023 to 2024'),('Size','850 × 450 mm body, 900 × 500 mm top. 450 mm high, 600 mm with the top up'),('Made with','Timber body, sapele and birch top, acrylic, hairpin legs. Fusion 360, CNC, laser cutting')],
  b,'table/cut-raised','The coffee table with its top raised.',' data-size=".84" data-small=".97"')
 
 # ---------------- CUP
@@ -171,7 +170,7 @@ b+=beat('Sponge, spray, fire.',
      fig('cup/wheel','An unglazed cup on a potter’s turntable.','Ready to glaze'),
      fig('cup/spray','A spray gun aimed at the cup on its turntable.','Spraying'),ratio='4/5'))
 b+=beat('The test cups came out glossy, but not whole.',
- ['One lost its cone and one lost its whole handle. The glaze worked, which is what they were testing, so I used it on the final cups.'],
+ ['One lost its cone and one lost its whole handle. The glaze worked, which is what they were testing.'],
  figs(fig('cup/glazed','A glossy white cup with a ball on its side and no cone.','Lost its cone','w5'),
       fig('cup/pair','Two glazed white cups on a glass table, with a steel rule in front.','And its neighbour, with no handle at all','w7 low')))
 b+=beat('The next cup gets a lighter handle.',
@@ -217,7 +216,7 @@ b+=beat('It still needs a way onto the wall.',
  figs(fig('lamp/render','Render of the lamp on a dim wall. Light escapes between the discs and fans out across the plaster.','Render from my CAD file: how the light would fall on a wall','bleed')))
 page('lamp','Wall sconce','Wall sconce','Nine painted discs around one bulb, for soft light at home.',
  'A wall light made from nine painted metal discs on a bent steel frame, held by 3D-printed clips.',
- [('Brief','Wall lighting, BA Year 1'),('When','2026'),('Made with','Sheet metal, steel rod, 3D-printed clips, paint. Card models and Rhino')],
+ [('Brief','Wall lighting, BA Year 1'),('When','2026'),('Stage','Working prototype, wall fixing still to solve'),('Made with','Sheet metal, steel rod, 3D-printed clips, paint. Card models and Rhino')],
  b,'lamp/cut','The finished lamp with blue, green and yellow discs.',' data-size=".76" data-small=".94"')
 
 # ---------------- TREE
@@ -259,7 +258,7 @@ hero='''<section class="open" data-field="left">
       <h1>London Leftovers</h1>
       <p class="lead">Things London has finished with, and what they could do next. This one is still on the bench.</p>
     </header>
-    <div class="holds">'''+img('leftovers/holds-cut','Six old climbing holds in a row: yellow, black, spotted purple, green, yellow and red.','100vw',True)+img('leftovers/holds-cut','','100vw',cls='more')+'''</div>
+    <div class="holds">'''+img('leftovers/holds-cut','Six old climbing holds in a row: yellow, black, spotted purple, green, yellow and red.','100vw',True)+img('leftovers/holds-a','','100vw',cls='more')+img('leftovers/holds-b','','100vw',cls='more b')+'''</div>
   </section>'''
 b=beat('Three places in London gave me things they had finished with.',
  ['The brief is reuse and recycle, so I started by asking. The Castle Climbing Centre gave me retired holds of every size. The Bike Project gave me a whole bike. Raeburn, the fashion studio that remakes surplus fabric, gave me hangers, lanyards and cloth.'],

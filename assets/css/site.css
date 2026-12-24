@@ -266,7 +266,7 @@ figcaption { font-size: 1rem; line-height: 1.4; color: var(--soft); margin-top: 
 /* pictures settle into place as they scroll in, where the browser supports it */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .figs figure > img, .figs .bleed img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .figs figure > img, .figs .bleed > img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
     @keyframes settle { from { clip-path: inset(12% 0 0 0); } to { clip-path: inset(0); } }
     .bench img { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
     @keyframes slide { from { transform: translateX(14%); } to { transform: none; } }
@@ -316,7 +316,7 @@ figcaption { font-size: 1rem; line-height: 1.4; color: var(--soft); margin-top: 
 .nb { white-space: nowrap; }
 @media (max-width: 47.99rem), (max-aspect-ratio: 1/1) { .poster img { width: calc(min(100cqw, 100cqh) * var(--ms) * 2.1333); left: calc(50% + var(--mx) * 100%); top: calc(50% + var(--my) * 100%); }
   .real, .piece.r .real { left: 50%; top: 31%; } .real img { max-width: 86vw; max-height: 42svh; }
-  .open .holds img { width: 180%; max-width: none; } .open .holds .more { display: block; width: 222%; margin: 1.5rem 0 0 -122%; }
+  .open .holds img { display: none; } .open .holds .more { display: block; width: calc(100% - 2 * var(--edge)); margin: 0 auto; } .open .holds .b { margin-top: 1.25rem; }
 }
 /* large monitors: everything grows together, so text stays readable from the same distance */
 @media (min-width: 110rem) { html { font-size: max(100%, 0.9vw); } }

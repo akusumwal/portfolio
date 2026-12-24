@@ -51,7 +51,7 @@ export const OBJECTS = {
       });
     },
     ways: [
-      { id: 'steel', label: 'Brushed steel', note: 'the final design', swatch: ['#cfd1d2', '#8f9396'], mats: {} },
+      { id: 'steel', label: 'Brushed steel', note: 'how I want it made next', swatch: ['#cfd1d2', '#8f9396'], mats: {} },
       { id: 'grey', label: 'Grey prototype', made: true, swatch: ['#77787c', '#cfd1d2'],
         mats: { body: paint('#77787c', 0.8), lids: paint('#77787c', 0.8), engrave: paint('#3b3c40', 0.9) } },
       { id: 'walnut', label: 'Walnut lids', swatch: ['#6b4229', '#cfd1d2'], mats: { lids: paint('#6b4229', 0.55), engrave: paint('#23140b', 0.8) } },
@@ -97,7 +97,7 @@ export const OBJECTS = {
       const top = o.node('top'); top.visible = tp > 0.002; top.position.y += (1 - tp) * 0.36;
     },
     ways: [
-      { id: 'made', label: 'Birch and sapele', made: true, swatch: ['#e3c79b', '#6d3520', '#c8201c', '#1f3fae'], mats: {} },
+      { id: 'made', label: 'Natural timber', made: true, swatch: ['#e3c79b', '#6d3520', '#c8201c', '#1f3fae'], mats: {} },
       { id: 'yellow', label: 'Yellow and black', swatch: ['#e3c79b', '#2a2624', '#f0b400'],
         mats: { sapele: paint('#5a5450', 0.6), red: paint('#f0b400', 0.25), blue: paint('#15161a', 0.25) } },
       { id: 'green', label: 'Green on oak', swatch: ['#c79a63', '#1d5a43', '#f2b8b0'],
