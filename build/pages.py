@@ -176,7 +176,8 @@ b+=beat('The test cups came out glossy, but not whole.',
       fig('cup/pair','Two glazed white cups on a glass table, with a steel rule in front.','And its neighbour, with no handle at all','w7 low')))
 b+=beat('The next cup gets a lighter handle.',
  ['Both broke at the handle, one below the ball and one where the ball meets the cup. I would hollow out the ball and cone from the start, and leave more time for drying, because the mould, the cast and the glaze each took longer than I expected. Then colour: red, yellow, blue and black glazes. You can try some of those at the top of this page.'],
- figs(fig('cup/greenware','A dry cast cup with its ball and cone handle in one piece.','A whole cast, handle and all, before firing','w8 s4')))
+ figs(fig('cup/greenware','A dry cast cup with its ball and cone handle in one piece.','A whole cast, handle and all, before firing','w8 s4'),
+      fig('cup/render','Render of four cups on pink: all white, white with a red ball, black with a yellow ball, and all blue.','Render: glazes I want to try','bleed')))
 page('cup','Espresso cup','Espresso cup','A cylinder, a ball and a cone, slip-cast in plaster moulds.',
  'A Bauhaus-inspired espresso cup with a ball and cone handle, slip-cast in a three-part plaster mould.',
  [('Brief','Digital ceramics, BA Year 1'),('When','2026'),('Made with','Rhino, 3D-printed master, three-part plaster mould, slip casting, sprayed white glaze')],
@@ -212,7 +213,8 @@ b+=beat('Painted by hand, brush marks and all.',
  figs(fig('lamp/final','The finished lamp in the workshop: blue, green and yellow metal discs.','In the workshop','w4'),
       fig('lamp/above','Looking down into the lamp at the bulb and the steel frame.','From above','w8 low')))
 b+=beat('It still needs a way onto the wall.',
- ['The back is left open for it, but the fixing is the part I have not solved. Here it stands on a surface. I would also paint the discs more smoothly.'])
+ ['The back is left open for it, but the fixing is the part I have not solved. Here it stands on a surface. I would also paint the discs more smoothly.'],
+ figs(fig('lamp/render','Render of the lamp on a dim wall. Light escapes between the discs and fans out across the plaster.','Render from my CAD file: how the light would fall on a wall','bleed')))
 page('lamp','Wall sconce','Wall sconce','Nine painted discs around one bulb, for soft light at home.',
  'A wall light made from nine painted metal discs on a bent steel frame, held by 3D-printed clips.',
  [('Brief','Wall lighting, BA Year 1'),('When','2026'),('Made with','Sheet metal, steel rod, 3D-printed clips, paint. Card models and Rhino')],
