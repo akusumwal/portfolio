@@ -128,17 +128,10 @@ p { text-wrap: pretty; }
 .reel img { height: clamp(17rem, 52vh, 32rem); width: auto; max-width: none; object-fit: cover; }
 .reel p { margin-top: 0.7rem; font-size: 1rem; line-height: 1.35; width: 0; min-width: 100%; color: #dfe2e2; }
 
-.also { padding: var(--beat) var(--edge); }
-.also h2, .about h2 { font-size: clamp(2.2rem, 4.6vw, 4.6rem); }
-.also ul { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.5rem var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); align-items: end; }
-.also li:nth-child(1) { grid-column: 1 / 7; } .also li:nth-child(2) { grid-column: 7 / 10; } .also li:nth-child(3) { grid-column: 10 / 13; }
-.also img { width: 100%; }
-.also h3 { font-size: 1.25rem; letter-spacing: -0.01em; margin-top: 0.9rem; line-height: 1.2; }
-.also p { font-size: 1rem; color: var(--soft); margin-top: 0.3rem; max-width: 44ch; }
 
 .about { background: var(--grey); padding: var(--beat) var(--edge); }
 .about .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(2rem, 4vw, 4rem) var(--gap); }
-.about h2 { grid-column: 1 / 10; }
+.about h2 { grid-column: 1 / 10; font-size: clamp(2.2rem, 4.6vw, 4.6rem); }
 .about .big { grid-column: 1 / 7; font-size: 1.15em; }
 .about .big p + p { margin-top: 1em; }
 .about figure { grid-column: 7 / 13; }
@@ -256,7 +249,7 @@ figcaption { font-size: 1rem; line-height: 1.4; color: var(--soft); margin-top: 
 .swap input:focus-visible ~ .rule::after { outline: 3px solid #fff; outline-offset: 4px; }
 .swapcap { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem var(--edge) 0; color: var(--soft); font-size: 1rem; }
 
-.phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); }
+.phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); }
 .phones img { width: 100%; border-radius: clamp(0.8rem, 2vw, 1.8rem); border: 1px solid var(--line); }
 .view { position: relative; background: var(--field); color: var(--on); margin-top: clamp(2rem, 4.4vw, 4rem); height: min(80svh, 44rem); overflow: hidden; }
 .view p { position: absolute; left: var(--edge); bottom: 1.5rem; max-width: 34ch; font-size: 1rem; }
@@ -290,7 +283,6 @@ figcaption { font-size: 1rem; line-height: 1.4; color: var(--soft); margin-top: 
   .still { left: 10%; top: 10%; width: 80%; height: 34%; } .scene .still { top: 16%; height: 28%; }
   .view { height: 24rem; }
   .bench img { width: 165%; max-width: none; }
-  .also li:nth-child(n) { grid-column: 1 / -1; }
   .figs figure, .figs .w4, .figs .w5, .figs .w7, .figs .w8, .figs .w9 { grid-column: 1 / -1; }
   .figs .w3, .figs .h { grid-column: span 6; }
   .figs .low { margin-top: 0; }
