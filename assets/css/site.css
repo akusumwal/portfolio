@@ -335,6 +335,7 @@ figcaption { font-size: 1rem; line-height: 1.4; color: var(--soft); margin-top: 
   .open h1 { font-size: 2.6rem; }
 }
 @media (min-height: 34.01rem) and (max-height: 42.5rem) and (min-width: 48rem) and (min-aspect-ratio: 1/1) { .open .poster img { top: 45%; width: calc(min(66.7cqw, 100cqh) * var(--s) * 1.92); } }
+@media (min-height: 42.51rem) and (max-height: 51.25rem) and (min-width: 48rem) and (min-aspect-ratio: 1/1) { .open[data-field=tree] .poster img { top: 45%; width: calc(min(66.7cqw, 100cqh) * var(--s) * 1.92); } }
 @media (max-height: 34rem) and (min-width: 34rem) { .open { min-height: 100svh; } .open header { max-width: 38%; } .open h1 { margin-top: -0.4rem; } .open .lead { font-size: 1rem; margin-top: 0.5rem; } .dials { gap: 0.75rem 1.5rem; }
   .open .poster img { top: 42%; width: calc(min(100cqw, 100cqh) * var(--s) * 1.664); } .open[data-field=saar] .poster img, .open[data-field=table] .poster img { width: calc(min(100cqw, 100cqh) * var(--s) * 1.92); } }
 
