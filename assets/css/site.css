@@ -23,6 +23,7 @@
 [data-field=lamp] { --field: var(--lamp); --on: var(--lamp-on); }
 [data-field=tree] { --field: var(--tree); --on: var(--tree-on); }
 [data-field=left] { --field: var(--left); --on: var(--left-on); }
+.lit { --field: #2b161b; --on: #ffe6d3; } /* the lamp is on */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 4rem; }
@@ -87,16 +88,17 @@ p { text-wrap: pretty; }
   .hero a.on[data-obj=saar] { animation: fold 0.9s var(--out); }
   .hero a.on[data-obj=table] { animation: lift 0.9s var(--out); }
   .hero a.on[data-obj=cup] { animation: stack 0.9s var(--out); }
-  .hero a.on[data-obj=lamp] { animation: turn 0.9s var(--out); }
+  .hero a.on[data-obj=lamp] { animation: glow 0.9s var(--out); }
   .hero a.on[data-obj=tree] { animation: lean 0.9s var(--out); }
 }
 @keyframes fold { 0% { transform: perspective(5em) rotateX(0) } 40% { transform: perspective(5em) rotateX(78deg) } }
 @keyframes lift { 40% { transform: translateY(-0.22em) } }
 @keyframes stack { 30% { transform: scaleY(0.6) } 60% { transform: scaleY(1.1) } }
-@keyframes turn { 0% { transform: perspective(6em) rotateY(0) } 100% { transform: perspective(6em) rotateY(360deg) } }
+@keyframes glow { 25% { opacity: 0.25 } 45% { opacity: 1 } 60% { opacity: 0.5 } 100% { opacity: 1 } }
 @keyframes lean { 45% { transform: skewX(-16deg) } }
 
 .piece { position: relative; height: 260svh; background: var(--field); color: var(--on); }
+.piece, .open, .scene, .real figcaption { transition: background-color 0.7s var(--out), color 0.4s; }
 .piece .hold { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; }
 /* the 3D gives way to a photo of the real thing; --q runs from 0 to 1 */
 .real { --q: 0; position: absolute; left: 67%; top: 47%; transform: translate(-50%, -50%); clip-path: inset(calc((1 - var(--q)) * 100%) 0 0 0); visibility: hidden; width: max-content; }

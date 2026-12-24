@@ -4,7 +4,7 @@ import { View, wake, preload, calm } from './stage.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const small = matchMedia('(max-width: 47.99rem), (max-aspect-ratio: 1/1)'); // phones, and tablets held upright
 
-const ACT = { saar: 'fold', table: 'lift', cup: 'stack', lamp: 'turn', tree: 'lean' };
+const ACT = { saar: 'fold', table: 'lift', cup: 'stack', lamp: 'glow', tree: 'lean' };
 const FIT = { table: 0.6, saar: 0.68, tree: 0.68, cup: 0.58, lamp: 0.72 }; // wide objects get a little less room beside the sentence
 const hero = $('.hero'), verbs = $$('.hero h1 a[data-obj]'), play = $('.play'), first = $('.poster img'), bar = $('.bar');
 
@@ -13,6 +13,7 @@ if (hero) {
   const place = () => (small.matches ? { x: 0, y: -0.23, size: 0.94 } : { x: 0.24, y: -0.06, size: FIT[now] });
   const v = new View($('.stage', hero), now, place());
   small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
+  hero.addEventListener('night', e => bar.classList.toggle('lit', e.detail));
   let timer = 0, clock = 0, running = !calm, paused = false;
 
   let want = now;
@@ -31,7 +32,7 @@ if (hero) {
     if (paused) return;
     clock += dt;
     const w = 0.5 - 0.5 * Math.cos(Math.min(clock, 60) * 1.15);
-    if (now === 'lamp') { v.target.turn = Math.min(1, clock / 3.4); v.target.on = clock > 1.6 ? 1 : 0; }
+    if (now === 'lamp') { v.target.turn = Math.min(1, clock / 5); v.target.on = clock > 1.2 ? 1 : 0; }
     else if (now === 'tree') { v.target.build = Math.min(1, 0.25 + clock / 1.6); v.target.lean = clock > 1.9 ? 1 : 0; }
     else v.target[ACT[now]] = w;
   };
@@ -66,7 +67,7 @@ const moves = {
   saar: (v, p) => { v.set('open', Math.min(1, p * 1.25)); v.tyaw = -0.35 + p * 0.75; v.tpitch = p * 0.12; },
   table: (v, p) => { v.set('lift', Math.min(1, p * 1.7)); v.set('draw', Math.max(0, p * 2 - 1)); v.tyaw = 0.25 - p * 0.75; v.tpitch = p * 0.12; },
   cup: (v, p) => { v.set('stack', Math.min(1, p * 1.7)); v.tyaw = -0.3 + p * 0.6; },
-  lamp: (v, p) => { v.set('turn', p); v.set('on', p > 0.35 ? 1 : 0); },
+  lamp: (v, p, q) => { v.set('turn', p); v.set('on', p > 0.35 && !q ? 1 : 0); },
   tree: (v, p) => { v.set('build', Math.min(1, p * 1.4)); v.set('lean', p > 0.75 ? 1 : 0); v.tyaw = -0.5 + p * 0.6; },
 };
 function scroll() {
@@ -81,7 +82,7 @@ function scroll() {
     const photo = $('.real', el), pic = $('img', photo); pic.loading = 'eager';
     const q = pic.complete && pic.naturalWidth ? Math.min(1, Math.max(0, (p - 0.6) / 0.22)) : 0;
     if (!pic.complete) pic.addEventListener('load', scroll, { once: true });
-    moves[id](v, Math.min(1, p / 0.62)); photo.style.setProperty('--q', q); photo.classList.toggle('in', q > 0);
+    moves[id](v, Math.min(1, p / 0.62), q); photo.style.setProperty('--q', q); photo.classList.toggle('in', q > 0);
     v.canvas.style.opacity = q > 0.5 ? 2 - 2 * q : ''; wake();
   }
 }

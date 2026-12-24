@@ -12,7 +12,7 @@ SOURCES='    <div class="row line one" style="--c:3;--r:4/3">'+dia('Chai carrier
 b='    <div class="figs first">\n'+fig('saar/exhibit-close','Grey spice pots in a bent wire tray on an oak board. One pot is open and full of red chilli powder.','The working prototype: hand-bent aluminium, 3D-printed pots, real spices.','bleed')+'    </div>\n'
 b+=beat('The drawer has two valleys in it.',
  ['bulthaup asked for something for the kitchen of the next 10 to 20 years. I started with their b3 drawer, which has a floor shaped like two Vs, each 95 mm wide and 20 mm deep. What should live in it?',
-  'I looked in the showroom and in working kitchens. In the showroom every jar had its place in the drawer, but to cook you still carried them to the hob one at a time. In the kitchens everything stood in a fixed row, and a colour or a label told you what it was.'],
+  'I looked in the showroom and in working kitchens. In the showroom the drawers were beautifully organised, but the spices were still loose glass jars, and nothing was made to be carried to the hob. In the kitchens everything stood in a fixed row, and a colour or a label told you what it was.'],
  figs(fig('saar/visit-drawer','An oak drawer with rows of small glass spice jars lying at an angle.','Showroom drawer','w3 h'),
       fig('saar/visit-jars','Steel-topped glass grinders in a metal rack, filled with salts and seeds.','Showroom rack','w3 h low'),
       fig('saar/visit-kitchen','A restaurant prep counter with steel tubs of chopped vegetables and herbs.','Restaurant prep counter','w3 h'),
@@ -29,7 +29,7 @@ b+=beat('So I looked at how India already carries things.',
   'Rings, a folding handle, coded lids. That became SAAR, which means “essence” in Hindi.'],
  SOURCES)
 b+=pull('Great design but unfortunately it is unmanufacturable on CNC wire bending machines. It has to be made from smaller parts and fabricated.',
- 'A wire-bending manufacturer, replying to my first drawing. So I split it into parts.')
+ 'A wire-bending manufacturer, replying to my first drawing. So I split it into parts. They quoted £375 for one frame, and I built the prototype myself.')
 b+=scene('saar','One impossible wire became four simple ones.',[
  ('Spine','× 1','264 mm of 3 mm rod. It runs down the middle and carries the handle.'),
  ('Rings','× 6','82 mm inside. Each one holds a pot by its rim.'),
@@ -44,10 +44,10 @@ b+=beat('Most of the CAD was taking parts away.',
      fig('saar/v4','CAD view of the frame with only rings, cradles, spine and handle.','Version 4, with neither','pick',frame=True),ratio='4/3',line=True,one=True))
 b+=beat('Bent by hand, on plywood rigs I cut for it.',
  ['I started with a flask and a length of wire to find the ring size. Hand bends drift, so I cut two rigs. One is the drawer’s profile and the other is a disc for the rings, so every cradle and every ring comes out the same.',
-  'The rod is 3 mm aluminium, the clips and pots are 3D printed, and oak blocks stop the handle.'],
+  'The rod is 3 mm aluminium. Small collars close the rings, like the bands on a tiffin, a 3D-printed sleeve joins them to the spine, and oak blocks stop the handle. The pots are 3D printed too.'],
  row(fig('saar/wire-test-3','A length of wire bent into a ring around a black flask.','Finding the ring size'),
      fig('saar/wire-test-2','Fingers holding a small loop at the end of a wire.','First loop for the hinge'),
-     fig('saar/pla-clips','Two wire rings closed with small printed clips.','Printed clips close the rings'),
+     fig('saar/pla-clips','Two wire rings closed with small collars.','Collars close the rings'),
      fig('saar/rings','Three pairs of wire rings laid out on a table.','Six rings, joined in pairs'),ratio='3/4')
  +figs(fig('saar/frame','A hand lifting the folding handle of the finished wire frame, on blue paper.','The whole frame, with a handle that folds','w8'),
       fig('saar/rig-template','Drawing of the bending template with the double V profile and its dimensions.','Template for the cradle rig','w4 low',frame=True),
@@ -66,7 +66,7 @@ b+='''  <section class="beat">
 
 '''
 b+=beat('Every lid has a code, and a tag you can tap.',
- ['The letter tells you the job the spice does in the pan. An NFC tag inside the lid opens a refill page on your phone, with sets for six cuisines.',
+ ['My first codes named the spice, H-1 for haldi, which only made sense for Indian cooking. Now the letter is the job the spice does in the pan, so the lids work for any cuisine. An NFC tag inside the lid opens a refill page on your phone, with sets for six cuisines.',
   '<p><a class="go" href="https://akusumwal.github.io/saar/">Open the refill app '+ARROW+'</a></p>'],
  '''    <div class="codes">'''+''.join(f'<p><b>{c}</b>{n}</p>' for c,n in [('S-1','Seeds'),('G-2','Ground'),('C-3','Colour'),('H-4','Heat'),('A-5','Aromatic'),('B-6','Blend')])+'''</div>
     <ul class="phones" tabindex="0" aria-label="Screens from the refill app">'''+''.join('<li>'+img(f'saar/app-{i}',a,'(max-width: 48rem) 62vw, 33vw')+'</li>' for i,a in [(2,'App screen listing the Indian spice set.'),(3,'App screen showing the set in my drawer and how full each pot is.'),(4,'App screen with past refills.')])+'''</ul>
@@ -75,7 +75,7 @@ b+=beat('The film.',['58 seconds, modelled and animated in Blender from the same
  '''    <div class="figs"><figure class="bleed"><video controls preload="none" playsinline poster="../assets/img/saar/film.webp" width="1280" height="720" aria-label="One minute film showing how SAAR works"><source src="../assets/video/saar-film.mp4" type="video/mp4"></video></figure></div>
 ''')
 b+=beat('It won the bulthaup Mayfair Award.',
- ['On 2 December 2026 the prototype was shown at The Future Kitchen in the bulthaup Mayfair showroom, and picked as the winner. It was also shown in the Atrium at London Met.'],
+ ['On 2 December 2026 the prototype was shown at The Future Kitchen in the bulthaup Mayfair showroom, and picked as the winner. A senior designer from bulthaup Mayfair presented the award. It was also shown in the Atrium at London Met.'],
  figs(fig('saar/exhibit','The SAAR prototype on an oak board at the bulthaup showroom, with its label and a picture card.','On the island in the showroom, with its label','w7'),
       fig('saar/exhibit-island','A white kitchen island in the bulthaup Mayfair showroom, with student projects laid out along it.','The showroom on the day','w5 low')))
 b+=beat('Next, in welded steel.',
@@ -98,16 +98,16 @@ b+=beat('Each sketch went back to the client.',
       fig('table/sketch-1','Sketchbook page with early table shapes and notes.','Sliding tops, folding ends','w4 low',frame=True),
       fig('table/sketch-2','Sketchbook page that merges ideas after talking to the client.','What the client liked, put together','w6',frame=True),
       fig('table/sketch-4','Pencil drawing titled Final Design, showing the table with its inlay.','The one we chose','w6 low pick',frame=True)))
-b+=pull('As much as I like the storage it is not a need.','The client, after the second round. So the pull-out extension and the middle shelves went, and two drawers stayed.')
+b+=pull('As much as I like the storage it is not a need.','The client, once the table had legs. So the pull-out extension and the middle shelves went, and two drawers stayed.')
 b+=beat('The red circle is let into the wood.',
- ['I wanted something graphic on a plain box, and the Bauhaus gave me a circle, a square and some lines. The shapes are laser-cut from acrylic that other students had already used. A CNC router cut 3 mm pockets for them, so the plastic sits level with the timber.'],
+ ['My client loves Bauhaus and Art Deco, so the side of a plain box got a circle, a square and some lines. The shapes are laser-cut from acrylic that other students had already used. A CNC router cut 3 mm pockets for them, so the plastic sits level with the timber.'],
  figs(fig('table/cnc','The front panel on a workbench with a circle, bars and a square routed into it.','3 mm pockets, so the acrylic sits level','w5'),
-      fig('table/inlay','Red circle, black bars and a blue square fitted into the wooden panel.','Checking the fit before glue','w7 low'),
+      fig('table/inlay','Red circle, black bars and a blue square fitted into the wooden panel.','Checking the fit','w7 low'),
       fig('table/corner','Corner of the finished table: brass rod handle at one end and the inlay on the front.','The brass handle at the end, the inlay on the front','w7'),
       fig('table/acrylic','Sheets of yellow, red and blue acrylic in a storage rack.','Where the acrylic came from','w5 low')))
 b+=scene('table','How it goes together.',[
  ('Body','','Glued and clamped, with the runners and the lift arms fitted while there was still room to drill.'),
- ('Inlay','× 5','3 mm acrylic, pressed into 3 mm pockets.'),
+ ('Inlay','× 5','3 mm acrylic, taped into 3 mm pockets.'),
  ('Legs','× 4','Hairpin legs, screwed on at equal distances from the edge.'),
  ('Drawers','× 2','One at each end, on metal runners.'),
  ('Lift arms','× 2','Bought in, not made by me. They bring the top up and towards you.'),
@@ -118,12 +118,12 @@ b+=beat('The sapele kept bending, so the birch holds it straight.',
       fig('table/frame','A dark hardwood frame held square with a strap clamp.','The sapele frame, clamped straight','w4 low'),
       fig('table/sanding','Fingers sanding the edge of a drawer with yellow sandpaper.','Drawer edges, 80 grit first','w4'),
       fig('table/outside','The finished body and top outside in the sun, before the legs went on.','Outside, before its legs','w9')))
-b+=beat('It had to hold 30&nbsp;kg with the top up.',
- ['That was the number in my specification, so I tested it with weights and with the things people put on tables every day. The lift arms are bought in. The rest of the table is built around them.'],
+b+=beat('It had to hold 30&nbsp;kg. The lift held&nbsp;50.',
+ ['I tested it with weights, and with the things people put on tables every day. The lift arms, legs and drawer runners are bought in. I made the rest around them.', 'The arms did not fit at first, because I had missed a dimension. I routed a groove down each side and set in strips stained walnut, so the fix looks like part of the design.'],
  figs(fig('table/lift','Side view of the raised top with its black arms and gas strut.','Arms and gas strut','w8'),
       fig('table/load','A heavy dumbbell resting on the end of the table top.','Testing with a dumbbell','w4 low')))
 b+=beat('Storage where you would reach for it.',
- ['There is space under the lifting top, and a drawer at each end. The handles are brass rod held by brackets I 3D printed. In testing the brackets turned out to be too weak, so I set them in epoxy.'],
+ ['There is space under the lifting top, and a drawer at each end. The handles are brass rod, polished on a lathe and held by brackets I 3D printed. In testing the brackets turned out to be too weak, so I set them in epoxy.'],
  figs(fig('table/drawer','An open drawer with two design books inside and a brass handle.','A drawer at each end','w7'),
       fig('table/storage','Looking down into the storage space, with books and paper inside.','And space under the top','w5 low'),
       fig('table/sketch-3','Sketches of angled drawer handle brackets.','Bracket ideas','w4',frame=True),
@@ -132,13 +132,13 @@ b+=beat('Next time the drawers will close flush.',
  ['These sit 2 to 3 mm proud. I would also make new handle brackets, strong enough to carry the brass without glue, and hang a net under the curved cut-out, to use the empty space there for books.',
   'It was shown at the End of Year 13 Exhibition at Dover Grammar School for Boys in 2024. The 3D model at the top of this page is rebuilt from my drawings and photos.'])
 page('table','Lift-top coffee table','Coffee table','A coffee table whose top lifts up, for eating or working on the sofa.',
- 'A coffee table with a lifting top, Bauhaus inlay and two drawers. Designed and made by hand.',
+ 'A coffee table with a lifting top, Bauhaus inlay and two drawers. Designed and made by Ayan, with CNC and laser-cut parts.',
  [('Brief','A-Level Design and Technology, for a real client'),('When','2023 to 2024'),('Size','850 × 450 mm body, 900 × 500 mm top. 450 mm high, 600 mm with the top up'),('Made with','Pine body, sapele and birch top, acrylic, hairpin legs. Fusion 360, CNC, laser cutting')],
  b,'table/cut-raised','The coffee table with its top raised.',' data-size=".84" data-small=".97"')
 
 # ---------------- CUP
 b=beat('The fifth handle was the right one.',
- ['I wanted a cup made only of Bauhaus shapes. The body was easy: a cylinder. The handle took five goes in Rhino. A bar and a cone, a ball on a tall cone, a bar and a ball. The last one is a ball sitting on a small cone, and you can hold it with two fingers.'],
+ ['I wanted a cup made only of Bauhaus shapes. I tried bowls, then kept a plain cylinder. For the handle I drew five versions in Rhino. A bar and a cone, a ball on a tall cone, a bar and a ball. The one I chose is a ball sitting on a small cone, which gives your fingers something to grip.'],
  view('iterations','The five handles, from my CAD file.',size='1.62',small='1.1',still='cup/iterations',field='lamp'))
 b+=beat('It starts as something you can sand.',
  ['I 3D printed the cup as a master and sanded the layer lines away, because plaster copies everything, scratches included.'],
@@ -171,11 +171,11 @@ b+=beat('Sponge, spray, fire.',
      fig('cup/wheel','An unglazed cup on a potter’s turntable.','Ready to glaze'),
      fig('cup/spray','A spray gun aimed at the cup on its turntable.','Spraying'),ratio='4/5'))
 b+=beat('The test cups came out glossy, but not whole.',
- ['One lost its cone and one lost its whole handle. The glaze worked, which is what they were testing.'],
+ ['One lost its cone and one lost its whole handle. The glaze worked, which is what they were testing, so I used it on the final cups.'],
  figs(fig('cup/glazed','A glossy white cup with a ball on its side and no cone.','Lost its cone','w5'),
       fig('cup/pair','Two glazed white cups on a glass table, with a steel rule in front.','And its neighbour, with no handle at all','w7 low')))
-b+=beat('The next cup needs a stronger joint.',
- ['Both broke at the handle, one below the ball and one where the ball meets the cup. I would also leave more time for drying, because the mould, the cast and the glaze each took longer than I expected. Then colour: red, yellow, blue and black glazes. You can try some of those at the top of this page.'],
+b+=beat('The next cup gets a lighter handle.',
+ ['Both broke at the handle, one below the ball and one where the ball meets the cup. I would hollow out the ball and cone from the start, and leave more time for drying, because the mould, the cast and the glaze each took longer than I expected. Then colour: red, yellow, blue and black glazes. You can try some of those at the top of this page.'],
  figs(fig('cup/greenware','A dry cast cup with its ball and cone handle in one piece.','A whole cast, handle and all, before firing','w8 s4')))
 page('cup','Espresso cup','Espresso cup','A cylinder, a ball and a cone, slip-cast in plaster moulds.',
  'A Bauhaus-inspired espresso cup with a ball and cone handle, slip-cast in a three-part plaster mould.',
@@ -265,9 +265,9 @@ b=beat('Three places in London gave me things they had finished with.',
       fig('leftovers/bike','An old mountain bike on a stand in a bike workshop.','A bike from The Bike Project','w7 low'),
       fig('leftovers/bike-parts','The same bike taken apart on the floor.','The same bike, taken apart','w7'),
       fig('leftovers/hangers','Black clothes hangers and printed lanyards on camouflage fabric.','Hangers and lanyards from Raeburn','w5 low')))
-b+=beat('The plan: one new piece of hardwood each.',
- ['Each object keeps its marks and its colour. I add a single part, cut from hardwood offcuts in our workshop, that gives it a new job.',
-  'I am testing which objects need the least added to them. This page will grow as the work does.'],
+b+=beat('The plan: new parts in hardwood.',
+ ['Each object keeps its marks and its colour. I add parts cut from hardwood offcuts that give it a new job.',
+  'This page will grow as the work does.'],
  figs(fig('leftovers/holds-wide','Six climbing holds lined up on a white bench below a bookshelf.','','bleed')))
 page('left','London Leftovers','London Leftovers','','An ongoing reuse project with objects from The Bike Project, The Castle Climbing Centre and Raeburn.',
  [('Brief','Reuse and Recycle, BA Year 2'),('When','November 2026, in progress'),('With','The Bike Project, The Castle Climbing Centre, Raeburn')],
@@ -300,7 +300,7 @@ home=head(f'{NAME}, product and furniture designer',f'Portfolio of {NAME}, a sec
   <section class="hero" data-field="{START}">
     <canvas class="stage" aria-hidden="true"></canvas>
     {poster(START,.24,-.06,{'table':.6,'saar':.68,'tree':.68,'cup':.58,'lamp':.72}[START],0,-.23,.94,'','',True)}
-    <h1>{NAME} makes objects that <span class="nb"><a href="work/saar.html" data-obj="saar">fold</a>,</span> <span class="nb"><a href="work/coffee-table.html" data-obj="table">lift</a>,</span> <span class="nb"><a href="work/espresso-cup.html" data-obj="cup">stack</a>,</span> <a href="work/wall-sconce.html" data-obj="lamp">turn</a> and <span class="nb"><a href="work/daily-tree.html" data-obj="tree">lean</a>.</span></h1>
+    <h1>{NAME} makes objects that <span class="nb"><a href="work/saar.html" data-obj="saar">fold</a>,</span> <span class="nb"><a href="work/coffee-table.html" data-obj="table">lift</a>,</span> <span class="nb"><a href="work/espresso-cup.html" data-obj="cup">stack</a>,</span> <a href="work/wall-sconce.html" data-obj="lamp">glow</a> and <span class="nb"><a href="work/daily-tree.html" data-obj="tree">lean</a>.</span></h1>
     <div class="foot">
       <p>Product and Furniture Design student in London. Winner of the bulthaup Mayfair Award 2026.</p>
       <button class="play" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg><span>Pause</span></button>
@@ -311,13 +311,13 @@ home=head(f'{NAME}, product and furniture designer',f'Portfolio of {NAME}, a sec
 '''
 home+=piece('saar','SAAR','Six spices in one wire tray. It sits in the drawer and lifts out to the hob.','Winner, bulthaup Mayfair Award 2026',photo='saar/exhibit-close',cap='The prototype, on show at bulthaup Mayfair',alt='The SAAR spice tray prototype.',attrs=' data-size=".9" data-small=".97"')
 home+=piece('table','Coffee table','The top lifts up and comes towards you, for dinner on the sofa.','Made for a chef, 2024',True,photo='table/raised',cap='The finished table, top raised',alt='The coffee table with its top raised.',attrs=' data-size=".86" data-small=".9"')
-home+=piece('cup','Espresso cup','A cylinder, a ball and a cone, cast in plaster moulds I made myself.','Slip-cast ceramic, 2026',photo='cup/greenware',cap='Straight out of the mould, before firing',alt='The espresso cup.',attrs=' data-size=".8" data-small=".94"')
+home+=piece('cup','Espresso cup','A cylinder, a ball and a cone, cast in plaster moulds I made myself.','Slip-cast ceramic, 2026',photo='cup/greenware',cap='A whole cast, before firing',alt='The espresso cup.',attrs=' data-size=".8" data-small=".94"')
 home+=piece('lamp','Wall sconce','Nine painted metal discs around one bulb.','Sheet metal and steel rod, 2026',True,photo='lamp/final',cap='The finished lamp',alt='The wall sconce.',attrs=' data-size=".8" data-small="1"')
 home+=piece('tree','Daily Tree','A coat stand that leans on the wall. Nine straight pieces of wood, no drilling.','Timber, 2026',photo='tree/studio',cap='The finished stand',alt='The Daily Tree coat stand.',attrs=' data-size=".88" data-small=".96"')
 home+=f'''  <section class="bench" data-field="left">
     <div class="in">
       <h2>London Leftovers</h2>
-      <div class="txt"><p>On the bench now. Old climbing holds, a whole bike and a box of clothes hangers, each waiting for one new piece of hardwood.</p><a class="go" href="work/london-leftovers.html">See where it is up to {ARROW}</a></div>
+      <div class="txt"><p>On the bench now. Old climbing holds, a whole bike and some heavy clothes hangers, each waiting for a new part in hardwood.</p><a class="go" href="work/london-leftovers.html">See where it is up to {ARROW}</a></div>
     </div>
     {img('leftovers/holds-cut','Six old climbing holds in a row, in bright colours.','(max-width: 48rem) 165vw, 100vw',root='')}
     <div class="shelf"></div>
@@ -334,7 +334,7 @@ home+=f'''  <section class="bench" data-field="left">
       <h2>I think with my hands first, then the computer.</h2>
       <div class="big">
         <p>I’m a second-year Product and Furniture Design student at London Metropolitan University. I go from sketch to CAD to something you can pick up, as fast as I can, because the object always tells me what I got wrong.</p>
-        <p>I have also spent more than three years on hotel front desks and behind bars. It taught me to listen to people, explain things clearly and stay calm when it gets busy.</p>
+        <p>I have also spent more than three years working front of house in hotels and hospitality. It taught me to listen to people, explain things clearly and stay calm when it gets busy.</p>
         <p>I’m looking for experience in a furniture, product or interiors studio.</p>
       </div>
       <figure>{img('more/year1','A table covered with a year of projects: the lamp, coat stand, cups, moulds, bent wood shelf and sketchbooks.',root='')}<figcaption>First-year work, on one table.</figcaption></figure>

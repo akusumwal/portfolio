@@ -130,7 +130,7 @@ class Obj {
   }
   glow(t) {
     if (!this.lamp) { this.lamp = new T.PointLight('#ffd9a0', 0, 2.2, 1.6); const b = this.nodes.bulb; if (b) { this.root.updateMatrixWorld(true); new T.Box3().setFromObject(b).getCenter(this.lamp.position); this.root.worldToLocal(this.lamp.position); } this.root.add(this.lamp); }
-    this.lamp.intensity = t * 0.16;
+    this.lamp.intensity = t * 0.55;
     const m = this.mats.bulb;
     if (m) { m.emissive.set('#ffd394'); m.emissiveIntensity = 0.04 + t * 1.9; }
   }
@@ -163,7 +163,7 @@ export class View {
     this.floor = new T.Mesh(new T.PlaneGeometry(1, 1), new T.ShadowMaterial({ opacity: this.opts.shadow }));
     this.floor.rotation.x = -Math.PI / 2; this.floor.receiveShadow = true;
     this.scene.add(this.sun, this.sun.target, this.floor);
-    this.objs = {}; this.lit = null; this.target = {}; this.yaw = 0; this.pitch = 0; this.tyaw = 0; this.tpitch = 0; this.enter = 1;
+    this.objs = {}; this.dusk = 0; this.target = {}; this.yaw = 0; this.pitch = 0; this.tyaw = 0; this.tpitch = 0; this.enter = 1;
     this.visible = false; this.dirty = true; this.ready = false;
     this.io = new IntersectionObserver(e => { this.visible = e[0].isIntersecting; if (this.visible) { this.start(); wake(); } }, { rootMargin: '25% 0px' });
     this.io.observe(canvas);
@@ -188,7 +188,7 @@ export class View {
     this.last = first ? null : this.obj; this.obj = o;
     this.scene.add(o.holder);
     this.enter = first || calm ? 1 : 0;
-    this.yaw = this.tyaw = 0;
+    this.yaw = this.tyaw = 0; this.dusk = 0;
     if (this.enter === 1 && this.last) { this.scene.remove(this.last.holder); this.last = null; }
     Object.assign(o.state, calm ? {} : this.target);
     this.dirty = true; this.ready = true;
@@ -209,10 +209,18 @@ export class View {
       if (Math.abs(d) > 0.0004) { s[key] += d * (calm ? 1 : k); moving = true; } else s[key] = this.target[key];
     }
     for (const a of ['yaw', 'pitch']) { const d = this['t' + a] - this[a]; if (Math.abs(d) > 0.0004) { this[a] += d * k; moving = true; } }
+    // a lamp that is switched on turns the room dark around it
+    const night = this.night(); if (Math.abs(night - this.dusk) > 0.002) { this.dusk += (night - this.dusk) * (calm ? 1 : 1 - Math.exp(-dt * 5)); moving = true; } else this.dusk = night;
     if (this.enter < 1) { this.enter = Math.min(1, this.enter + dt / 0.85); moving = true; }
     return moving;
   }
+  night() { return this.obj && this.obj.def.night && this.obj.state.on > 0.4 ? 1 : 0; }
   draw() {
+    if (window.__still) this.dusk = this.night();
+    if (this.obj) {
+      const n = this.night(); if (n !== this.wasNight) { this.wasNight = n; this.canvas.closest('[data-field]')?.classList.toggle('lit', !!n); this.canvas.dispatchEvent(new CustomEvent('night', { bubbles: true, detail: !!n })); }
+      this.sun.intensity = 1.5 * (1 - 0.8 * this.dusk); this.scene.environmentIntensity = 1 - 0.6 * this.dusk;
+    }
     const c = this.canvas, w = c.clientWidth, h = c.clientHeight; if (!w || !h || !this.obj || gl.getContext().isContextLost()) return;
     const dpr = Math.min(devicePixelRatio || 1, w * h > 900000 ? 1.75 : 2);
     const W = Math.round(w * dpr), H = Math.round(h * dpr);
@@ -243,7 +251,7 @@ export class View {
     this.cam.updateProjectionMatrix();
     this.sun.position.set(Math.sin(yaw - 0.7) * r * 3, mid + r * 4.4, Math.cos(yaw - 0.7) * r * 3); this.sun.target.position.set(0, mid * 0.5, 0);
     const sc = this.sun.shadow.camera; sc.left = sc.bottom = -r * 1.9; sc.right = sc.top = r * 1.9; sc.near = r * 0.5; sc.far = r * 10; sc.updateProjectionMatrix();
-    this.floor.scale.setScalar(r * 14); this.floor.position.y = -0.0005; this.floor.material.opacity = opt.shadow * (this.enter < 1 ? out(this.enter) : 1);
+    this.floor.scale.setScalar(r * 14); this.floor.position.y = -0.0005; this.floor.material.opacity = opt.shadow * (1 - 0.7 * this.dusk) * (this.enter < 1 ? out(this.enter) : 1);
     const size = gl.domElement;
     if (size.width < W || size.height < H) gl.setSize(Math.max(size.width, W), Math.max(size.height, H), false);
     gl.setViewport(0, 0, W, H); gl.setScissor(0, 0, W, H); gl.setScissorTest(true);
@@ -251,6 +259,11 @@ export class View {
     gl.render(this.scene, this.cam);
     this.ctx.clearRect(0, 0, W, H);
     this.ctx.drawImage(size, 0, size.height - H, W, H, 0, 0, W, H);
+    if (this.dusk > 0.01) { // light on the wall behind the lamp
+      const x = W * (0.5 + opt.x), y = H * (0.5 + opt.y), rad = Math.min(W, H) * opt.size * 0.85, g = this.ctx.createRadialGradient(x, y, 0, x, y, rad);
+      const a = this.dusk * o.state.on; for (const [at, k] of [[0, 0.85], [0.25, 0.55], [0.55, 0.2], [1, 0]]) g.addColorStop(at, `rgba(255,190,110,${k * a})`);
+      this.ctx.globalCompositeOperation = 'destination-over'; this.ctx.fillStyle = g; this.ctx.fillRect(0, 0, W, H); this.ctx.globalCompositeOperation = 'source-over';
+    }
     this.dirty = false;
     if (!this.shown) { this.shown = true; c.classList.add('is-ready'); } // only now is there something to look at
   }

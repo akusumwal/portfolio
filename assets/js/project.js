@@ -27,6 +27,7 @@ if (open) {
   const v = new View($('.stage', open), id, place());
   small.addEventListener('change', () => { Object.assign(v.opts, place()); v.dirty = true; wake(); });
   drag(v);
+  open.addEventListener('night', e => $('.bar').classList.toggle('lit', e.detail));
 
   const box = $('.dials', open);
   const say = w => `<b>${w.label}</b>, ${w.note || (w.made ? 'as made' : 'colour idea')}`;
@@ -49,6 +50,7 @@ if (open) {
       const p = Math.min(1, (t - t0 - 500) / 2600), q = p < 0 ? 0 : Math.sin(p * Math.PI);
       const val = from + (to - from) * q; inp.value = val; v.set(s.id, val);
       if (p < 1) requestAnimationFrame(demo);
+      else if (d.night) { v.set('on', 1); $('[data-k=on]', box).value = 1; } // the lamp ends switched on
     })(t0);
   }, { once: true });
 }

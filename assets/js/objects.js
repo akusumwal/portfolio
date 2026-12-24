@@ -175,7 +175,7 @@ export const OBJECTS = {
 
   lamp: {
     file: 'sconce.glb',
-    name: 'Nine-disc lamp',
+    name: 'Nine-disc lamp', night: true, // the page goes dark when it is switched on
     yaw: 0.5, pitch: 0.12, zoom: 0.98,
     state: { turn: 0, on: 0, make: 4 },
     sliders: [
