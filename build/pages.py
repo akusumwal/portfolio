@@ -9,7 +9,7 @@ O='#c97a00'
 V='<path d="M40 178l60 32 60-32 60 32 60-32"/>' # the drawer floor, seen from the end
 IDEAS='    <div class="row line" style="--c:4;--r:4/3">'+dia('Chopping board',V+'<path d="M36 122L92 70h192l-50 52zM36 122v18h198l50-52V70M234 122v18"/><g stroke="'+O+'"><path d="M86 140l14 44 14-44M206 140l14 44 14-44"/><ellipse cx="222" cy="88" rx="22" ry="8"/></g>')+dia('Weighing tray',V+'<rect x="40" y="118" width="240" height="38" rx="5"/><g stroke="'+O+'"><rect x="128" y="127" width="64" height="20" rx="4"/></g>'+''.join(f'<path d="M{x} 68h64q0 38-32 38t-32-38z"/>' for x in (50,128,206)))+dia('Utensil cradle',V+'<path stroke-width="11" d="M44 138L142 78M112 138L210 78M180 138L278 78"/><g stroke="'+O+'"><path d="M50 118l22 62 24-88M118 118l24 62 22-88M186 118l26 62 20-88"/></g>')+dia('Spice tray, the one I chose',V+''.join(f'<path d="M{x-46} 116h92v40l-46 40-46-40z"/><path d="M{x-50} 100h100v16h-100z"/>' for x in (100,220))+'<g stroke="'+O+'"><path d="M160 176V52q0-12-12-12h-8M160 52q0-12 12-12h8"/></g>','pick')+'</div>\n'
 SOURCES='    <div class="row line one" style="--c:3;--r:4/3">'+dia('Chai carrier: a ring for each glass','<path d="M60 176h200M60 176v-62M160 176v-62M260 176v-62M110 200h200M60 176l50 24M260 176l50 24M85 188V52q0-14 14-14h172q14 0 14 14v136"/><g stroke="'+O+'">'+''.join(f'<ellipse cx="{x}" cy="{y}" rx="30" ry="12"/>' for x,y in [(82,112),(160,112),(238,112),(112,140),(190,140),(268,140)])+'</g>')+dia('Tiffin: a handle that folds','<rect x="100" y="86" width="120" height="38" rx="6"/><rect x="100" y="128" width="120" height="38" rx="6"/><rect x="100" y="170" width="120" height="38" rx="6"/><path d="M90 200V78M230 200V78"/><g stroke="'+O+'"><path d="M90 78V48q0-16 16-16h108q16 0 16 16v30"/><path d="M252 44q30 12 32 44M274 78l10 11 10-12" /></g>')+dia('Dabbawala: a code on the lid','<circle cx="160" cy="120" r="92"/><circle cx="160" cy="120" r="78"/><g stroke="'+O+'" stroke-width="9"><path d="M122 92v56M122 92h18q14 0 14 14t-14 14h-18M140 120q16 0 16 14t-16 14h-18M202 92h-24v24h12q16 0 16 16t-16 16h-14"/></g>')+'</div>\n'
-b='    <div class="figs first">\n'+fig('saar/exhibit-close','Grey spice pots in a bent wire tray on an oak board. One pot is open and full of red chilli powder.','The working prototype: hand-bent aluminium, 3D-printed pots, real spices.','bleed')+'    </div>\n'
+b='    <div class="figs first">\n'+fig('saar/exhibit-close','Grey spice pots in a bent wire tray on an oak board. One pot is open and full of red chilli powder.','The working prototype: hand-bent aluminium, 3D-printed pots, real spices.','bleed stand')+'    </div>\n'
 b+=beat('The drawer has two valleys in it.',
  ['bulthaup asked for something for the kitchen of the next 10 to 20 years. I started with their b3 drawer, which has a floor shaped like two Vs, each 95 mm wide and 20 mm deep. What should live in it?',
   'I looked in the showroom and in working kitchens. In the showroom the drawers were beautifully organised, but the spices were still loose glass jars, and nothing was made to be carried to the hob. In the kitchens everything stood in a fixed row, and a colour or a label told you what it was.'],
@@ -89,7 +89,7 @@ page('saar','SAAR, a spice tray','SAAR','A spice tray that sits in the drawer, t
 # ---------------- TABLE
 b=beat('Down for coffee, up for dinner.',
  ['The client is a chef who wanted one table to do several jobs in a small room. Shut, it is a coffee table 450 mm high. Lift the top and it rises to 600 mm and comes towards you, so you can eat or work on the sofa without bending over.'],
- figs(fig('table/raised','The coffee table with its top raised on black metal arms, in front of blue and grey armchairs.','','bleed'),
+ figs(fig('table/raised','The coffee table with its top raised on black metal arms, in front of blue and grey armchairs.','','bleed stand'),
       fig('table/laptop','A laptop on the raised table top.','High enough to work at','w5'),
       fig('table/front','The coffee table closed, showing the red, black and blue inlay on its front.','Closed, you cannot see the mechanism','w7 low')))
 b+=beat('Each sketch went back to the client.',
@@ -213,7 +213,7 @@ b+=beat('Painted by hand, brush marks and all.',
       fig('lamp/above','Looking down into the lamp at the bulb and the steel frame.','From above','w8 low')))
 b+=beat('It still needs a way onto the wall.',
  ['The back is left open for it, but the fixing is the part I have not solved. Here it stands on a surface. I would also paint the discs more smoothly.'],
- figs(fig('lamp/render','Render of the lamp on a dim wall. Light escapes between the discs and fans out across the plaster.','Render from my CAD file: how the light would fall on a wall','bleed')))
+ figs(fig('lamp/render','Render of the lamp on a dim wall. Light escapes between the discs and fans out across the plaster.','Render from my CAD file: how the light would fall on a wall','bleed stand')))
 page('lamp','Wall sconce','Wall sconce','Nine painted discs around one bulb, for soft light at home.',
  'A wall light made from nine painted metal discs on a bent steel frame, held by 3D-printed clips.',
  [('Brief','Wall lighting, BA Year 1'),('When','2026'),('Stage','Working prototype, wall fixing still to solve'),('Made with','Sheet metal, steel rod, 3D-printed clips, paint. Card models and Rhino')],

@@ -224,6 +224,10 @@ input { margin: 0; }
 .figs .low { margin-top: clamp(0rem, 7vw, 7rem); }
 .figs .bleed { grid-column: 1 / -1; margin: 0 calc(-1 * var(--edge)); }
 .figs .bleed figcaption { padding: 0 var(--edge); }
+@media (min-width: 48rem) and (min-aspect-ratio: 5/4) { /* a full-width photo is never taller than the window */
+  .figs .bleed > img { max-height: 100svh; object-fit: cover; }
+  .figs .stand { background: var(--field); padding: 6svh 0; } .figs .stand > img { width: auto; height: 86svh; max-width: 100%; margin-inline: auto; } .figs .stand figcaption { margin-bottom: -2svh; max-width: none; color: var(--on); }
+}
 .figs img, .figs video { width: 100%; }
 .figs .frame { background: var(--grey); padding: clamp(1rem, 3vw, 2.5rem); }
 .figs .frame img { mix-blend-mode: multiply; }
