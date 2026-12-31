@@ -8,6 +8,7 @@ The website is plain HTML, CSS and JavaScript. Two small Python scripts write th
 | --- | --- | --- |
 | Name, email or LinkedIn | `build/settings.py` | rebuild |
 | The line under each project’s name, what its brief asked for, and the London Leftovers links | `SUB`, `ASK` and `LINKS` in `build/settings.py` | rebuild |
+| The logo at the top of every page | `build/logo.svg` | rebuild |
 | Any words, photos or captions | `build/pages.py` | rebuild |
 | The object the home page opens on | `START` in `build/pages.py` | rebuild |
 | Project colours | top of `assets/css/site.css` | nothing |
