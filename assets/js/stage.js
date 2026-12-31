@@ -8,6 +8,7 @@ export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let gl = null, env = null, failed = false;
 const views = new Set();
+let probe;
 
 function renderer() {
   if (gl || failed) return gl;
@@ -172,6 +173,9 @@ export class View {
     this.io = new IntersectionObserver(e => { this.visible = e[0].isIntersecting; if (this.visible) { this.start(); wake(); } }, { rootMargin: '25% 0px' });
     this.io.observe(canvas);
     this.ro = new ResizeObserver(() => { this.dirty = true; wake(); }); this.ro.observe(canvas);
+    // a device short of memory can drop the picture on this canvas: show the still picture until it can draw again
+    canvas.addEventListener('contextlost', () => this.hide());
+    canvas.addEventListener('contextrestored', () => { this.dirty = true; wake(); });
     this.id = id; views.add(this);
   }
   async start() {
@@ -199,6 +203,13 @@ export class View {
     this.canvas.dispatchEvent(new CustomEvent('ready', { bubbles: true }));
     wake();
   }
+  hide() { this.shown = false; this.canvas.classList.remove('is-ready'); }
+  // true once something has really been drawn; some browsers block 3D and leave the canvas empty
+  drawn() {
+    probe ||= Object.assign(document.createElement('canvas'), { width: 32, height: 32 }).getContext('2d', { willReadFrequently: true });
+    probe.clearRect(0, 0, 32, 32); probe.drawImage(this.canvas, 0, 0, 32, 32);
+    return probe.getImageData(0, 0, 32, 32).data.some((v, i) => i % 4 === 3 && v);
+  }
   set(k, v) { this.target[k] = v; wake(); }
   reset() { if (this.objs[this.id]) Object.assign(this.objs[this.id].state, OBJECTS[this.id].state); }
   jump(k, v) { this.target[k] = v; if (this.obj) this.obj.state[k] = v; this.dirty = true; wake(); }
@@ -225,7 +236,7 @@ export class View {
       const n = this.night(); if (n !== this.wasNight) { this.wasNight = n; this.canvas.closest('[data-field]')?.classList.toggle('lit', !!n); this.canvas.dispatchEvent(new CustomEvent('night', { bubbles: true, detail: !!n })); }
       this.sun.intensity = 1.5 * (1 - 0.8 * this.dusk); this.scene.environmentIntensity = 1 - 0.6 * this.dusk;
     }
-    const c = this.canvas, w = c.clientWidth, h = c.clientHeight; if (!w || !h || !this.obj || gl.getContext().isContextLost()) return;
+    const c = this.canvas, w = c.clientWidth, h = c.clientHeight; if (!w || !h || !this.obj || gl.getContext().isContextLost() || this.ctx.isContextLost?.()) return;
     const dpr = Math.min(devicePixelRatio || 1, w * h > 900000 ? 1.75 : 2);
     const W = Math.round(w * dpr), H = Math.round(h * dpr);
     if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
@@ -272,7 +283,11 @@ export class View {
       this.ctx.globalCompositeOperation = 'destination-over'; this.ctx.fillStyle = g; this.ctx.fillRect(0, 0, W, H); this.ctx.globalCompositeOperation = 'source-over';
     }
     this.dirty = false;
-    if (!this.shown) { this.shown = true; c.classList.add('is-ready'); } // only now is there something to look at
+    if (!this.shown) { // only show the canvas when there is something to look at
+      if (this.drawn()) { this.shown = true; this.blank = 0; c.classList.add('is-ready'); }
+      else if ((this.blank = (this.blank || 0) + 1) < 6) { this.dirty = true; setTimeout(wake, 200); }
+      else c.dispatchEvent(new CustomEvent('no3d', { bubbles: true }));
+    }
   }
 }
 
