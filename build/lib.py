@@ -78,11 +78,13 @@ def head(title,desc,root,path=''):
 <link rel="stylesheet" href="{root}assets/css/site.css">
 <noscript><style>.still {{ display: block; }} .play, .dials, .hint {{ display: none; }}</style></noscript>
 '''
+# The logo, drawn into the page so it takes each page's text colour. To change it, replace build/logo.svg (fill="currentColor")
+LOGO=re.sub(r'<title>.*?</title>| (?:width|height)="[^"]*"','',open(R+'build/logo.svg').read().strip()).replace('<svg ','<svg aria-hidden="true" ',1)
 def bar(root,home=False,first=''):
     h='' if home else 'index.html'
     return f'''<a class="skip" href="#main">Skip to the work</a>
 <header class="bar"{f' data-field="{first}"' if home else ''}>
-  <a href="{root}index.html">{NAME}</a>
+  <a class="logo" href="{root}index.html" aria-label="{NAME}, home">{LOGO}</a>
   <nav aria-label="Main"><a href="{root}index.html#work">Work</a><a href="{root}index.html#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 '''
