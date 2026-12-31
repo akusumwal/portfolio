@@ -18,12 +18,14 @@ if (hero) {
   let timer = 0, clock = 0, running = !calm, paused = false;
 
   let want = now;
+  // the still picture behind the 3D follows the sentence whenever the 3D isn't showing
+  const still = id => { first.src = first.src.replace(/\w+(?=\.webp)/, id); first.parentElement.style.setProperty('--s', FIT[id]); };
   verbs.find(a => a.dataset.obj === now).classList.add('on');
   const pick = async id => {
     want = id;
     verbs.forEach(a => a.classList.toggle('on', a.dataset.obj === id));
     if (v.ready) { await preload(id).catch(() => {}); if (want !== id) return; } // colour and object change together
-    else { first.src = first.src.replace(/\w+(?=\.webp)/, id); first.parentElement.style.setProperty('--s', FIT[id]); }
+    if (!v.shown) still(id);
     now = id; hero.dataset.field = bar.dataset.field = id;
     if (!small.matches) v.opts.size = FIT[id];
     v.target = {}; v.id = id; v.reset(); v.show(id); clock = 0;
@@ -52,6 +54,8 @@ if (hero) {
     a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') go(); });
     a.addEventListener('focus', () => { if (a.matches(':focus-visible')) go(); });
   });
+  v.canvas.addEventListener('contextlost', () => still(now));
+  v.canvas.addEventListener('no3d', () => run(false)); // no 3D, no tour: its pause button is hidden too
   if (calm) play.hidden = true; else v.canvas.addEventListener('ready', () => { if (running) run(true); }, { once: true }); // the tour starts once there is something to see
   hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { v.tyaw = (e.clientX / innerWidth - 0.5) * 0.5; v.tpitch = (e.clientY / innerHeight - 0.5) * 0.2; } });
   v.canvas.addEventListener('ready', () => setTimeout(() => { if (!navigator.connection?.saveData) preload(after(now)); }, 1200), { once: true });
